@@ -67,9 +67,6 @@ export interface HomeCopy {
   footerCall: string;
   footerRights: string;
 
-  /** Навигация-дорожка в шапке главной */
-  navSections: Record<string, string>;
-  navLabel: string;
   scrollHint: string;
 }
 
@@ -174,8 +171,6 @@ const ru: HomeCopy = {
   footerTelegram: 'Написать в Telegram',
   footerCall: 'Позвонить',
   footerRights: 'Все права защищены.',
-  navSections: { hero: 'Начало', philosophy: 'Подход', portfolio: 'Портфолио', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', faq: 'Вопросы' },
-  navLabel: 'Навигация по разделам',
   scrollHint: 'Листайте, чтобы увидеть больше',
 };
 
@@ -280,8 +275,6 @@ const uz: HomeCopy = {
   footerTelegram: 'Telegramda yozish',
   footerCall: 'Qo‘ng‘iroq qilish',
   footerRights: 'Barcha huquqlar himoyalangan.',
-  navSections: { hero: 'Boshi', philosophy: 'Yondashuv', portfolio: 'Portfolio', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', faq: 'Savollar' },
-  navLabel: 'Bo‘limlar bo‘yicha navigatsiya',
   scrollHint: 'Ko‘proq ko‘rish uchun pastga suring',
 };
 
@@ -386,8 +379,6 @@ const en: HomeCopy = {
   footerTelegram: 'Message on Telegram',
   footerCall: 'Call us',
   footerRights: 'All rights reserved.',
-  navSections: { hero: 'Start', philosophy: 'Approach', portfolio: 'Portfolio', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', faq: 'FAQ' },
-  navLabel: 'Section navigation',
   scrollHint: 'Scroll to see more',
 };
 
