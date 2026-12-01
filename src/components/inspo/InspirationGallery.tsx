@@ -11,6 +11,8 @@ import { InspirationItem, Master } from '../../types/database';
 import { useI18n, pickLang, translateCategoryOrTag } from '../../lib/i18n';
 import { useBooking } from '../../context/BookingContext';
 import { fetchInspirationItems } from '../../lib/supabase';
+import { getHomeCopy } from '../../lib/homeCopy';
+import { SwipeIdeas } from './SwipeIdeas';
 import { safeGet, safeSet } from '../../lib/safeStorage';
 import { InspirationViewer, FAVORITES_STORAGE_KEY } from './InspirationViewer';
 
@@ -29,6 +31,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
   const [selectedTag, setSelectedTag] = useState<string>(initialTag?.trim() || 'all');
   const [isLoading, setIsLoading] = useState(true);
   const [selectedItem, setSelectedItem] = useState<InspirationItem | null>(null);
+  const [swipeOpen, setSwipeOpen] = useState(false);
 
   // Local device favorites
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(() => {
@@ -113,6 +116,15 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
         </div>
 
         {/* Selected Inspos Counter & Quick Book Button */}
+        <button
+          onClick={() => setSwipeOpen(true)}
+          disabled={inspos.length === 0}
+          className="self-start md:self-end px-6 py-3.5 rounded-2xl neon text-sm font-medium cursor-pointer inline-flex items-center gap-2 shrink-0"
+        >
+          <Heart className="w-4 h-4" />
+          {getHomeCopy(language).swipeOpen}
+        </button>
+
         {attachedInspos.length > 0 && (
           <div className="p-4 rounded-3xl glass flex items-center gap-4 border border-[var(--glass-edge-top)]">
             <div className="text-xs">
@@ -306,6 +318,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
         onToggleFavorite={toggleFavorite}
       />
 
+      <SwipeIdeas inspos={inspos} open={swipeOpen} onClose={() => setSwipeOpen(false)} />
     </div>
   );
 };
