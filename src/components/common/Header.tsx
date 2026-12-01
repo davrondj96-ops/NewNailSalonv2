@@ -166,7 +166,8 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onSec
 
           {/* Запись */}
           <button
-            onClick={() => openBookingModal()}
+            data-magnetic
+                onClick={() => openBookingModal()}
             className="plate neon !bg-[var(--btn)] hover:!bg-[var(--btn-hover)] hidden sm:flex px-6 gap-4 text-xs uppercase tracking-[0.14em] font-medium whitespace-nowrap cursor-pointer"
           >
             {themeButtonText || t.quickBookBtn}

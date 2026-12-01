@@ -42,6 +42,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
   const ZOOM = 2.2;
   const LENS_R = 85;
 
+  // Параллакс: фото в арке чуть отстаёт от прокрутки (увеличено на PARALLAX_SCALE, чтобы не было краёв)
+  const parallaxRef = useRef<HTMLDivElement>(null);
+  const parallaxY = useRef(0);
+  const PARALLAX_SCALE = 1.12;
+  useEffect(() => {
+    const layer = parallaxRef.current;
+    const arch = archRef.current;
+    if (!layer || !arch) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const update = () => {
+      const r = arch.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      const shift = (window.innerHeight / 2 - (r.top + r.height / 2)) * 0.08;
+      const y = Math.max(-36, Math.min(36, shift));
+      parallaxY.current = y;
+      layer.style.transform = `translate3d(0, ${y}px, 0) scale(${PARALLAX_SCALE})`;
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
   const moveLens = (e: React.PointerEvent<HTMLDivElement>) => {
     const arch = archRef.current;
     const lens = lensRef.current;
@@ -50,6 +82,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
     const rect = arch.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
+    // Точка под курсором в координатах фото с учётом параллакса (сдвиг и увеличение слоя)
+    const S = parallaxRef.current?.style.transform ? PARALLAX_SCALE : 1;
+    const px = rect.width / 2 + (x - rect.width / 2) / S;
+    const py = rect.height / 2 + (y - parallaxY.current - rect.height / 2) / S;
     // Учитываем object-cover: фото масштабировано и обрезано по центру
     const nw = img?.naturalWidth || rect.width;
     const nh = img?.naturalHeight || rect.height;
@@ -61,7 +97,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
     lens.style.left = `${x}px`;
     lens.style.top = `${y}px`;
     lens.style.backgroundSize = `${dw * ZOOM}px ${dh * ZOOM}px`;
-    lens.style.backgroundPosition = `${-((x - ox) * ZOOM - LENS_R)}px ${-((y - oy) * ZOOM - LENS_R)}px`;
+    lens.style.backgroundPosition = `${-((px - ox) * ZOOM - LENS_R)}px ${-((py - oy) * ZOOM - LENS_R)}px`;
   };
   const cardTitle = active ? pickLang(language, active.title, active.title_uz, active.title_en) : '';
   const cardSub = active ? pickLang(language, active.subtitle, active.subtitle_uz, active.subtitle_en) : '';
@@ -89,12 +125,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
+                data-magnetic
                 onClick={() => openBookingModal()}
                 className="px-8 py-4 rounded-full neon text-sm font-medium tracking-wide cursor-pointer"
               >
                 {themeButtonText || c.heroCtaBook}
               </button>
               <button
+                data-magnetic
                 onClick={onCalculate}
                 className="px-7 py-4 rounded-full hairline hover:bg-[var(--almond)] text-[var(--text)] text-sm font-medium transition-colors duration-300 cursor-pointer"
               >
@@ -141,6 +179,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
                 onPointerLeave={() => setLensOn(false)}
                 className={`arch-top overflow-hidden bg-[var(--almond)] aspect-[4/5] relative ${lensOn ? 'cursor-none' : ''}`}
               >
+                <div ref={parallaxRef} className="absolute inset-0 will-change-transform">
                 {photos.length > 0 ? (
                   photos.map((b, i) => (
                     <img
@@ -160,6 +199,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
                     className="w-full h-full object-cover"
                   />
                 )}
+                </div>
                 <div
                   ref={lensRef}
                   className="hero-lens"

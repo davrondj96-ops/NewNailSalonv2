@@ -83,6 +83,7 @@ export const QuizSection: React.FC<QuizSectionProps> = ({ services, inspos }) =>
             <p className="text-sm text-[var(--text-muted)] mt-5 max-w-md leading-relaxed">{c.quizSub}</p>
             {step === -1 && (
               <button
+                data-magnetic
                 onClick={() => setStep(0)}
                 className="mt-8 px-8 py-4 rounded-2xl neon text-sm font-medium tracking-wide cursor-pointer inline-flex items-center gap-3"
               >
@@ -185,7 +186,8 @@ export const QuizSection: React.FC<QuizSectionProps> = ({ services, inspos }) =>
                     )}
                     <div className="mt-6 flex flex-wrap gap-3">
                       <button
-                        onClick={() => openBookingModal(result.best)}
+                        data-magnetic
+                onClick={() => openBookingModal(result.best)}
                         className="px-6 py-3.5 rounded-2xl neon text-sm font-medium cursor-pointer"
                       >
                         {c.quizBook}

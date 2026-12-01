@@ -301,6 +301,22 @@
   animation: fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Бегущая строка с услугами */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
 /* Точка в значке мыши «листайте вниз» */
 @keyframes scroll-dot {
   0% { transform: translateY(0); opacity: 0; }
@@ -314,8 +330,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
-  .scroll-dot {
+  .scroll-dot,
+  .marquee-track {
     animation: none !important;
+  }
+  .marquee {
+    overflow-x: auto;
   }
   .glass,
   .glass-card,

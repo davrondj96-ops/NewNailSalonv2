@@ -250,7 +250,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ services, isLo
                     </p>
                   </div>
                   <button
-                    onClick={bookFromCalculator}
+                    data-magnetic
+                onClick={bookFromCalculator}
                     className="px-6 py-3 rounded-full neon text-xs font-medium tracking-wide cursor-pointer shrink-0"
                   >
                     {themeButtonText || c.calcBook}

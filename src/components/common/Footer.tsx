@@ -74,7 +74,8 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate }) => {
           <div className="md:col-span-3 space-y-3 text-sm">
             <p className="text-xs uppercase tracking-wider text-[var(--text-muted)] mb-3">{c.footerBooking}</p>
             <button
-              onClick={() => openBookingModal()}
+              data-magnetic
+                onClick={() => openBookingModal()}
               className="w-full py-3 rounded-full neon text-xs font-medium tracking-wide cursor-pointer"
             >
               {c.footerBookOnline}
