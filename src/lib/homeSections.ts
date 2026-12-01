@@ -7,10 +7,13 @@ export const HOME_SECTIONS = [
   'philosophy',
   'portfolio',
   'quiz',
+  'tryon',
   'prices',
   'masters',
   'sterilization',
   'reviews',
+  'gift',
+  'club',
   'faq',
 ] as const;
 

@@ -122,6 +122,70 @@ export interface HomeCopy {
   swipeBook: string;
   swipeAgain: string;
   swipeAttached: string;
+  // Примерочная
+  tryEyebrow: string;
+  tryTitle: string;
+  tryAccent: string;
+  trySub: string;
+  tryShade: string;
+  tryShape: string;
+  tryLength: string;
+  tryFinish: string;
+  trySkin: string;
+  tryShapes: Record<string, string>;
+  tryLengths: Record<string, string>;
+  tryFinishes: Record<string, string>;
+  tryShades: Record<string, string>;
+  tryBook: string;
+  tryComment: (shade: string, shape: string, length: string, finish: string) => string;
+
+  // Сертификат
+  giftEyebrow: string;
+  giftTitle: string;
+  giftAccent: string;
+  giftSub: string;
+  giftDesign: string;
+  giftDesigns: Record<string, string>;
+  giftAmount: string;
+  giftOther: string;
+  giftTo: string;
+  giftToPlaceholder: string;
+  giftPhone: string;
+  giftWish: string;
+  giftWishPlaceholder: string;
+  giftCardLabel: string;
+  giftCardFrom: string;
+  giftSend: string;
+  giftLoginFirst: string;
+  giftHow: string;
+
+  // Клуб: лояльность и «когда на коррекцию»
+  clubEyebrow: string;
+  clubTitle: string;
+  clubAccent: string;
+  loyaltyTitle: string;
+  loyaltyVisits: (n: number) => string;
+  loyaltyLeft: (n: number, percent: number) => string;
+  loyaltyReady: (percent: number) => string;
+  loyaltyGuest: string;
+  loyaltyLogin: string;
+  loyaltyOff: string;
+  loyaltyInvite: (percent: number) => string;
+  loyaltyCopy: string;
+  loyaltyCopied: string;
+  nextTitle: string;
+  nextSub: string;
+  nextLast: string;
+  nextLastAuto: string;
+  nextEvery: string;
+  nextWeeks: (n: number) => string;
+  nextDate: string;
+  nextIn: (days: number) => string;
+  nextOverdue: string;
+  nextCalendar: string;
+  nextGoogle: string;
+  nextBook: string;
+  nextEventTitle: string;
 }
 
 const ru: HomeCopy = {
@@ -226,7 +290,7 @@ const ru: HomeCopy = {
   footerCall: 'Позвонить',
   footerRights: 'Все права защищены.',
   scrollHint: 'Листайте, чтобы увидеть больше',
-  sectionNames: { slots: 'Свободное время', philosophy: 'Подход', portfolio: 'Портфолио', quiz: 'Подбор', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', faq: 'Вопросы' },
+  sectionNames: { slots: 'Свободное время', philosophy: 'Подход', portfolio: 'Портфолио', quiz: 'Подбор', tryon: 'Примерочная', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', gift: 'Сертификат', club: 'Клуб', faq: 'Вопросы' },
   menu: 'Меню',
   menuSections: 'Разделы главной',
   menuPages: 'Страницы',
@@ -303,6 +367,67 @@ const ru: HomeCopy = {
   swipeBook: 'Записаться с этими идеями',
   swipeAgain: 'Ещё раз',
   swipeAttached: 'Понравившиеся фото прикреплены к записи — мастер увидит их заранее.',
+  tryEyebrow: 'Примерочная',
+  tryTitle: 'Примерьте ',
+  tryAccent: 'оттенок',
+  trySub: 'Выберите цвет, форму, длину и покрытие — посмотрите, как это будет выглядеть, и запишитесь с готовым образом.',
+  tryShade: 'Оттенок',
+  tryShape: 'Форма',
+  tryLength: 'Длина',
+  tryFinish: 'Покрытие',
+  trySkin: 'Тон кожи',
+  tryShapes: { square: 'Квадрат', squoval: 'Мягкий квадрат', oval: 'Овал', almond: 'Миндаль' },
+  tryLengths: { short: 'Короткая', medium: 'Средняя', long: 'Длинная' },
+  tryFinishes: { gloss: 'Глянец', matte: 'Матовое', french: 'Френч', chrome: 'Хром' },
+  tryShades: { milk: 'Молочный', nude: 'Нюд', latte: 'Латте', blush: 'Пудровый', rose: 'Розовое дерево', red: 'Классический красный', wine: 'Бордо', black: 'Чёрный', lilac: 'Лаванда', sage: 'Шалфей', sky: 'Небесный', white: 'Белый' },
+  tryBook: 'Записаться с этим образом',
+  tryComment: (shade, shape, length, finish) => `Примерочная: ${shade}, форма «${shape}», длина «${length}», покрытие «${finish}»`,
+
+  giftEyebrow: 'Подарок',
+  giftTitle: 'Подарочный ',
+  giftAccent: 'сертификат',
+  giftSub: 'Соберите открытку: оформление, сумма и пожелание. Оплатить можно в студии — код сертификата появится в профиле.',
+  giftDesign: 'Оформление',
+  giftDesigns: { nude: 'Нюд', marble: 'Мрамор', night: 'Вечер', holiday: 'Праздник' },
+  giftAmount: 'Сумма',
+  giftOther: 'Другая',
+  giftTo: 'Кому',
+  giftToPlaceholder: 'Имя получателя',
+  giftPhone: 'Телефон получателя (необязательно)',
+  giftWish: 'Пожелание',
+  giftWishPlaceholder: 'Например: «С днём рождения! Пусть руки радуют каждый день»',
+  giftCardLabel: 'Подарочный сертификат',
+  giftCardFrom: 'для',
+  giftSend: 'Оформить сертификат',
+  giftLoginFirst: 'Войдите по номеру телефона, чтобы оформить сертификат — так он сохранится в вашем профиле.',
+  giftHow: 'Минимальная сумма — 50 000 сум. Сертификат действует на все услуги студии.',
+
+  clubEyebrow: 'Для своих',
+  clubTitle: 'Клуб ',
+  clubAccent: 'NailArtistry',
+  loyaltyTitle: 'Ваши визиты',
+  loyaltyVisits: (n) => `Визитов в студии: ${n}`,
+  loyaltyLeft: (n, p) => `До скидки ${p}% — ${n} ${n === 1 ? 'визит' : n < 5 ? 'визита' : 'визитов'}`,
+  loyaltyReady: (p) => `Следующий визит — со скидкой ${p}%`,
+  loyaltyGuest: 'Каждый постоянный визит приближает вас к скидке. Войдите, чтобы видеть свой прогресс и бонусы.',
+  loyaltyLogin: 'Войти по номеру телефона',
+  loyaltyOff: 'Программа лояльности скоро заработает.',
+  loyaltyInvite: (p) => `Приглашайте подруг — у них скидка ${p}% на первый визит`,
+  loyaltyCopy: 'Скопировать ссылку',
+  loyaltyCopied: 'Ссылка скопирована',
+  nextTitle: 'Когда на коррекцию',
+  nextSub: 'Покрытие лучше обновлять каждые 3–4 недели — так ногти остаются ровными и крепкими.',
+  nextLast: 'Последний визит',
+  nextLastAuto: 'по вашей истории визитов',
+  nextEvery: 'Как часто',
+  nextWeeks: (n) => `${n} нед.`,
+  nextDate: 'Следующий визит',
+  nextIn: (d) => (d === 0 ? 'сегодня' : `через ${d} ${d % 10 === 1 && d % 100 !== 11 ? 'день' : [2, 3, 4].includes(d % 10) && ![12, 13, 14].includes(d % 100) ? 'дня' : 'дней'}`),
+  nextOverdue: 'пора обновить покрытие',
+  nextCalendar: 'В календарь (.ics)',
+  nextGoogle: 'Google Календарь',
+  nextBook: 'Записаться на эту дату',
+  nextEventTitle: 'Маникюр в NailArtistry',
 };
 
 const uz: HomeCopy = {
@@ -407,7 +532,7 @@ const uz: HomeCopy = {
   footerCall: 'Qo‘ng‘iroq qilish',
   footerRights: 'Barcha huquqlar himoyalangan.',
   scrollHint: 'Ko‘proq ko‘rish uchun pastga suring',
-  sectionNames: { slots: 'Bo‘sh vaqt', philosophy: 'Yondashuv', portfolio: 'Portfolio', quiz: 'Tanlov', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', faq: 'Savollar' },
+  sectionNames: { slots: 'Bo‘sh vaqt', philosophy: 'Yondashuv', portfolio: 'Portfolio', quiz: 'Tanlov', tryon: 'Kiyib ko‘rish', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', gift: 'Sertifikat', club: 'Klub', faq: 'Savollar' },
   menu: 'Menyu',
   menuSections: 'Bosh sahifa bo‘limlari',
   menuPages: 'Sahifalar',
@@ -484,6 +609,67 @@ const uz: HomeCopy = {
   swipeBook: 'Shu g‘oyalar bilan yozilish',
   swipeAgain: 'Yana bir bor',
   swipeAttached: 'Yoqqan rasmlar yozuvga biriktirildi — usta ularni oldindan ko‘radi.',
+  tryEyebrow: 'Kiyib ko‘rish',
+  tryTitle: 'Rangni ',
+  tryAccent: 'sinab ko‘ring',
+  trySub: 'Rang, shakl, uzunlik va qoplamani tanlang — qanday ko‘rinishini ko‘ring va tayyor obraz bilan yoziling.',
+  tryShade: 'Rang',
+  tryShape: 'Shakl',
+  tryLength: 'Uzunlik',
+  tryFinish: 'Qoplama',
+  trySkin: 'Teri rangi',
+  tryShapes: { square: 'Kvadrat', squoval: 'Yumshoq kvadrat', oval: 'Oval', almond: 'Bodom' },
+  tryLengths: { short: 'Kalta', medium: 'O‘rta', long: 'Uzun' },
+  tryFinishes: { gloss: 'Yaltiroq', matte: 'Mat', french: 'Frenç', chrome: 'Xrom' },
+  tryShades: { milk: 'Sutli', nude: 'Nyud', latte: 'Latte', blush: 'Pudra', rose: 'Atirgul daraxti', red: 'Klassik qizil', wine: 'Bordo', black: 'Qora', lilac: 'Lavanda', sage: 'Shalfey', sky: 'Osmon', white: 'Oq' },
+  tryBook: 'Shu obraz bilan yozilish',
+  tryComment: (shade, shape, length, finish) => `Kiyib ko‘rish: ${shade}, shakl «${shape}», uzunlik «${length}», qoplama «${finish}»`,
+
+  giftEyebrow: 'Sovg‘a',
+  giftTitle: 'Sovg‘a ',
+  giftAccent: 'sertifikati',
+  giftSub: 'Otkritkani yig‘ing: bezak, summa va tilak. To‘lov studiyada — sertifikat kodi profilingizda paydo bo‘ladi.',
+  giftDesign: 'Bezak',
+  giftDesigns: { nude: 'Nyud', marble: 'Marmar', night: 'Kechki', holiday: 'Bayram' },
+  giftAmount: 'Summa',
+  giftOther: 'Boshqa',
+  giftTo: 'Kimga',
+  giftToPlaceholder: 'Oluvchining ismi',
+  giftPhone: 'Oluvchining telefoni (ixtiyoriy)',
+  giftWish: 'Tilak',
+  giftWishPlaceholder: 'Masalan: «Tug‘ilgan kuningiz bilan!»',
+  giftCardLabel: 'Sovg‘a sertifikati',
+  giftCardFrom: 'uchun',
+  giftSend: 'Sertifikatni rasmiylashtirish',
+  giftLoginFirst: 'Sertifikatni rasmiylashtirish uchun telefon raqami bilan kiring — u profilingizda saqlanadi.',
+  giftHow: 'Minimal summa — 50 000 so‘m. Sertifikat studiyaning barcha xizmatlariga amal qiladi.',
+
+  clubEyebrow: 'O‘zimiznikilar uchun',
+  clubTitle: 'Klub ',
+  clubAccent: 'NailArtistry',
+  loyaltyTitle: 'Tashriflaringiz',
+  loyaltyVisits: (n) => `Studiyaga tashriflar: ${n}`,
+  loyaltyLeft: (n, p) => `${p}% chegirmagacha — ${n} ta tashrif`,
+  loyaltyReady: (p) => `Keyingi tashrif — ${p}% chegirma bilan`,
+  loyaltyGuest: 'Har bir tashrif sizni chegirmaga yaqinlashtiradi. Natijangizni ko‘rish uchun kiring.',
+  loyaltyLogin: 'Telefon raqami bilan kirish',
+  loyaltyOff: 'Sodiqlik dasturi tez orada ishga tushadi.',
+  loyaltyInvite: (p) => `Dugonalaringizni taklif qiling — birinchi tashrifga ${p}% chegirma`,
+  loyaltyCopy: 'Havolani nusxalash',
+  loyaltyCopied: 'Havola nusxalandi',
+  nextTitle: 'Qachon tuzatishga',
+  nextSub: 'Qoplamani har 3–4 haftada yangilash yaxshi — tirnoqlar tekis va mustahkam bo‘ladi.',
+  nextLast: 'Oxirgi tashrif',
+  nextLastAuto: 'tashriflar tarixingiz bo‘yicha',
+  nextEvery: 'Qanchalik tez-tez',
+  nextWeeks: (n) => `${n} hafta`,
+  nextDate: 'Keyingi tashrif',
+  nextIn: (d) => (d === 0 ? 'bugun' : `${d} kundan keyin`),
+  nextOverdue: 'qoplamani yangilash vaqti',
+  nextCalendar: 'Kalendarga (.ics)',
+  nextGoogle: 'Google Kalendar',
+  nextBook: 'Shu sanaga yozilish',
+  nextEventTitle: 'NailArtistry’da manikyur',
 };
 
 const en: HomeCopy = {
@@ -588,7 +774,7 @@ const en: HomeCopy = {
   footerCall: 'Call us',
   footerRights: 'All rights reserved.',
   scrollHint: 'Scroll to see more',
-  sectionNames: { slots: 'Open slots', philosophy: 'Approach', portfolio: 'Portfolio', quiz: 'Match', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', faq: 'FAQ' },
+  sectionNames: { slots: 'Open slots', philosophy: 'Approach', portfolio: 'Portfolio', quiz: 'Match', tryon: 'Try-on', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', gift: 'Gift card', club: 'Club', faq: 'FAQ' },
   menu: 'Menu',
   menuSections: 'On this page',
   menuPages: 'Pages',
@@ -665,6 +851,67 @@ const en: HomeCopy = {
   swipeBook: 'Book with these ideas',
   swipeAgain: 'Again',
   swipeAttached: 'Your favourites are attached to the booking so the artist sees them in advance.',
+  tryEyebrow: 'Try-on',
+  tryTitle: 'Try a ',
+  tryAccent: 'shade',
+  trySub: 'Pick a colour, shape, length and finish — see how it looks, then book with your look ready.',
+  tryShade: 'Shade',
+  tryShape: 'Shape',
+  tryLength: 'Length',
+  tryFinish: 'Finish',
+  trySkin: 'Skin tone',
+  tryShapes: { square: 'Square', squoval: 'Squoval', oval: 'Oval', almond: 'Almond' },
+  tryLengths: { short: 'Short', medium: 'Medium', long: 'Long' },
+  tryFinishes: { gloss: 'Gloss', matte: 'Matte', french: 'French', chrome: 'Chrome' },
+  tryShades: { milk: 'Milky', nude: 'Nude', latte: 'Latte', blush: 'Powder pink', rose: 'Rosewood', red: 'Classic red', wine: 'Burgundy', black: 'Black', lilac: 'Lavender', sage: 'Sage', sky: 'Sky blue', white: 'White' },
+  tryBook: 'Book this look',
+  tryComment: (shade, shape, length, finish) => `Try-on: ${shade}, ${shape} shape, ${length} length, ${finish} finish`,
+
+  giftEyebrow: 'A gift',
+  giftTitle: 'Gift ',
+  giftAccent: 'certificate',
+  giftSub: 'Design the card: style, amount and a message. Pay at the studio — the code will appear in your profile.',
+  giftDesign: 'Style',
+  giftDesigns: { nude: 'Nude', marble: 'Marble', night: 'Evening', holiday: 'Holiday' },
+  giftAmount: 'Amount',
+  giftOther: 'Other',
+  giftTo: 'To',
+  giftToPlaceholder: 'Recipient’s name',
+  giftPhone: 'Recipient’s phone (optional)',
+  giftWish: 'Message',
+  giftWishPlaceholder: 'E.g. “Happy birthday! Treat yourself”',
+  giftCardLabel: 'Gift certificate',
+  giftCardFrom: 'for',
+  giftSend: 'Request certificate',
+  giftLoginFirst: 'Sign in with your phone number to request a certificate — it will be saved in your profile.',
+  giftHow: 'Minimum amount — 50,000 UZS. Valid for any service at the studio.',
+
+  clubEyebrow: 'For regulars',
+  clubTitle: 'NailArtistry ',
+  clubAccent: 'club',
+  loyaltyTitle: 'Your visits',
+  loyaltyVisits: (n) => `Visits to the studio: ${n}`,
+  loyaltyLeft: (n, p) => `${n} more ${n === 1 ? 'visit' : 'visits'} to ${p}% off`,
+  loyaltyReady: (p) => `Your next visit is ${p}% off`,
+  loyaltyGuest: 'Every visit brings you closer to a discount. Sign in to see your progress and rewards.',
+  loyaltyLogin: 'Sign in with phone',
+  loyaltyOff: 'The loyalty programme is coming soon.',
+  loyaltyInvite: (p) => `Invite friends — they get ${p}% off their first visit`,
+  loyaltyCopy: 'Copy link',
+  loyaltyCopied: 'Link copied',
+  nextTitle: 'When to come back',
+  nextSub: 'Refresh your manicure every 3–4 weeks to keep nails even and strong.',
+  nextLast: 'Last visit',
+  nextLastAuto: 'from your visit history',
+  nextEvery: 'How often',
+  nextWeeks: (n) => `${n} wk`,
+  nextDate: 'Next visit',
+  nextIn: (d) => (d === 0 ? 'today' : `in ${d} ${d === 1 ? 'day' : 'days'}`),
+  nextOverdue: 'time for a refresh',
+  nextCalendar: 'Add to calendar (.ics)',
+  nextGoogle: 'Google Calendar',
+  nextBook: 'Book for this date',
+  nextEventTitle: 'Manicure at NailArtistry',
 };
 
 const copy: Record<Language, HomeCopy> = { ru, uz, en };
