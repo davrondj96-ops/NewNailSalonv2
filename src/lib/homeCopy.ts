@@ -131,7 +131,6 @@ export interface HomeCopy {
   tryShape: string;
   tryLength: string;
   tryFinish: string;
-  trySkin: string;
   tryShapes: Record<string, string>;
   tryLengths: Record<string, string>;
   tryFinishes: Record<string, string>;
@@ -375,7 +374,6 @@ const ru: HomeCopy = {
   tryShape: 'Форма',
   tryLength: 'Длина',
   tryFinish: 'Покрытие',
-  trySkin: 'Тон кожи',
   tryShapes: { square: 'Квадрат', squoval: 'Мягкий квадрат', oval: 'Овал', almond: 'Миндаль' },
   tryLengths: { short: 'Короткая', medium: 'Средняя', long: 'Длинная' },
   tryFinishes: { gloss: 'Глянец', matte: 'Матовое', french: 'Френч', chrome: 'Хром' },
@@ -617,7 +615,6 @@ const uz: HomeCopy = {
   tryShape: 'Shakl',
   tryLength: 'Uzunlik',
   tryFinish: 'Qoplama',
-  trySkin: 'Teri rangi',
   tryShapes: { square: 'Kvadrat', squoval: 'Yumshoq kvadrat', oval: 'Oval', almond: 'Bodom' },
   tryLengths: { short: 'Kalta', medium: 'O‘rta', long: 'Uzun' },
   tryFinishes: { gloss: 'Yaltiroq', matte: 'Mat', french: 'Frenç', chrome: 'Xrom' },
@@ -859,7 +856,6 @@ const en: HomeCopy = {
   tryShape: 'Shape',
   tryLength: 'Length',
   tryFinish: 'Finish',
-  trySkin: 'Skin tone',
   tryShapes: { square: 'Square', squoval: 'Squoval', oval: 'Oval', almond: 'Almond' },
   tryLengths: { short: 'Short', medium: 'Medium', long: 'Long' },
   tryFinishes: { gloss: 'Gloss', matte: 'Matte', french: 'French', chrome: 'Chrome' },
