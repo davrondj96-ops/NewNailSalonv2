@@ -6,6 +6,9 @@ import { useI18n, pickLang } from '../../lib/i18n';
 import { useBooking } from '../../context/BookingContext';
 import { useAuth } from '../../context/AuthContext';
 import { setMyFavoriteMaster } from '../../lib/supabase';
+import { Container, Reveal, SectionCard, SectionHeading } from '../ui/Editorial';
+import { DragSlider } from '../ui/DragSlider';
+import { sectionCounter } from '../../lib/homeSections';
 
 interface MastersSectionProps {
   masters: Master[];
@@ -18,26 +21,16 @@ export const MastersSection: React.FC<MastersSectionProps> = ({ masters, isLoadi
   const { isAuthenticated, clientProfile, refreshProfile } = useAuth();
 
   const getMasterSpec = (m: Master) => pickLang(language, m.specialization, m.title_uz, m.title_en);
+  const c = getHomeCopy(language);
   const getMasterBio = (m: Master) => pickLang(language, m.bio, m.bio_uz, m.bio_en);
 
   return (
-    <section id="masters" className="py-20 md:py-28 scroll-mt-28">
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
-        
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div>
-            <div className="eyebrow mb-3 flex items-center gap-2">
-              <span>{getHomeCopy(language).mastersEyebrow}</span>
-            </div>
-            <h2 className="font-serif text-3xl md:text-5xl font-normal leading-tight text-[var(--text)]">
-              {t.ourMastersTitle}
-            </h2>
-            <p className="text-sm text-[var(--text-2)] mt-1.5 max-w-xl font-normal">
-              {t.ourMastersSub}
-            </p>
-          </div>
-        </div>
+    <SectionCard id="masters">
+      <Container>
+        <Reveal className="mb-8">
+          <SectionHeading counter={sectionCounter('masters')} eyebrow={c.mastersEyebrow} title={t.ourMastersTitle} />
+          <p className="text-sm text-[var(--text-muted)] mt-4 max-w-xl">{t.ourMastersSub}</p>
+        </Reveal>
 
         {/* Grid */}
         {isLoading ? (
@@ -47,19 +40,20 @@ export const MastersSection: React.FC<MastersSectionProps> = ({ masters, isLoadi
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <DragSlider hint={c.dragHint} prevLabel={c.prev} nextLabel={c.next}>
             {masters.map((master) => (
               <div
                 key={master.id}
-                className="group relative flex flex-col glass-card p-4 overflow-hidden"
+                className="group relative flex flex-col rounded-3xl bg-[var(--card-tint)] p-4 overflow-hidden shrink-0 snap-start w-[78%] sm:w-[42%] lg:w-[calc((100%-72px)/4)]"
               >
                 {/* Photo & Rating */}
                 <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[var(--almond)] mb-4">
                   <img
                     src={master.photo_url}
                     alt={master.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
                     loading="lazy"
+                    draggable={false}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
                   
@@ -116,7 +110,7 @@ export const MastersSection: React.FC<MastersSectionProps> = ({ masters, isLoadi
                   {/* Booking CTA */}
                   <button
                     onClick={() => openBookingModal(undefined, master)}
-                    className="w-full py-2.5 rounded-full glass hover:neon text-[var(--text)] hover:text-white text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                    className="w-full py-2.5 rounded-xl bg-[var(--card)] hover:neon text-[var(--text)] text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                   >
                     <CalendarPlus className="w-3.5 h-3.5" />
                     <span>Записаться к мастеру</span>
@@ -125,10 +119,9 @@ export const MastersSection: React.FC<MastersSectionProps> = ({ masters, isLoadi
 
               </div>
             ))}
-          </div>
+          </DragSlider>
         )}
-
-      </div>
-    </section>
+      </Container>
+    </SectionCard>
   );
 };

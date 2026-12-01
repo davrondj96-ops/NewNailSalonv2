@@ -1,16 +1,17 @@
 import React from 'react';
 import { useI18n } from '../../lib/i18n';
 import { getHomeCopy } from '../../lib/homeCopy';
-import { Reveal, SectionHeading } from '../ui/Editorial';
+import { Reveal, SectionCard, SectionHeading } from '../ui/Editorial';
+import { sectionCounter } from '../../lib/homeSections';
 
 /** Памятка перед визитом — раскрывающиеся вопросы. */
 export const FaqSection: React.FC = () => {
   const { language } = useI18n();
   const c = getHomeCopy(language);
   return (
-    <section id="faq" className="py-20 md:py-28 scroll-mt-28">
+    <SectionCard id="faq">
       <Reveal className="max-w-3xl mx-auto px-5 sm:px-6 md:px-10">
-        <SectionHeading eyebrow={c.faqEyebrow} title={c.faqTitle} accent={c.faqAccent} align="center" className="mb-12" />
+        <SectionHeading counter={sectionCounter('faq')} eyebrow={c.faqEyebrow} title={c.faqTitle} accent={c.faqAccent} align="center" className="mb-12" />
         <div className="divide-y divide-[var(--hairline)] hairline-t hairline-b">
           {c.faq.map((item) => (
             <details key={item.q} className="group py-5">
@@ -23,6 +24,6 @@ export const FaqSection: React.FC = () => {
           ))}
         </div>
       </Reveal>
-    </section>
+    </SectionCard>
   );
 };

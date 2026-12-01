@@ -3,6 +3,8 @@ import { Star, MessageSquare, Quote, Plus, ShieldCheck, Lock, Image as ImageIcon
 import { Review } from '../../types/database';
 import { getHomeCopy } from '../../lib/homeCopy';
 import { useI18n } from '../../lib/i18n';
+import { SectionHeading } from '../ui/Editorial';
+import { sectionCounter } from '../../lib/homeSections';
 import { useAuth } from '../../context/AuthContext';
 import { submitMyReview, fetchReviews, uploadReviewPhoto, deleteReviewPhotos } from '../../lib/supabase';
 import { PhoneAuthForm } from '../common/PhoneAuthForm';
@@ -161,22 +163,14 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, isLoadi
   };
 
   return (
-    <section id="reviews" className="py-20 md:py-28 scroll-mt-28">
+    <section id="reviews" className="section-card py-14 md:py-20">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="eyebrow mb-3 flex items-center gap-2">
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>{getHomeCopy(language).reviewsEyebrow}</span>
-            </div>
-            <h2 className="font-serif text-3xl md:text-5xl font-normal leading-tight text-[var(--text)]">
-              {t.reviewsTitle}
-            </h2>
-            <p className="text-sm text-[var(--text-2)] mt-1.5 max-w-xl font-normal">
-              {t.reviewsSub}
-            </p>
+            <SectionHeading counter={sectionCounter('reviews')} eyebrow={getHomeCopy(language).reviewsEyebrow} title={t.reviewsTitle} />
+            <p className="text-sm text-[var(--text-muted)] mt-4 max-w-xl">{t.reviewsSub}</p>
           </div>
 
           <button

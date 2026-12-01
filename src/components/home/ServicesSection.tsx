@@ -6,7 +6,8 @@ import { getHomeCopy } from '../../lib/homeCopy';
 import { useBooking } from '../../context/BookingContext';
 import { useHolidayTheme } from '../../context/HolidayThemeContext';
 import { calculateHolidayPrice, getAddonLocalized } from '../../lib/supabase';
-import { Container, Reveal, SectionHeading, formatSum } from '../ui/Editorial';
+import { Container, Reveal, SectionCard, SectionHeading, formatSum } from '../ui/Editorial';
+import { sectionCounter } from '../../lib/homeSections';
 
 interface ServicesSectionProps {
   services: Service[];
@@ -68,15 +69,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ services, isLo
   const serviceName = (s: Service) => pickLang(language, s.name, s.name_uz, s.name_en);
 
   return (
-    <section id="prices" className="py-20 md:py-28 bg-[var(--bg-alt)] hairline-t hairline-b scroll-mt-28">
+    <SectionCard id="prices" tint>
       <Container>
         <Reveal className="mb-12">
-          <SectionHeading eyebrow={c.pricesEyebrow} title={c.pricesTitle} accent={c.pricesAccent} />
+          <SectionHeading counter={sectionCounter('prices')} eyebrow={c.pricesEyebrow} title={c.pricesTitle} accent={c.pricesAccent} />
         </Reveal>
 
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Прайс по категориям */}
-          <div className="lg:col-span-7 bg-[var(--surface)] rounded-2xl hairline p-6 sm:p-10">
+          <div className="lg:col-span-7 bg-[var(--card)] rounded-3xl p-6 sm:p-10">
             {categories.length > 1 && (
               <div className="flex gap-6 hairline-b mb-6 text-sm overflow-x-auto no-scrollbar">
                 {categories.map((cat) => (
@@ -139,7 +140,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ services, isLo
           </div>
 
           {/* Калькулятор */}
-          <div className="lg:col-span-5 bg-[var(--surface)] rounded-2xl hairline p-6 sm:p-8 lg:sticky lg:top-28">
+          <div className="lg:col-span-5 bg-[var(--card)] rounded-3xl p-6 sm:p-8 lg:sticky lg:top-28">
             <div className="flex items-center justify-between gap-3 mb-5">
               <h3 className="font-serif text-2xl text-[var(--text)]">{c.calcTitle}</h3>
               <span className="text-xs px-2.5 py-1 rounded-full bg-[var(--almond)] text-[var(--text-muted)] whitespace-nowrap">
@@ -260,6 +261,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ services, isLo
           </div>
         </Reveal>
       </Container>
-    </section>
+    </SectionCard>
   );
 };

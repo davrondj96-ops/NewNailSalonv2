@@ -2,6 +2,7 @@ import React from 'react';
 import { BookOpen, Clock, ArrowRight, ChevronRight } from 'lucide-react';
 import { Article } from '../../types/database';
 import { useI18n, pickLang, translateCategoryOrTag } from '../../lib/i18n';
+import { SectionHeading } from '../ui/Editorial';
 
 interface ArticlesHomeSectionProps {
   articles: Article[];
@@ -31,22 +32,14 @@ export const ArticlesHomeSection: React.FC<ArticlesHomeSectionProps> = ({
   const previewArticles = articles.slice(0, 3);
 
   return (
-    <section className="py-20 md:py-28 bg-[var(--bg-alt)] hairline-t hairline-b">
+    <section className="section-card section-card--tint py-14 md:py-20">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="eyebrow mb-3 flex items-center gap-2">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>{t.journalTitle}</span>
-            </div>
-            <h2 className="font-serif text-3xl md:text-5xl font-normal leading-tight text-[var(--text)]">
-              {t.articlesTitle}
-            </h2>
-            <p className="text-sm text-[var(--text-2)] mt-1.5 max-w-xl font-normal">
-              {t.articlesSub}
-            </p>
+            <SectionHeading eyebrow={t.journalTitle} title={t.articlesTitle} />
+            <p className="text-sm text-[var(--text-muted)] mt-4 max-w-xl">{t.articlesSub}</p>
           </div>
 
           <button

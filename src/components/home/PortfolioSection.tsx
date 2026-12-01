@@ -4,7 +4,9 @@ import { InspirationItem } from '../../types/database';
 import { useI18n, pickLang, translateCategoryOrTag } from '../../lib/i18n';
 import { getHomeCopy } from '../../lib/homeCopy';
 import { useBooking } from '../../context/BookingContext';
-import { Container, Reveal, SectionHeading } from '../ui/Editorial';
+import { Container, Reveal, SectionCard, SectionHeading } from '../ui/Editorial';
+import { DragSlider } from '../ui/DragSlider';
+import { sectionCounter } from '../../lib/homeSections';
 
 interface PortfolioSectionProps {
   inspos: InspirationItem[];
@@ -12,7 +14,7 @@ interface PortfolioSectionProps {
   onExploreMore: () => void;
 }
 
-const MAX_ITEMS = 6;
+const MAX_ITEMS = 12;
 
 /** Портфолио: фильтр по категориям «Идей», карточки 4:5 и окно «Записаться на такой же образ». */
 export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLoading, onExploreMore }) => {
@@ -47,10 +49,10 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLo
     }`;
 
   return (
-    <section id="portfolio" className="py-20 md:py-28 scroll-mt-28">
+    <SectionCard id="portfolio">
       <Container>
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <SectionHeading eyebrow={c.portfolioEyebrow} title={c.portfolioTitle} accent={c.portfolioAccent} />
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <SectionHeading counter={sectionCounter('portfolio')} eyebrow={c.portfolioEyebrow} title={c.portfolioTitle} accent={c.portfolioAccent} />
           {categories.length > 1 && (
             <div className="flex flex-wrap gap-2">
               <button onClick={() => setFilter('all')} className={chip(filter === 'all')}>
@@ -66,25 +68,25 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLo
         </Reveal>
 
         {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-[68px]">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="aspect-[4/5] rounded-2xl bg-[var(--almond)] animate-pulse" />
+              <div key={i} className="aspect-[4/5] rounded-3xl bg-[var(--almond)] animate-pulse" />
             ))}
           </div>
         ) : visible.length === 0 ? (
           <p className="py-16 text-center text-sm text-[var(--text-muted)] hairline rounded-2xl">{c.portfolioEmpty}</p>
         ) : (
-          <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <DragSlider key={filter} hint={c.dragHint} prevLabel={c.prev} nextLabel={c.next}>
             {visible.map((item) => {
               const title = pickLang(language, item.title, item.title_uz, item.title_en);
               return (
                 <button
                   key={item.id}
                   onClick={() => setOpened(item)}
-                  className="group text-left cursor-pointer rounded-2xl overflow-hidden bg-[var(--surface)] hairline transition-colors duration-500 hover:border-[var(--accent)]"
+                  className="group text-left cursor-pointer rounded-3xl overflow-hidden bg-[var(--card-tint)] shrink-0 snap-start w-[80%] sm:w-[46%] lg:w-[calc((100%-48px)/3)]"
                 >
                   <div className="aspect-[4/5] overflow-hidden img-zoom-wrap bg-[var(--almond)]">
-                    <img src={item.image_url} alt={title} className="w-full h-full object-cover" loading="lazy" />
+                    <img src={item.image_url} alt={title} className="w-full h-full object-cover pointer-events-none" loading="lazy" draggable={false} />
                   </div>
                   <div className="p-5 flex items-center justify-between gap-3">
                     <div className="min-w-0">
@@ -95,18 +97,18 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLo
                         {title}
                       </h3>
                     </div>
-                    <span className="w-8 h-8 shrink-0 rounded-full hairline flex items-center justify-center text-[var(--text-muted)] group-hover:bg-[var(--btn)] group-hover:text-[var(--text)] group-hover:border-[var(--btn)] transition-all">
+                    <span className="w-9 h-9 shrink-0 rounded-xl hairline flex items-center justify-center text-[var(--text-muted)] group-hover:bg-[var(--btn)] group-hover:text-white group-hover:border-[var(--btn)] transition-all">
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </button>
               );
             })}
-          </Reveal>
+          </DragSlider>
         )}
 
         {inspos.length > 0 && (
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <button
               onClick={onExploreMore}
               className="px-7 py-3.5 rounded-full hairline hover:bg-[var(--almond)] text-[var(--text)] text-sm font-medium transition-colors cursor-pointer"
@@ -172,6 +174,6 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLo
           </div>
         </div>
       )}
-    </section>
+    </SectionCard>
   );
 };

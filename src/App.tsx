@@ -99,7 +99,10 @@ function MainLayout() {
       setCurrentTab('home');
       return;
     }
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
   };
 
   // Toast State
@@ -302,14 +305,14 @@ function MainLayout() {
       )}
 
       {/* Editorial Top Bar */}
-      <Header currentTab={currentTab} setCurrentTab={setCurrentTab} />
+      <Header currentTab={currentTab} setCurrentTab={setCurrentTab} onSection={scrollToSection} />
 
       {/* Main Content Area */}
       <main className="flex-1">
         <Suspense fallback={<SectionFallback />}>
         {currentTab === 'home' && (
-          <div>
-            <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
+          <div className="space-y-2.5">
+            <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10 empty:hidden">
               <HolidayBanner
                 onGift={() => {
                   setOpenGift(true);

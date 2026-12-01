@@ -31,7 +31,10 @@ export const Reveal: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ classNa
   );
 };
 
-/** Заголовок раздела: надпись-подзаголовок и serif-заголовок с курсивным акцентом. */
+/**
+ * Заголовок раздела: надпись-подзаголовок, крупный serif-заголовок с курсивным акцентом
+ * и (у разделов главной) счётчик «03 / 07» слева от заголовка.
+ */
 export const SectionHeading: React.FC<{
   eyebrow: string;
   title: string;
@@ -41,19 +44,42 @@ export const SectionHeading: React.FC<{
   eyebrowClassName?: string;
   className?: string;
   as?: 'h1' | 'h2';
-}> = ({ eyebrow, title, accent, after, align = 'left', eyebrowClassName = '', className = '', as = 'h2' }) => {
+  counter?: string;
+}> = ({ eyebrow, title, accent, after, align = 'left', eyebrowClassName = '', className = '', as = 'h2', counter }) => {
   const Tag = as;
+  const heading = (
+    <Tag className="font-serif text-4xl md:text-6xl text-[var(--text)] font-normal leading-[1.05]">
+      {title}
+      {accent && <span className="italic">{accent}</span>}
+      {after}
+    </Tag>
+  );
   return (
-    <div className={`${align === 'center' ? 'text-center mx-auto' : ''} max-w-2xl ${className}`}>
-      <p className={`eyebrow mb-3 ${eyebrowClassName}`}>{eyebrow}</p>
-      <Tag className="font-serif text-3xl md:text-5xl text-[var(--text)] font-normal leading-tight">
-        {title}
-        {accent && <span className="italic">{accent}</span>}
-        {after}
-      </Tag>
+    <div className={`${align === 'center' ? 'text-center mx-auto' : ''} max-w-3xl ${className}`}>
+      <p className={`eyebrow mb-4 ${eyebrowClassName}`}>
+        {counter && <span className="md:hidden text-[var(--text-muted)] tracking-normal mr-3 tabular-nums">{counter}</span>}
+        {eyebrow}
+      </p>
+      {counter ? (
+        <div className={`md:flex md:items-baseline md:gap-6 ${align === 'center' ? 'md:justify-center' : ''}`}>
+          <span className="hidden md:inline text-sm text-[var(--text-muted)] tabular-nums shrink-0">{counter}</span>
+          {heading}
+        </div>
+      ) : (
+        heading
+      )}
     </div>
   );
 };
+
+/** Раздел главной — скруглённая карточка на фоне страницы. */
+export const SectionCard: React.FC<
+  React.HTMLAttributes<HTMLElement> & { tint?: boolean; innerClassName?: string }
+> = ({ tint, className = '', innerClassName = 'py-14 md:py-20', children, ...rest }) => (
+  <section className={`section-card ${tint ? 'section-card--tint' : ''} ${className}`} {...rest}>
+    <div className={innerClassName}>{children}</div>
+  </section>
+);
 
 /** Контейнер страницы — одна ширина для всех разделов. */
 export const Container: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className = '', children, ...rest }) => (

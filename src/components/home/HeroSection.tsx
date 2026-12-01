@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { HomeBanner } from '../../types/database';
 import { useI18n, pickLang } from '../../lib/i18n';
 import { getHomeCopy } from '../../lib/homeCopy';
 import { useBooking } from '../../context/BookingContext';
 import { useHolidayTheme } from '../../context/HolidayThemeContext';
-import { Container } from '../ui/Editorial';
+import { Container, SectionCard } from '../ui/Editorial';
 
 interface HeroSectionProps {
   banners?: HomeBanner[];
@@ -33,11 +33,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
   }, [photos.length]);
 
   const active = photos[index % Math.max(photos.length, 1)];
+  const activeSrc = active?.imageUrl || FALLBACK_PHOTO;
+
+  // Лупа: круг с увеличенным фрагментом фото ходит за курсором (только мышь/тачпад)
+  const archRef = useRef<HTMLDivElement>(null);
+  const lensRef = useRef<HTMLDivElement>(null);
+  const [lensOn, setLensOn] = useState(false);
+  const ZOOM = 2.2;
+  const LENS_R = 85;
+
+  const moveLens = (e: React.PointerEvent<HTMLDivElement>) => {
+    const arch = archRef.current;
+    const lens = lensRef.current;
+    if (!arch || !lens) return;
+    const img = arch.querySelector<HTMLImageElement>('img.opacity-100') ?? arch.querySelector('img');
+    const rect = arch.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    // Учитываем object-cover: фото масштабировано и обрезано по центру
+    const nw = img?.naturalWidth || rect.width;
+    const nh = img?.naturalHeight || rect.height;
+    const scale = Math.max(rect.width / nw, rect.height / nh);
+    const dw = nw * scale;
+    const dh = nh * scale;
+    const ox = (rect.width - dw) / 2;
+    const oy = (rect.height - dh) / 2;
+    lens.style.left = `${x}px`;
+    lens.style.top = `${y}px`;
+    lens.style.backgroundSize = `${dw * ZOOM}px ${dh * ZOOM}px`;
+    lens.style.backgroundPosition = `${-((x - ox) * ZOOM - LENS_R)}px ${-((y - oy) * ZOOM - LENS_R)}px`;
+  };
   const cardTitle = active ? pickLang(language, active.title, active.title_uz, active.title_en) : '';
   const cardSub = active ? pickLang(language, active.subtitle, active.subtitle_uz, active.subtitle_en) : '';
 
   return (
-    <section id="hero" className="pt-8 pb-20 md:pt-16 md:pb-28 overflow-hidden">
+    <SectionCard id="hero" tint className="overflow-hidden" innerClassName="pt-10 pb-16 md:pt-16 md:pb-20">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Текст */}
@@ -99,7 +129,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
           {/* Арочное фото */}
           <div className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md">
-              <div className="arch-top overflow-hidden bg-[var(--almond)] aspect-[4/5] img-zoom-wrap hairline relative">
+              <div
+                ref={archRef}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'mouse') return;
+                  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                  moveLens(e);
+                  setLensOn(true);
+                }}
+                onPointerMove={(e) => e.pointerType === 'mouse' && moveLens(e)}
+                onPointerLeave={() => setLensOn(false)}
+                className={`arch-top overflow-hidden bg-[var(--almond)] aspect-[4/5] relative ${lensOn ? 'cursor-none' : ''}`}
+              >
                 {photos.length > 0 ? (
                   photos.map((b, i) => (
                     <img
@@ -119,9 +160,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
                     className="w-full h-full object-cover"
                   />
                 )}
+                <div
+                  ref={lensRef}
+                  className="hero-lens"
+                  aria-hidden="true"
+                  style={{
+                    backgroundImage: `url("${activeSrc}")`,
+                    opacity: lensOn ? 1 : 0,
+                    transform: `scale(${lensOn ? 1 : 0.6})`,
+                  }}
+                />
               </div>
 
-              <div className="absolute -bottom-6 -left-2 sm:-left-8 bg-[var(--frost-top)] backdrop-blur-md p-4 sm:p-5 rounded-2xl hairline max-w-[240px]">
+              <div className="absolute -bottom-6 -left-2 sm:-left-8 bg-[var(--card)] p-4 sm:p-5 rounded-2xl max-w-[240px] shadow-[0_12px_30px_rgba(44,42,41,0.08)]">
                 {!cardTitle && (
                   <p className="text-[11px] uppercase tracking-widest text-[var(--text-muted)] mb-1">{c.heroCardEyebrow}</p>
                 )}
@@ -132,6 +183,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
           </div>
         </div>
       </Container>
-    </section>
+    </SectionCard>
   );
 };

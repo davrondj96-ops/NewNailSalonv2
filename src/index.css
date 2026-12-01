@@ -18,6 +18,12 @@
  */
 :root {
   --bg: #FAF8F5;
+  /* Фон страницы, на котором лежат карточки разделов */
+  --page: #ECE8E1;
+  --card: #FBFAF7;
+  --card-tint: #F3EBE6;
+  --plate: #FFFFFF;
+  --plate-shadow: 0 0 0 1px rgba(44, 42, 41, 0.06), 0 10px 30px rgba(44, 42, 41, 0.08);
   --bg-alt: #F4F1EC;
   --surface: #FFFEFC;
   --almond: #EFECE6;
@@ -53,6 +59,11 @@
 .dark {
   /* Тёмная тема: тёплый эспрессо вместо неона */
   --bg: #1A1816;
+  --page: #141210;
+  --card: #1E1B19;
+  --card-tint: #262019;
+  --plate: #2E2A27;
+  --plate-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 30px rgba(0, 0, 0, 0.45);
   --bg-alt: #211E1B;
   --surface: #25221F;
   --almond: #2C2825;
@@ -85,7 +96,7 @@
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: var(--bg);
+    background-color: var(--page);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -158,6 +169,13 @@
     transform: none;
   }
 
+  /* hover:neon — основная заливка при наведении (Tailwind не создаёт варианты для своих классов) */
+  .hover\:neon:hover:not(:disabled) {
+    background: var(--btn);
+    border-color: transparent;
+    color: #ffffff !important;
+  }
+
   .neon-dot {
     width: 8px;
     height: 8px;
@@ -175,6 +193,71 @@
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.22);
     color: #FFFFFF;
+  }
+
+  /* Раздел главной — большая скруглённая карточка на фоне страницы */
+  .section-card {
+    margin-inline: 10px;
+    border-radius: 24px;
+    background: var(--card);
+    scroll-margin-top: 92px;
+  }
+  .section-card--tint {
+    background: var(--card-tint);
+  }
+  @media (min-width: 768px) {
+    .section-card {
+      margin-inline: 24px;
+      border-radius: 32px;
+      scroll-margin-top: 100px;
+    }
+  }
+
+  /* Плашка шапки */
+  .plate {
+    background: var(--plate);
+    box-shadow: var(--plate-shadow);
+    border-radius: 16px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Курсор-плашка «Тяните» над слайдерами */
+  .drag-cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    width: 88px;
+    height: 88px;
+    margin: -44px 0 0 -44px;
+    border-radius: 9999px;
+    background: var(--btn);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  }
+
+  /* Лупа на фото первого экрана */
+  .hero-lens {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    margin: -85px 0 0 -85px;
+    border-radius: 9999px;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 18px 40px rgba(44, 42, 41, 0.25), inset 0 0 0 6px rgba(255, 255, 255, 0.18);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .hairline { border: 1px solid var(--hairline); }

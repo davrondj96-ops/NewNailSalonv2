@@ -31,9 +31,9 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate }) => {
   ];
 
   return (
-    <footer className="py-16 bg-[var(--almond)] hairline-t">
+    <footer className="section-card section-card--tint mt-2.5 mb-24 md:mb-6 py-14 md:py-16">
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 hairline-b">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--hairline)]">
           <div className="md:col-span-5 space-y-4">
             <button onClick={() => onNavigate('home')} className="cursor-pointer">
               <Wordmark className="text-3xl" />
@@ -84,14 +84,14 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate }) => {
                 href={telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full py-3 rounded-full hairline text-center text-xs text-[var(--text)] hover:bg-[var(--bg)] transition-colors"
+                className="block w-full py-3 rounded-full hairline text-center text-xs text-[var(--text)] hover:bg-[var(--card)] transition-colors"
               >
                 {c.footerTelegram}
               </a>
             ) : (
               <button
                 onClick={() => onNavigate('chat')}
-                className="block w-full py-3 rounded-full hairline text-center text-xs text-[var(--text)] hover:bg-[var(--bg)] transition-colors cursor-pointer"
+                className="block w-full py-3 rounded-full hairline text-center text-xs text-[var(--text)] hover:bg-[var(--card)] transition-colors cursor-pointer"
               >
                 {t.navChatSalon}
               </button>

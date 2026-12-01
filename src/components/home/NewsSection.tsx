@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Newspaper, Calendar, X, ArrowRight, Sparkles } from 'lucide-react';
 import { NewsItem } from '../../types/database';
 import { useI18n, pickLang, translateCategoryOrTag } from '../../lib/i18n';
+import { SectionHeading } from '../ui/Editorial';
 import { formatTashkentDate } from '../../lib/dateUtils';
 import { FormattedText } from '../common/FormattedText';
 
@@ -58,18 +59,12 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ news = [] }) => {
   const displayNews = news.slice(0, 5);
 
   return (
-    <section className="py-20 md:py-28">
+    <section className="section-card py-14 md:py-20">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         
         {/* Section Header */}
         <div className="mb-8">
-          <div className="eyebrow mb-3 flex items-center gap-2">
-            <Newspaper className="w-3.5 h-3.5" />
-            <span>NailArtistry</span>
-          </div>
-          <h2 className="font-serif text-3xl md:text-5xl font-normal leading-tight text-[var(--text)]">
-            {t.newsTitle}
-          </h2>
+          <SectionHeading eyebrow="NailArtistry" title={t.newsTitle} />
         </div>
 
         {/* News Cards Grid */}
