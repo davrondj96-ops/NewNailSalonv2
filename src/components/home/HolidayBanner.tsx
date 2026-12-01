@@ -22,8 +22,8 @@ export const HolidayBanner: React.FC<HolidayBannerProps> = ({ onGift, onIdeas, i
     return null;
   }
 
-  const primary = holidayTheme.primary_color || '#A855F7';
-  const secondary = holidayTheme.secondary_color || '#EC4899';
+  const primary = holidayTheme.primary_color || '#B58375';
+  const secondary = holidayTheme.secondary_color || '#D9B8AC';
 
   const getDaysLeftText = () => {
     if (holidayTheme.days_left === 0) {
@@ -57,7 +57,7 @@ export const HolidayBanner: React.FC<HolidayBannerProps> = ({ onGift, onIdeas, i
   const ideasLabel = language === 'uz' ? "Bayram g'oyalari" : language === 'en' ? 'Holiday ideas' : 'Идеи к празднику';
 
   return (
-    <div className="w-full relative overflow-hidden rounded-[28px] sm:rounded-[32px] glass p-5 sm:p-7 shadow-2xl border border-[var(--glass-edge-top)] my-6">
+    <div className="w-full relative overflow-hidden rounded-[28px] sm:rounded-[32px] glass p-5 sm:p-7 border border-[var(--glass-edge-top)] my-6">
       {/* Background glow mesh */}
       <div 
         className="absolute -right-20 -top-20 w-72 h-72 rounded-full filter blur-[50px] opacity-40 pointer-events-none"
@@ -96,7 +96,7 @@ export const HolidayBanner: React.FC<HolidayBannerProps> = ({ onGift, onIdeas, i
 
             {/* Discount pill if discount > 0 */}
             {holidayTheme.discount_percent > 0 && (
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-950 font-mono shadow-sm">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-950 shadow-sm">
                 <span>-{holidayTheme.discount_percent}%</span>
                 <span className="text-[10px] font-sans font-semibold uppercase">
                   {language === 'uz' ? 'chegirma' : language === 'en' ? 'off' : 'скидка'}
@@ -105,7 +105,7 @@ export const HolidayBanner: React.FC<HolidayBannerProps> = ({ onGift, onIdeas, i
             )}
 
             {/* Days left pill */}
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass text-[11px] font-medium text-[var(--text-2)] shadow-sm">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass text-[11px] font-medium text-[var(--text-2)]">
               <Clock className="w-3 h-3 text-[var(--accent)]" />
               <span>{getDaysLeftText()}</span>
             </span>
@@ -113,7 +113,7 @@ export const HolidayBanner: React.FC<HolidayBannerProps> = ({ onGift, onIdeas, i
 
           {/* Main Title */}
           {themeTitle && (
-            <h2 className="font-['Unbounded'] text-xl sm:text-2xl md:text-3xl font-bold text-[var(--text)] tracking-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-medium text-[var(--text)]">
               {themeTitle}
             </h2>
           )}

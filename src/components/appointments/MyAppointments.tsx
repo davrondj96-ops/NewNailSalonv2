@@ -156,7 +156,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
   const getStatusBadge = (status: string, noShow?: boolean) => {
     if (noShow) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass border border-rose-500/40 text-rose-400 text-[11px] font-semibold shadow-sm">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass border border-rose-500/40 text-rose-400 text-[11px] font-semibold">
           <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
           <span>{t.noShowBadge}</span>
         </span>
@@ -166,28 +166,28 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
     switch (status) {
       case 'new':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass border border-blue-500/30 text-blue-400 text-[11px] font-semibold shadow-sm">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass border border-blue-500/30 text-blue-400 text-[11px] font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
             <span>{t.statusNew}</span>
           </span>
         );
       case 'confirmed':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold shadow-sm">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             <span>{t.statusConfirmed}</span>
           </span>
         );
       case 'completed':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass text-[var(--text-muted)] text-[11px] font-medium shadow-sm">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass text-[var(--text-muted)] text-[11px] font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-muted)]" />
             <span>{t.statusCompleted}</span>
           </span>
         );
       case 'cancelled':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass border border-rose-500/30 text-rose-400 text-[11px] font-semibold shadow-sm">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass border border-rose-500/30 text-rose-400 text-[11px] font-semibold">
             <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
             <span>{t.statusCancelled}</span>
           </span>
@@ -294,7 +294,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
       <div className="py-12 max-w-md mx-auto px-4">
         <div className="p-6 rounded-3xl glass text-center mb-6">
           <Lock className="w-8 h-8 text-[var(--accent)] mx-auto mb-2" />
-          <h2 className="font-['Unbounded'] text-lg font-bold text-[var(--text)] mb-1">
+          <h2 className="font-serif text-2xl font-medium text-[var(--text)] mb-1">
             Войдите, чтобы увидеть свои записи
           </h2>
           <p className="text-xs text-[var(--text-muted)]">
@@ -312,7 +312,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
         <div>
-          <h1 className="font-['Unbounded'] text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text)]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[var(--text)]">
             {t.appointmentsTitle}
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-2)] font-normal mt-1">
@@ -330,7 +330,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 p-1.5 glass rounded-full mb-8 max-w-md shadow-sm">
+      <div className="flex items-center gap-2 p-1.5 glass rounded-full mb-8 max-w-md">
         <button
           onClick={() => setActiveTab('upcoming')}
           className={`flex-1 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
@@ -373,7 +373,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
       ) : filtered.length === 0 ? (
         <div className="py-16 text-center glass rounded-[24px] p-8 max-w-md mx-auto">
           <Calendar className="w-10 h-10 text-[var(--text-muted)] opacity-50 mx-auto mb-3" />
-          <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)] mb-1">
+          <h3 className="font-serif text-xl font-medium text-[var(--text)] mb-1">
             {t.noAppointments}
           </h3>
           <p className="text-xs text-[var(--text-2)] max-w-sm mx-auto mb-6">
@@ -416,7 +416,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                   {/* Left block */}
                   <div className="flex items-start gap-4">
-                    <div className="w-16 h-16 rounded-2xl overflow-hidden bg-black/10 border border-[var(--glass-edge-top)] shrink-0">
+                    <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[var(--almond)] border border-[var(--glass-edge-top)] shrink-0">
                       <img
                         src={srv?.image_url || 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=400&q=80'}
                         alt={serviceTitle}
@@ -434,10 +434,10 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
                           </span>
                         )}
 
-                        <span className="text-[11px] font-mono text-[var(--text-muted)]">ID: {appt.id.slice(-6)}</span>
+                        <span className="text-[11px] text-[var(--text-muted)]">ID: {appt.id.slice(-6)}</span>
                       </div>
 
-                      <h4 className="font-['Unbounded'] text-base font-bold text-[var(--text)]">
+                      <h4 className="font-serif text-xl font-medium text-[var(--text)]">
                         {serviceTitle}
                       </h4>
 
@@ -466,7 +466,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
                           <span>{masterTitle}</span>
                         </div>
                         <span>·</span>
-                        <div className="flex items-center gap-1 font-mono text-[var(--text)]">
+                        <div className="flex items-center gap-1 text-[var(--text)]">
                           <Calendar className="w-3.5 h-3.5 text-[var(--accent)]" />
                           <span>{dateStr} в {timeStr}</span>
                         </div>
@@ -485,7 +485,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
                   <div className="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end justify-between gap-4 pt-4 md:pt-0 border-t md:border-t-0 border-[var(--glass-edge-bottom)]">
                     <div className="text-left md:text-right">
                       <span className="text-[10px] text-[var(--text-muted)] uppercase block font-semibold">{t.priceCostLabel}</span>
-                      <span className="text-base font-bold text-[var(--accent-hi)] font-mono tabular-nums">
+                      <span className="text-base font-bold text-[var(--accent-hi)] tabular-nums">
                         {formatPrice(appt.price)} {t.currency}
                       </span>
                     </div>
@@ -529,7 +529,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
                         {photoApptIds.has(appt.id) && (
                           <button
                             onClick={() => handleOpenVisitPhotos(appt.id)}
-                            className="px-3.5 py-2 rounded-full glass text-[var(--accent-hi)] hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="px-3.5 py-2 rounded-full glass text-[var(--accent-hi)] hover:text-[var(--text)] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                           >
                             <ImageIcon className="w-3.5 h-3.5" />
                             <span>{t.visitPhotosBtn}</span>
@@ -590,9 +590,9 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
 
       {/* Reschedule Modal */}
       {reschedulingAppt && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-md glass rounded-3xl p-6 shadow-2xl relative border border-[var(--glass-edge-top)] space-y-4">
-            <h3 className="font-['Unbounded'] text-lg font-bold text-[var(--text)]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--overlay)] backdrop-blur-sm">
+          <div className="w-full max-w-md glass rounded-3xl p-6 relative border border-[var(--glass-edge-top)] space-y-4">
+            <h3 className="font-serif text-2xl font-medium text-[var(--text)]">
               {t.rescheduleTitle}
             </h3>
             <p className="text-xs text-[var(--text-2)] font-normal">
@@ -635,11 +635,11 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
                       key={slot.time}
                       disabled={!slot.available}
                       onClick={() => setNewSlot(slot.time)}
-                      className={`py-2 px-3 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer ${
+                      className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                         !slot.available
                           ? 'opacity-30 cursor-not-allowed border-transparent glass'
                           : newSlot === slot.time
-                          ? 'neon text-white shadow-md'
+                          ? 'neon text-white'
                           : 'glass border-[var(--glass-edge-top)] text-[var(--text)] hover:border-[var(--accent)]'
                       }`}
                     >
@@ -653,7 +653,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
             <div className="flex justify-end gap-2 pt-2">
               <button
                 onClick={() => setReschedulingAppt(null)}
-                className="px-4 py-2 rounded-2xl glass text-xs font-semibold text-[var(--text-muted)] hover:text-white cursor-pointer"
+                className="px-4 py-2 rounded-2xl glass text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
               >
                 {t.confirmCancel}
               </button>
@@ -671,10 +671,10 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
 
       {/* Cancel Modal */}
       {cancellingAppt && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-sm glass rounded-3xl p-6 shadow-2xl relative border border-[var(--glass-edge-top)] space-y-4 text-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--overlay)] backdrop-blur-sm">
+          <div className="w-full max-w-sm glass rounded-3xl p-6 relative border border-[var(--glass-edge-top)] space-y-4 text-center">
             <XCircle className="w-10 h-10 text-rose-400 mx-auto" />
-            <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)]">
+            <h3 className="font-serif text-xl font-medium text-[var(--text)]">
               {t.cancelTitle}
             </h3>
             <p className="text-xs text-[var(--text-2)] font-normal leading-relaxed">
@@ -690,7 +690,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
             <div className="flex gap-2 pt-2">
               <button
                 onClick={() => setCancellingAppt(null)}
-                className="flex-1 py-2.5 rounded-2xl glass text-xs font-semibold text-[var(--text)] hover:text-white cursor-pointer"
+                className="flex-1 py-2.5 rounded-2xl glass text-xs font-semibold text-[var(--text)] hover:text-[var(--text)] cursor-pointer"
               >
                 Нет, оставить
               </button>
@@ -708,9 +708,9 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
 
       {/* Leave Review Modal */}
       {reviewAppt && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-md glass rounded-3xl p-6 shadow-2xl relative border border-[var(--glass-edge-top)] space-y-4">
-            <h3 className="font-['Unbounded'] text-lg font-bold text-[var(--text)]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--overlay)] backdrop-blur-sm">
+          <div className="w-full max-w-md glass rounded-3xl p-6 relative border border-[var(--glass-edge-top)] space-y-4">
+            <h3 className="font-serif text-2xl font-medium text-[var(--text)]">
               Ваш отзыв о визите
             </h3>
 
@@ -804,7 +804,7 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
                   <button
                     type="button"
                     onClick={() => setReviewAppt(null)}
-                    className="px-4 py-2 rounded-2xl glass text-xs font-semibold text-[var(--text-muted)] hover:text-white cursor-pointer"
+                    className="px-4 py-2 rounded-2xl glass text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
                   >
                     {t.confirmCancel}
                   </button>
@@ -824,18 +824,18 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
 
       {/* Visit Photos Modal ("Фото до / после") */}
       {photosModalApptId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-lg glass rounded-3xl p-6 shadow-2xl relative border border-[var(--glass-edge-top)] space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--overlay)] backdrop-blur-sm">
+          <div className="w-full max-w-lg glass rounded-3xl p-6 relative border border-[var(--glass-edge-top)] space-y-4">
             <button
               onClick={() => setPhotosModalApptId(null)}
-              className="absolute top-4 right-4 p-2 rounded-full glass hover:bg-white/10 text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 rounded-full glass hover:bg-[var(--almond)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-3">
               <ImageIcon className="w-5 h-5 text-[var(--accent)]" />
-              <h3 className="font-['Unbounded'] text-base sm:text-lg font-bold text-[var(--text)]">
+              <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--text)]">
                 {t.visitPhotosModalTitle}
               </h3>
             </div>

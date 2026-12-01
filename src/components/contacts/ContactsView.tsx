@@ -59,7 +59,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
           <MapPin className="w-3.5 h-3.5" />
           <span>Location & Contacts</span>
         </div>
-        <h1 className="font-['Unbounded'] text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text)]">
+        <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[var(--text)]">
           {t.contactsTitle}
         </h1>
         <p className="text-xs sm:text-sm text-[var(--text-2)] font-normal mt-1">
@@ -68,9 +68,9 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
       </div>
 
       {!hasAnyContact ? (
-        <div className="p-8 text-center glass rounded-3xl max-w-lg mx-auto shadow-sm">
+        <div className="p-8 text-center glass rounded-3xl max-w-lg mx-auto">
           <MapPin className="w-8 h-8 text-[var(--accent)] mx-auto mb-3" />
-          <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)] mb-2">Контакты салона</h3>
+          <h3 className="font-serif text-xl font-medium text-[var(--text)] mb-2">Контакты салона</h3>
           <p className="text-xs text-[var(--text-muted)] mb-4">
             Контактные данные салона настраиваются в панели управления.
           </p>
@@ -90,7 +90,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
             
             {/* Address card */}
             {settings?.salon_address && (
-              <div className="p-6 rounded-3xl glass-card shadow-lg">
+              <div className="p-6 rounded-3xl glass-card">
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-2xl neon flex items-center justify-center text-white shrink-0 shadow-sm">
                     <MapPin className="w-5 h-5" />
@@ -99,7 +99,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
                     <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block font-semibold">
                       Адрес студии
                     </span>
-                    <h3 className="font-['Unbounded'] text-sm sm:text-base font-bold text-[var(--text)] mt-1">
+                    <h3 className="text-sm sm:text-base font-semibold text-[var(--text)] mt-1">
                       {settings.salon_address}
                     </h3>
 
@@ -121,16 +121,16 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
 
             {/* Working hours card */}
             {settings?.salon_working_hours && (
-              <div className="p-6 rounded-3xl glass-card shadow-lg">
+              <div className="p-6 rounded-3xl glass-card">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-2xl glass flex items-center justify-center text-[var(--accent)] shrink-0 shadow-sm">
+                  <div className="w-10 h-10 rounded-2xl glass flex items-center justify-center text-[var(--accent)] shrink-0">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block font-semibold">
                       График работы
                     </span>
-                    <h3 className="font-['Unbounded'] text-sm sm:text-base font-bold text-[var(--text)] mt-1">
+                    <h3 className="text-sm sm:text-base font-semibold text-[var(--text)] mt-1">
                       {settings.salon_working_hours}
                     </h3>
                   </div>
@@ -151,7 +151,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
                   </div>
                   <div>
                     <span className="text-[10px] text-[var(--text-muted)] uppercase block font-semibold">Телефон</span>
-                    <span className="text-xs font-semibold text-[var(--text)] font-mono">
+                    <span className="text-xs font-semibold text-[var(--text)]">
                       {formatPhoneDisplay(settings.salon_phone)}
                     </span>
                   </div>
@@ -170,7 +170,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
                   </div>
                   <div>
                     <span className="text-[10px] text-[var(--text-muted)] uppercase block font-semibold">Telegram</span>
-                    <span className="text-xs font-semibold text-[var(--text)] font-mono">
+                    <span className="text-xs font-semibold text-[var(--text)]">
                       @{settings.salon_telegram.replace(/^@/, '')}
                     </span>
                   </div>
@@ -189,7 +189,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
                   </div>
                   <div>
                     <span className="text-[10px] text-[var(--text-muted)] uppercase block font-semibold">WhatsApp</span>
-                    <span className="text-xs font-semibold text-[var(--text)] font-mono">Написать</span>
+                    <span className="text-xs font-semibold text-[var(--text)]">Написать</span>
                   </div>
                 </a>
               )}
@@ -201,7 +201,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
           {/* Right: Studio Atmosphere */}
           <div className="lg:col-span-6 space-y-4">
             
-            <div className="relative rounded-3xl overflow-hidden aspect-[16/10] glass shadow-2xl">
+            <div className="relative rounded-3xl overflow-hidden aspect-[16/10] glass">
               <img
                 src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=80"
                 alt="Studio Lounge Interior"
@@ -209,7 +209,7 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
               
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl glass flex items-center justify-between shadow-lg">
+              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl chip-photo flex items-center justify-between shadow-lg">
                 <div>
                   <h4 className="text-xs font-bold text-white">{salonName}</h4>
                   <p className="text-[10px] text-white/80">Авторский интерьер и индивидуальный подход</p>
@@ -226,19 +226,19 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
 
             {/* Lounge Amenities */}
             <div className="grid grid-cols-3 gap-3">
-              <div className="p-3.5 rounded-2xl glass text-center shadow-sm">
+              <div className="p-3.5 rounded-2xl glass text-center">
                 <Coffee className="w-5 h-5 text-[var(--accent)] mx-auto mb-1.5" />
                 <span className="text-[11px] font-semibold text-[var(--text)] block">Coffee & Tea</span>
                 <span className="text-[9px] text-[var(--text-muted)]">Горячие напитки</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl glass text-center shadow-sm">
+              <div className="p-3.5 rounded-2xl glass text-center">
                 <Car className="w-5 h-5 text-[var(--accent)] mx-auto mb-1.5" />
                 <span className="text-[11px] font-semibold text-[var(--text)] block">Parking</span>
                 <span className="text-[9px] text-[var(--text-muted)]">Удобная парковка</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl glass text-center shadow-sm">
+              <div className="p-3.5 rounded-2xl glass text-center">
                 <ShieldCheck className="w-5 h-5 text-[var(--accent)] mx-auto mb-1.5" />
                 <span className="text-[11px] font-semibold text-[var(--text)] block">Sterilization</span>
                 <span className="text-[9px] text-[var(--text-muted)]">3-этапная очистка</span>

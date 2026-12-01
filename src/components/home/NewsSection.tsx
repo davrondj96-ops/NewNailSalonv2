@@ -58,17 +58,16 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ news = [] }) => {
   const displayNews = news.slice(0, 5);
 
   return (
-    <section className="py-12 border-t border-[var(--glass-edge-bottom)]">
-      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 md:py-28">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         
         {/* Section Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-[var(--accent)] text-xs font-bold uppercase tracking-wider mb-2">
-            <span className="neon-dot !w-1.5 !h-1.5" />
+          <div className="eyebrow mb-3 flex items-center gap-2">
             <Newspaper className="w-3.5 h-3.5" />
-            <span>Studio Updates</span>
+            <span>NailArtistry</span>
           </div>
-          <h2 className="font-['Unbounded'] text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text)]">
+          <h2 className="font-serif text-3xl md:text-5xl font-normal leading-tight text-[var(--text)]">
             {t.newsTitle}
           </h2>
         </div>
@@ -93,7 +92,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ news = [] }) => {
               >
                 <div className="w-full">
                   {/* News Image Cover (or neon gradient) */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/10">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--almond)]">
                     {item.imageUrl ? (
                       <img
                         src={item.imageUrl}
@@ -110,14 +109,14 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ news = [] }) => {
                     {/* Category badge */}
                     {cat && (
                       <div className="absolute top-3 left-3">
-                        <span className="px-2.5 py-1 rounded-full glass text-white text-[10px] font-semibold tracking-wide shadow-sm">
+                        <span className="px-2.5 py-1 rounded-full chip-photo text-white text-[10px] font-semibold tracking-wide shadow-sm">
                           {cat}
                         </span>
                       </div>
                     )}
 
                     {/* Date badge */}
-                    <div className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full glass text-white text-[10px] font-mono flex items-center gap-1.5 shadow-sm">
+                    <div className="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full chip-photo text-white text-[10px] flex items-center gap-1.5 shadow-sm">
                       <Calendar className="w-3 h-3 text-[var(--accent)]" />
                       <span>{formatTashkentDate(item.publishedAt)}</span>
                     </div>
@@ -125,7 +124,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ news = [] }) => {
 
                   {/* News Copy */}
                   <div className="p-5 space-y-2">
-                    <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
+                    <h3 className="font-serif text-xl font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
                       {title}
                     </h3>
                     {excerpt && (
@@ -157,9 +156,9 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ news = [] }) => {
           onClick={(e) => {
             if (e.target === e.currentTarget) closeModal();
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xl overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[var(--overlay)] backdrop-blur-sm overflow-y-auto"
         >
-          <div className="w-full max-w-2xl glass rounded-3xl sm:rounded-[36px] overflow-hidden shadow-2xl my-auto relative max-h-[90vh] flex flex-col border border-[var(--glass-edge-top)]">
+          <div className="w-full max-w-2xl glass rounded-3xl sm:rounded-[36px] overflow-hidden my-auto relative max-h-[90vh] flex flex-col border border-[var(--glass-edge-top)]">
             
             {/* Header with category and close */}
             <div className="flex items-center justify-between p-4 sm:p-5 border-b border-[var(--glass-edge-bottom)] bg-[var(--glass-top)] shrink-0">
@@ -169,7 +168,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ news = [] }) => {
                     {getNewsCategory(activeNews)}
                   </span>
                 )}
-                <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] font-mono">
+                <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                   <Calendar className="w-3.5 h-3.5 text-[var(--accent)]" />
                   <span>{formatTashkentDate(activeNews.publishedAt)}</span>
                 </div>
@@ -190,7 +189,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ news = [] }) => {
               
               {/* Optional Cover Image */}
               {activeNews.imageUrl && (
-                <div className="relative aspect-[16/9] rounded-2xl overflow-hidden glass bg-black/10">
+                <div className="relative aspect-[16/9] rounded-2xl overflow-hidden glass bg-[var(--almond)]">
                   <img
                     src={activeNews.imageUrl}
                     alt={getNewsTitle(activeNews)}
@@ -202,7 +201,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ news = [] }) => {
               {/* Title */}
               <h2 
                 id="news-modal-title"
-                className="font-['Unbounded'] text-xl sm:text-2xl font-bold text-[var(--text)] leading-tight"
+                className="font-serif text-2xl sm:text-3xl font-medium text-[var(--text)] leading-tight"
               >
                 {getNewsTitle(activeNews)}
               </h2>

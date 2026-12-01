@@ -33,7 +33,11 @@ import { tashkentNow, tashkentDateAt } from './tashkentTime';
 import { Language } from './i18n';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || 'https://ueilwjmurinwivsoorju.supabase.co';
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+// Публичный (anon) ключ проекта предназначен для браузера: доступ к данным ограничен правилами RLS.
+// Его можно переопределить через VITE_SUPABASE_ANON_KEY в .env.
+const PUBLIC_ANON_KEY =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVlaWx3am11cmlud2l2c29vcmp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA0NzcyMTQsImV4cCI6MjEwNjA1MzIxNH0.Mmcac_-l3kiyX5bcuZxtNIFuwjVW1ZfFgQHYSHsMi24';
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || PUBLIC_ANON_KEY;
 
 export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 

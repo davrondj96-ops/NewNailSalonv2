@@ -571,7 +571,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
       {/* Top Profile Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-['Unbounded'] text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text)]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[var(--text)]">
             {t.profileTitle}
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-2)] font-normal mt-1">
@@ -582,7 +582,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
         {isAuthenticated && (
           <button
             onClick={() => signOut()}
-            className="px-4 py-2 rounded-full glass hover:border-rose-500/50 text-xs font-semibold text-rose-400 flex items-center gap-2 cursor-pointer transition-colors max-w-fit shadow-sm"
+            className="px-4 py-2 rounded-full glass hover:border-rose-500/50 text-xs font-semibold text-rose-400 flex items-center gap-2 cursor-pointer transition-colors max-w-fit"
           >
             <LogOut className="w-4 h-4" />
             <span>{t.signOut}</span>
@@ -597,21 +597,21 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
       ) : (
         <>
           {/* Luxury VIP Membership Card */}
-          <div className="relative rounded-[32px] overflow-hidden glass p-6 sm:p-8 shadow-2xl border border-[var(--glass-edge-top)]">
+          <div className="relative rounded-[32px] overflow-hidden glass p-6 sm:p-8 border border-[var(--glass-edge-top)]">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--accent)] opacity-20 rounded-full blur-3xl pointer-events-none" />
 
             <div className="flex flex-col justify-between space-y-6 relative z-10">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full neon flex items-center justify-center text-white font-['Unbounded'] font-bold text-sm shadow-md">
+                  <div className="w-8 h-8 rounded-full neon flex items-center justify-center text-white font-semibold text-sm shadow-md">
                     N
                   </div>
-                  <span className="font-['Unbounded'] tracking-wide text-xs sm:text-sm font-bold uppercase text-[var(--text)]">
+                  <span className="tracking-wide text-xs sm:text-sm font-semibold uppercase text-[var(--text)]">
                     NailArtistry VIP
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full glass text-amber-300 text-xs font-semibold shadow-sm">
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full glass text-amber-300 text-xs font-semibold">
                   <Crown className="w-3.5 h-3.5 fill-amber-300" />
                   <span>Member Card</span>
                 </div>
@@ -620,7 +620,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
               {/* Avatar + User Info */}
               <div className="flex items-center gap-4">
                 <div className="relative group shrink-0">
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden glass border-2 border-[var(--accent)]/50 flex items-center justify-center text-2xl font-bold text-white shadow-xl bg-black/20">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden chip-photo border-2 border-[var(--accent)]/50 flex items-center justify-center text-2xl font-bold text-white shadow-xl bg-[var(--almond)]">
                     {avatarSignedUrl ? (
                       <img src={avatarSignedUrl} alt="Avatar" className="w-full h-full object-cover" />
                     ) : (
@@ -639,8 +639,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
 
                   {/* Camera Menu */}
                   {avatarMenuOpen && (
-                    <div className="absolute top-full left-0 mt-2 z-30 w-48 glass rounded-2xl p-2 shadow-2xl border border-[var(--glass-edge-top)] space-y-1">
-                      <label className="flex items-center gap-2 px-3 py-2 rounded-xl glass hover:bg-white/10 text-xs font-semibold text-[var(--text)] cursor-pointer">
+                    <div className="absolute top-full left-0 mt-2 z-30 w-48 glass rounded-2xl p-2 border border-[var(--glass-edge-top)] space-y-1">
+                      <label className="flex items-center gap-2 px-3 py-2 rounded-xl glass hover:bg-[var(--almond)] text-xs font-semibold text-[var(--text)] cursor-pointer">
                         <Upload className="w-4 h-4 text-[var(--accent)]" />
                         <span>{t.avatarChooseFile}</span>
                         <input
@@ -651,7 +651,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                         />
                       </label>
 
-                      <label className="flex items-center gap-2 px-3 py-2 rounded-xl glass hover:bg-white/10 text-xs font-semibold text-[var(--text)] cursor-pointer">
+                      <label className="flex items-center gap-2 px-3 py-2 rounded-xl glass hover:bg-[var(--almond)] text-xs font-semibold text-[var(--text)] cursor-pointer">
                         <Camera className="w-4 h-4 text-[var(--accent-hi)]" />
                         <span>{t.avatarTakePhoto}</span>
                         <input
@@ -681,10 +681,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                   <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] block mb-0.5 font-semibold">
                     {t.cardHolderLabel}
                   </span>
-                  <h3 className="font-['Unbounded'] text-lg sm:text-xl font-bold text-[var(--text)] tracking-wide">
+                  <h3 className="font-serif text-2xl sm:text-2xl font-medium text-[var(--text)]">
                     {clientProfile?.first_name || t.studioGuestLabel} {clientProfile?.last_name || ''}
                   </h3>
-                  <span className="text-xs font-mono text-[var(--text-2)]">
+                  <span className="text-xs text-[var(--text-2)]">
                     {formatPhoneDisplay(clientProfile?.phone)}
                   </span>
                   {avatarError && (
@@ -704,15 +704,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
 
           {/* Stats Summary */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="p-4 rounded-2xl glass text-center shadow-sm">
+            <div className="p-4 rounded-2xl glass text-center">
               <span className="text-xs text-[var(--text-muted)] block mb-1 font-medium">{t.tabUpcoming}</span>
-              <span className="font-['Unbounded'] text-xl sm:text-2xl font-bold text-[var(--accent-hi)] font-mono tabular-nums">
+              <span className="text-xl sm:text-2xl font-semibold text-[var(--accent-hi)] tabular-nums">
                 {upcomingCount}
               </span>
             </div>
-            <div className="p-4 rounded-2xl glass text-center shadow-sm">
+            <div className="p-4 rounded-2xl glass text-center">
               <span className="text-xs text-[var(--text-muted)] block mb-1 font-medium">{t.tabCompleted}</span>
-              <span className="font-['Unbounded'] text-xl sm:text-2xl font-bold text-[var(--text)] font-mono tabular-nums">
+              <span className="text-xl sm:text-2xl font-semibold text-[var(--text)] tabular-nums">
                 {completedCount}
               </span>
             </div>
@@ -720,7 +720,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
 
           {/* Loyalty Program Card ("Бонусы за визиты") */}
           {loyalty?.enabled && (
-            <div className="p-6 sm:p-8 rounded-3xl glass shadow-lg space-y-4 border border-amber-500/30 relative overflow-hidden">
+            <div className="p-6 sm:p-8 rounded-3xl glass space-y-4 border border-amber-500/30 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
 
               <div className="flex items-center justify-between relative z-10">
@@ -729,7 +729,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                     <Crown className="w-5 h-5 fill-amber-300" />
                   </div>
                   <div>
-                    <h3 className="font-['Unbounded'] text-base sm:text-lg font-bold text-[var(--text)]">
+                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--text)]">
                       {t.loyaltyTitle}
                     </h3>
                     <p className="text-xs text-[var(--text-2)] mt-0.5">
@@ -743,7 +743,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
               <div className="p-4 rounded-2xl glass border border-white/10 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-[var(--text-muted)] font-medium">{t.loyaltyVisitsProgress}</span>
-                  <span className="text-xs font-mono font-bold text-amber-300">
+                  <span className="text-xs font-bold text-amber-300">
                     {loyalty.visits % loyalty.every} / {loyalty.every}
                   </span>
                 </div>
@@ -776,13 +776,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
 
           {/* Waitlist Requests Card ("Лист ожидания") */}
           {waitlistRequests.length > 0 && (
-            <div className="p-6 sm:p-8 rounded-3xl glass shadow-lg space-y-4 border border-blue-500/30">
+            <div className="p-6 sm:p-8 rounded-3xl glass space-y-4 border border-blue-500/30">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-300 shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-['Unbounded'] text-base sm:text-lg font-bold text-[var(--text)]">
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--text)]">
                     {t.waitlistProfileTitle}
                   </h3>
                   <p className="text-xs text-[var(--text-2)] mt-0.5">
@@ -824,7 +824,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                           </span>
                         )}
 
-                        <h4 className="font-['Unbounded'] text-xs sm:text-sm font-bold text-[var(--text)]">
+                        <h4 className="text-xs sm:text-sm font-semibold text-[var(--text)]">
                           {serviceDisplayName}
                         </h4>
 
@@ -867,9 +867,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
           )}
 
           {/* Edit Profile Form */}
-          <div className="p-6 sm:p-8 rounded-3xl glass shadow-lg space-y-6">
+          <div className="p-6 sm:p-8 rounded-3xl glass space-y-6">
             <div className="flex items-center justify-between">
-              <h3 className="font-['Unbounded'] text-lg font-bold text-[var(--text)]">
+              <h3 className="font-serif text-2xl font-medium text-[var(--text)]">
                 {t.editProfile}
               </h3>
               {saveSuccess && (
@@ -921,13 +921,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                     <span className="text-[10px] text-[var(--text-muted)]">Только для чтения</span>
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-[var(--text-muted)] absolute top-3.5 left-3.5" />
+                    <Phone className="w-4 h-4 text-[var(--text-muted)] absolute top-3.5 left-3.5 z-10 pointer-events-none" />
                     <input
                       type="text"
                       readOnly
                       disabled
                       value={formatPhoneDisplay(clientProfile?.phone)}
-                      className="w-full glass text-[var(--text-muted)] rounded-2xl py-3 pl-10 pr-4 text-xs font-mono cursor-not-allowed select-none opacity-70"
+                      className="w-full glass text-[var(--text-muted)] rounded-2xl py-3 pl-10 pr-4 text-xs cursor-not-allowed select-none opacity-70"
                     />
                   </div>
                 </div>
@@ -937,7 +937,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                     {t.telegramLabel}
                   </label>
                   <div className="relative">
-                    <TelegramIcon className="w-4 h-4 text-[var(--text-muted)] absolute top-3.5 left-3.5" />
+                    <TelegramIcon className="w-4 h-4 text-[var(--text-muted)] absolute top-3.5 left-3.5 z-10 pointer-events-none" />
                     <input
                       type="text"
                       value={telegramId}
@@ -957,7 +957,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                   </span>
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-[var(--text-muted)] absolute top-3.5 left-3.5" />
+                  <Calendar className="w-4 h-4 text-[var(--text-muted)] absolute top-3.5 left-3.5 z-10 pointer-events-none" />
                   <input
                     type="date"
                     disabled={Boolean(clientProfile?.birth_date)}
@@ -987,11 +987,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
           </div>
 
           {/* Section 1: Client Preferences Card ("Мои предпочтения") */}
-          <div className="p-6 sm:p-8 rounded-3xl glass shadow-lg space-y-6">
+          <div className="p-6 sm:p-8 rounded-3xl glass space-y-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Sparkles className="w-5 h-5 text-[var(--accent)]" />
-                <h3 className="font-['Unbounded'] text-lg font-bold text-[var(--text)]">
+                <h3 className="font-serif text-2xl font-medium text-[var(--text)]">
                   {t.myPreferencesTitle}
                 </h3>
               </div>
@@ -1025,7 +1025,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                         onClick={() => setPrefShape(isSelected ? '' : item.db)}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${
                           isSelected
-                            ? 'neon text-white border-transparent shadow-md'
+                            ? 'neon text-white border-transparent'
                             : 'glass border-[var(--glass-edge-top)] text-[var(--text)] hover:border-[var(--accent)]/50'
                         }`}
                       >
@@ -1051,7 +1051,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                         onClick={() => setPrefLength(isSelected ? '' : item.db)}
                         className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${
                           isSelected
-                            ? 'neon text-white border-transparent shadow-md'
+                            ? 'neon text-white border-transparent'
                             : 'glass border-[var(--glass-edge-top)] text-[var(--text)] hover:border-[var(--accent)]/50'
                         }`}
                       >
@@ -1119,7 +1119,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
 
           {/* Section 3: Referral Program Card ("Приведи подругу") */}
           {referral?.enabled && (
-            <div className="p-6 sm:p-8 rounded-3xl glass shadow-lg space-y-5 border border-[var(--accent)]/30 relative overflow-hidden">
+            <div className="p-6 sm:p-8 rounded-3xl glass space-y-5 border border-[var(--accent)]/30 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-48 h-48 bg-[var(--accent)]/15 rounded-full blur-2xl pointer-events-none" />
 
               <div className="flex items-center gap-3 relative z-10">
@@ -1127,7 +1127,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                   <Heart className="w-5 h-5 fill-white" />
                 </div>
                 <div>
-                  <h3 className="font-['Unbounded'] text-lg font-bold text-[var(--text)]">
+                  <h3 className="font-serif text-2xl font-medium text-[var(--text)]">
                     {t.referralCardTitle}
                   </h3>
                   <p className="text-xs text-[var(--text-muted)] mt-0.5">
@@ -1158,7 +1158,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                     <span className="text-[10px] uppercase font-semibold text-[var(--text-muted)] block mb-0.5">
                       Ваш промокод:
                     </span>
-                    <span className="font-['Unbounded'] text-xl font-bold tracking-widest text-[var(--accent-hi)] font-mono">
+                    <span className="text-xl font-semibold tracking-widest text-[var(--accent-hi)]">
                       {referral.code}
                     </span>
                   </div>
@@ -1214,7 +1214,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                           value={friendCodeInput}
                           onChange={(e) => setFriendCodeInput(e.target.value.toUpperCase())}
                           placeholder={t.referralCodePlaceholder}
-                          className="flex-1 glass rounded-2xl py-2.5 px-4 text-xs font-mono text-[var(--text)] uppercase focus:outline-none focus:border-[var(--accent)]"
+                          className="flex-1 glass rounded-2xl py-2.5 px-4 text-xs text-[var(--text)] uppercase focus:outline-none focus:border-[var(--accent)]"
                         />
                         <button
                           type="submit"
@@ -1232,11 +1232,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
           )}
 
           {/* Section 4: Gift Certificates ("Подарочные сертификаты") */}
-          <div className="p-6 sm:p-8 rounded-3xl glass shadow-lg space-y-6">
+          <div className="p-6 sm:p-8 rounded-3xl glass space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <Gift className="w-5 h-5 text-[var(--accent)]" />
-                <h3 className="font-['Unbounded'] text-lg font-bold text-[var(--text)]">
+                <h3 className="font-serif text-2xl font-medium text-[var(--text)]">
                   {t.giftCertificatesTitle}
                 </h3>
               </div>
@@ -1283,7 +1283,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                       >
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <span className="font-['Unbounded'] text-sm font-bold text-[var(--text)] font-mono">
+                            <span className="text-sm font-semibold text-[var(--text)]">
                               {cert.amount.toLocaleString('ru-RU')} сум
                             </span>
                             <span
@@ -1320,13 +1320,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
 
                         <div className="flex items-center gap-2">
                           {isActive && cert.code && (
-                            <div className="flex items-center gap-2 glass px-3 py-1.5 rounded-xl border border-[var(--accent)]/40 font-mono text-xs text-[var(--accent-hi)] font-bold">
+                            <div className="flex items-center gap-2 glass px-3 py-1.5 rounded-xl border border-[var(--accent)]/40 text-xs text-[var(--accent-hi)] font-bold">
                               <span>{cert.code}</span>
                               <button
                                 onClick={() => {
                                   navigator.clipboard.writeText(cert.code!);
                                 }}
-                                className="text-[var(--text-muted)] hover:text-white cursor-pointer ml-1"
+                                className="text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer ml-1"
                                 title="Скопировать код"
                               >
                                 <Copy className="w-3.5 h-3.5" />
@@ -1351,10 +1351,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
           </div>
 
           {/* Section 5: Subscriptions & Packages ("Абонементы") */}
-          <div className="p-6 sm:p-8 rounded-3xl glass shadow-lg space-y-6">
+          <div className="p-6 sm:p-8 rounded-3xl glass space-y-6">
             <div className="flex items-center gap-3">
               <PackageIcon className="w-5 h-5 text-[var(--accent)]" />
-              <h3 className="font-['Unbounded'] text-lg font-bold text-[var(--text)]">
+              <h3 className="font-serif text-2xl font-medium text-[var(--text)]">
                 {t.packagesTitle}
               </h3>
             </div>
@@ -1464,10 +1464,10 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                       >
                         <div className="space-y-2">
                           <div className="flex items-start justify-between gap-2">
-                            <h5 className="font-['Unbounded'] text-xs sm:text-sm font-bold text-[var(--text)]">
+                            <h5 className="text-xs sm:text-sm font-semibold text-[var(--text)]">
                               {pkgName}
                             </h5>
-                            <span className="font-['Unbounded'] text-sm font-bold text-[var(--accent-hi)] font-mono shrink-0">
+                            <span className="text-sm font-semibold text-[var(--accent-hi)] shrink-0">
                               {pkg.price.toLocaleString('ru-RU')} сум
                             </span>
                           </div>
@@ -1501,7 +1501,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
       )}
 
       {/* Language Preferences Card */}
-      <div className="p-6 rounded-3xl glass flex items-center justify-between shadow-sm">
+      <div className="p-6 rounded-3xl glass flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Globe className="w-5 h-5 text-[var(--accent)]" />
           <div>
@@ -1529,11 +1529,11 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
 
       {/* MODAL: Request Gift Certificate */}
       {showGiftModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--overlay)] backdrop-blur-sm">
           <div className="glass-panel w-full max-w-lg p-6 sm:p-8 rounded-3xl space-y-5 border border-white/10 shadow-2xl relative">
             <button
               onClick={() => setShowGiftModal(false)}
-              className="absolute top-4 right-4 p-2 rounded-full glass hover:bg-white/10 text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 rounded-full glass hover:bg-[var(--almond)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1542,7 +1542,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
               <div className="w-10 h-10 rounded-2xl neon flex items-center justify-center text-white shrink-0">
                 <Gift className="w-5 h-5" />
               </div>
-              <h3 className="font-['Unbounded'] text-base sm:text-lg font-bold text-[var(--text)]">
+              <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--text)]">
                 {t.buyGiftCertificateBtn}
               </h3>
             </div>
@@ -1575,9 +1575,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                             setGiftAmountChoice(amt);
                             setCustomGiftAmount('');
                           }}
-                          className={`py-2 px-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer border ${
+                          className={`py-2 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                             isSelected
-                              ? 'neon text-white border-transparent shadow-md'
+                              ? 'neon text-white border-transparent'
                               : 'glass text-[var(--text)] border-white/10 hover:border-[var(--accent)]'
                           }`}
                         >
@@ -1592,7 +1592,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                     onClick={() => setGiftAmountChoice(0)}
                     className={`w-full py-2 px-3 rounded-xl text-xs font-medium transition-all cursor-pointer border ${
                       giftAmountChoice === 0
-                        ? 'neon text-white border-transparent shadow-md'
+                        ? 'neon text-white border-transparent'
                         : 'glass text-[var(--text-muted)] border-white/10 hover:border-[var(--accent)]'
                     }`}
                   >
@@ -1607,7 +1607,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                       value={customGiftAmount}
                       onChange={(e) => setCustomGiftAmount(e.target.value)}
                       placeholder="Введите сумму (от 50 000 сум)..."
-                      className="w-full glass rounded-2xl py-2.5 px-4 text-xs font-mono text-[var(--text)] mt-2 focus:outline-none focus:border-[var(--accent)]"
+                      className="w-full glass rounded-2xl py-2.5 px-4 text-xs text-[var(--text)] mt-2 focus:outline-none focus:border-[var(--accent)]"
                     />
                   )}
                 </div>
@@ -1637,7 +1637,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                       value={giftRecipientPhone}
                       onChange={(e) => setGiftRecipientPhone(e.target.value)}
                       placeholder="+998 90 ..."
-                      className="w-full glass rounded-2xl py-2.5 px-4 text-xs font-mono text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                      className="w-full glass rounded-2xl py-2.5 px-4 text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                     />
                   </div>
                 </div>
@@ -1663,7 +1663,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                   <button
                     type="button"
                     onClick={() => setShowGiftModal(false)}
-                    className="px-4 py-2 rounded-2xl glass text-xs font-semibold text-[var(--text-muted)] hover:text-white cursor-pointer"
+                    className="px-4 py-2 rounded-2xl glass text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
                   >
                     {t.confirmCancel}
                   </button>
@@ -1684,7 +1684,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
 
       {/* MODAL: Check Gift Certificate Balance */}
       {showCheckGiftModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--overlay)] backdrop-blur-sm">
           <div className="glass-panel w-full max-w-md p-6 sm:p-8 rounded-3xl space-y-5 border border-white/10 shadow-2xl relative">
             <button
               onClick={() => {
@@ -1693,14 +1693,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                 setCheckGiftError(null);
                 setCheckGiftCodeInput('');
               }}
-              className="absolute top-4 right-4 p-2 rounded-full glass hover:bg-white/10 text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 rounded-full glass hover:bg-[var(--almond)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-3">
               <Search className="w-5 h-5 text-[var(--accent)]" />
-              <h3 className="font-['Unbounded'] text-base sm:text-lg font-bold text-[var(--text)]">
+              <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--text)]">
                 {t.checkGiftModalTitle}
               </h3>
             </div>
@@ -1716,7 +1716,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                   value={checkGiftCodeInput}
                   onChange={(e) => setCheckGiftCodeInput(e.target.value.toUpperCase())}
                   placeholder="GIFT-XXXX-XXXX-XXXX"
-                  className="w-full glass rounded-2xl py-3 px-4 text-xs font-mono font-bold uppercase text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full glass rounded-2xl py-3 px-4 text-xs font-bold uppercase text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -1753,9 +1753,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
 
       {/* MODAL: Avatar Crop / Preview */}
       {avatarCropPreviewUrl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--overlay)] backdrop-blur-sm">
           <div className="glass-panel w-full max-w-sm p-6 rounded-3xl space-y-5 border border-white/10 shadow-2xl text-center">
-            <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)]">
+            <h3 className="font-serif text-xl font-medium text-[var(--text)]">
               {t.avatarPreviewTitle}
             </h3>
 
@@ -1771,7 +1771,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
               <button
                 type="button"
                 onClick={handleCancelAvatarCrop}
-                className="flex-1 py-2.5 rounded-2xl glass text-xs font-semibold text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer"
+                className="flex-1 py-2.5 rounded-2xl glass text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
               >
                 {t.avatarCancelBtn}
               </button>

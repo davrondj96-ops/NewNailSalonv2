@@ -597,7 +597,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
   const isSuccessStep = bookingStep > flowStepKeys.length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[var(--overlay)] backdrop-blur-sm overflow-y-auto">
       <div className="relative w-full max-w-2xl glass-panel p-6 sm:p-8 rounded-[32px] my-auto shadow-2xl border border-[var(--glass-edge-top)] overflow-hidden">
         
         {/* Top Header */}
@@ -606,7 +606,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
             {bookingStep > 1 && !isSuccessStep && (
               <button
                 onClick={prevStep}
-                className="p-2 rounded-full glass hover:bg-white/10 text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-full glass hover:bg-[var(--almond)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -615,7 +615,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
               <span className="text-[10px] uppercase font-bold tracking-widest text-[var(--accent)] block mb-0.5">
                 {!isSuccessStep ? t.stepOf(bookingStep, totalStepCount) : t.onlineBookingLabel}
               </span>
-              <h3 className="font-['Unbounded'] text-base sm:text-lg font-bold text-[var(--text)]">
+              <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--text)]">
                 {isSuccessStep ? t.bookingSuccessTitle : getStepTitle()}
               </h3>
             </div>
@@ -626,7 +626,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
               closeBookingModal();
               resetBooking();
             }}
-            className="p-2 rounded-full glass hover:bg-white/10 text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-full glass hover:bg-[var(--almond)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -664,21 +664,21 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-4 min-w-0">
-                        <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-white/10 bg-black/20">
+                        <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-white/10 bg-[var(--almond)]">
                           <img src={srv.image_url} alt={srv.name} className="w-full h-full object-cover" />
                         </div>
                         <div className="min-w-0">
-                          <h4 className="font-['Unbounded'] text-xs sm:text-sm font-bold text-[var(--text)] truncate">
+                          <h4 className="text-xs sm:text-sm font-semibold text-[var(--text)] truncate">
                             {getServiceName(srv)}
                           </h4>
-                          <p className="text-xs text-[var(--text-muted)] mt-1 font-mono">
+                          <p className="text-xs text-[var(--text-muted)] mt-1">
                             {formatMinutes(srv.duration_minutes, language)}
                           </p>
                         </div>
                       </div>
 
                       <div className="text-right shrink-0">
-                        <span className="font-['Unbounded'] text-sm sm:text-base font-bold text-[var(--accent-hi)] font-mono">
+                        <span className="text-sm sm:text-base font-semibold text-[var(--accent-hi)]">
                           {formatPrice(srv.price)} {t.currency}
                         </span>
                       </div>
@@ -723,7 +723,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                           </div>
 
                           <div className="min-w-0">
-                            <h5 className="font-['Unbounded'] text-xs font-bold text-[var(--text)] truncate">
+                            <h5 className="text-xs font-semibold text-[var(--text)] truncate">
                               {name}
                             </h5>
                             {description && (
@@ -731,7 +731,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                                 {description}
                               </p>
                             )}
-                            <p className="text-[11px] font-mono text-[var(--accent-hi)] mt-1 font-semibold">
+                            <p className="text-[11px] text-[var(--accent-hi)] mt-1 font-semibold">
                               {addon.price === 0
                                 ? t.freeLabel
                                 : `${addon.per_unit ? `${formatPrice(addon.price)} ${t.currency} ${t.perUnitSuffix(unitLabel)}` : `+${formatPrice(addon.price)} ${t.currency}`}`}
@@ -745,17 +745,17 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                             <button
                               type="button"
                               onClick={() => setAddonQty(addon.id, qty - 1)}
-                              className="w-7 h-7 rounded-lg glass text-xs font-bold text-[var(--text)] hover:bg-white/10 flex items-center justify-center cursor-pointer"
+                              className="w-7 h-7 rounded-lg glass text-xs font-bold text-[var(--text)] hover:bg-[var(--almond)] flex items-center justify-center cursor-pointer"
                             >
                               −
                             </button>
-                            <span className="w-5 text-center font-mono text-xs font-bold text-[var(--text)]">
+                            <span className="w-5 text-center text-xs font-bold text-[var(--text)]">
                               {qty}
                             </span>
                             <button
                               type="button"
                               onClick={() => setAddonQty(addon.id, Math.min(addon.max_qty || 10, qty + 1))}
-                              className="w-7 h-7 rounded-lg glass text-xs font-bold text-[var(--text)] hover:bg-white/10 flex items-center justify-center cursor-pointer"
+                              className="w-7 h-7 rounded-lg glass text-xs font-bold text-[var(--text)] hover:bg-[var(--almond)] flex items-center justify-center cursor-pointer"
                             >
                               +
                             </button>
@@ -767,7 +767,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                 </div>
 
                 <div className="pt-3 border-t border-[var(--glass-edge-bottom)] flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <div className="text-xs text-[var(--text-2)] font-mono">
+                  <div className="text-xs text-[var(--text-2)]">
                     {t.totalBeforeDiscounts(formatPrice(totalRawPrice), formatMinutes(totalDurationMinutes, language))}
                   </div>
 
@@ -802,7 +802,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <div>
-                      <h5 className="font-['Unbounded'] text-xs sm:text-sm font-bold text-[var(--text)]">{t.anyMaster}</h5>
+                      <h5 className="text-xs sm:text-sm font-semibold text-[var(--text)]">{t.anyMaster}</h5>
                       <p className="text-xs text-[var(--text-muted)] font-normal">{t.anyMasterDesc}</p>
                     </div>
                   </div>
@@ -836,7 +836,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
 
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <h5 className="font-['Unbounded'] text-xs font-bold text-[var(--text)] truncate">
+                            <h5 className="text-xs font-semibold text-[var(--text)] truncate">
                               {mst.name}
                             </h5>
                           </div>
@@ -864,10 +864,10 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                           <button
                             type="button"
                             onClick={(e) => handleToggleFavoriteMaster(mst.id, e)}
-                            className="p-1.5 rounded-full hover:bg-white/10 text-white transition-transform"
+                            className="p-1.5 rounded-full hover:bg-[var(--almond)] transition-transform"
                             title={isFavorite ? 'Убрать из избранного' : 'В избранное'}
                           >
-                            <Heart className={`w-4 h-4 ${isFavorite ? 'fill-rose-500 text-rose-500' : 'text-white/40 hover:text-rose-400'}`} />
+                            <Heart className={`w-4 h-4 ${isFavorite ? 'fill-rose-500 text-rose-500' : 'text-[var(--text-muted)] hover:text-rose-400'}`} />
                           </button>
                         )}
 
@@ -907,14 +907,14 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                           }}
                           className={`flex flex-col items-center justify-center min-w-[70px] py-3 px-2 rounded-2xl border transition-all cursor-pointer ${
                             isSelected
-                              ? 'neon text-white shadow-lg scale-105'
+                              ? 'neon text-white scale-105'
                               : 'glass border-[var(--glass-edge-top)] text-[var(--text)] hover:border-[var(--accent)]/50'
                           }`}
                         >
                           <span className={`text-[11px] uppercase tracking-wider font-semibold ${isSelected ? 'text-white' : 'text-[var(--text-muted)]'}`}>
                             {weekday}
                           </span>
-                          <span className="font-['Unbounded'] text-lg font-bold my-0.5">
+                          <span className="font-serif text-2xl font-medium my-0.5">
                             {dayNumber}
                           </span>
                           <span className={`text-[10px] ${isSelected ? 'text-white/90' : 'text-[var(--text-muted)]'}`}>
@@ -946,7 +946,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                       <div className="p-4 rounded-2xl glass border border-blue-500/40 text-left space-y-3">
                         <div className="flex items-center gap-2.5 text-blue-300">
                           <Clock className="w-4 h-4 shrink-0 text-blue-400" />
-                          <h5 className="font-['Unbounded'] text-xs font-bold text-[var(--text)]">
+                          <h5 className="text-xs font-semibold text-[var(--text)]">
                             {t.waitlistCardTitle}
                           </h5>
                         </div>
@@ -988,7 +988,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                                     onClick={() => setWaitlistTimeWindow(win.key as any)}
                                     className={`p-2 rounded-xl text-[11px] font-semibold border transition-all cursor-pointer ${
                                       waitlistTimeWindow === win.key
-                                        ? 'bg-[var(--accent)] text-white border-transparent shadow-md'
+                                        ? 'bg-[var(--accent)] text-white border-transparent'
                                         : 'glass border-[var(--glass-edge-top)] text-[var(--text-2)] hover:text-[var(--text)]'
                                     }`}
                                   >
@@ -1030,11 +1030,11 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                             key={slot.time}
                             disabled={!slot.available}
                             onClick={() => setSelectedTimeSlot(slot.time)}
-                            className={`py-2.5 px-3 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer ${
+                            className={`py-2.5 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                               !slot.available
                                 ? 'opacity-30 cursor-not-allowed border-transparent glass'
                                 : isSelected
-                                ? 'neon text-white shadow-md'
+                                ? 'neon text-white'
                                 : 'glass border-[var(--glass-edge-top)] text-[var(--text)] hover:border-[var(--accent)]'
                             }`}
                           >
@@ -1066,7 +1066,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                     <div className="p-4 rounded-2xl glass border border-[var(--accent)]/40 flex items-start gap-3">
                       <Lock className="w-5 h-5 text-[var(--accent)] shrink-0 mt-0.5" />
                       <div>
-                        <h5 className="font-['Unbounded'] text-xs sm:text-sm font-bold text-[var(--text)]">
+                        <h5 className="text-xs sm:text-sm font-semibold text-[var(--text)]">
                           {t.signIn}
                         </h5>
                         <p className="text-xs text-[var(--text-muted)] mt-0.5">
@@ -1084,10 +1084,10 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                           <Check className="w-5 h-5" />
                         </div>
                         <div>
-                          <h5 className="font-['Unbounded'] text-xs sm:text-sm font-bold text-[var(--text)]">
+                          <h5 className="text-xs sm:text-sm font-semibold text-[var(--text)]">
                             {clientProfile?.first_name} {clientProfile?.last_name || ''}
                           </h5>
-                          <p className="text-xs font-mono text-[var(--text-muted)]">
+                          <p className="text-xs text-[var(--text-muted)]">
                             {formatPhoneDisplay(clientProfile?.phone)}
                           </p>
                         </div>
@@ -1133,7 +1133,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                       <img src={selectedService.image_url} alt={selectedService.name} className="w-full h-full object-cover" />
                     </div>
                     <div>
-                      <h4 className="font-['Unbounded'] text-sm sm:text-base font-bold text-[var(--text)]">
+                      <h4 className="text-sm sm:text-base font-semibold text-[var(--text)]">
                         {getServiceName(selectedService)}
                       </h4>
                       <p className="text-xs text-[var(--text-muted)] mt-0.5">
@@ -1147,7 +1147,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                       <CalendarIcon className="w-4 h-4 text-[var(--accent)]" />
                       <span>{selectedDate}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-[var(--text)] font-mono">
+                    <div className="flex items-center gap-2 text-[var(--text)]">
                       <Clock className="w-4 h-4 text-[var(--accent)]" />
                       <span>{selectedTimeSlot} ({formatMinutes(totalDurationMinutes, language)})</span>
                     </div>
@@ -1219,7 +1219,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                             value={giftCodeInput}
                             onChange={(e) => setGiftCodeInput(e.target.value.toUpperCase())}
                             placeholder="GIFT-XXXX-XXXX-XXXX"
-                            className="flex-1 px-3 py-2 rounded-xl glass text-xs font-mono uppercase text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                            className="flex-1 px-3 py-2 rounded-xl glass text-xs uppercase text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                           />
                           <button
                             type="button"
@@ -1247,7 +1247,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                             setPromoErrorMessage(null);
                           }}
                           placeholder={t.promoCodePlaceholder}
-                          className="w-full px-3.5 py-2.5 rounded-xl glass text-xs font-mono uppercase tracking-wider text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                          className="w-full px-3.5 py-2.5 rounded-xl glass text-xs uppercase tracking-wider text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
                         />
                       </div>
                       {appliedPromo ? (
@@ -1455,7 +1455,7 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                 </div>
 
                 <div>
-                  <h3 className="font-['Unbounded'] text-xl sm:text-2xl font-bold text-[var(--text)] mb-2">
+                  <h3 className="font-serif text-2xl sm:text-3xl font-medium text-[var(--text)] mb-2">
                     {t.bookingSuccessTitle}
                   </h3>
                   <p className="text-xs sm:text-sm text-[var(--text-2)] max-w-md mx-auto font-normal leading-relaxed">
@@ -1488,14 +1488,14 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
 
                   <div className="flex justify-between py-1 border-b border-[var(--glass-edge-bottom)]">
                     <span className="text-[var(--text-muted)]">{t.dateTimeLabel}</span>
-                    <span className="font-semibold font-mono text-[var(--text)]">
+                    <span className="font-semibold text-[var(--text)]">
                       {lastCreatedAppointment?.appointment_date || selectedDate} • {lastCreatedAppointment?.start_time || selectedTimeSlot} ({formatMinutes(totalDurationMinutes, language)})
                     </span>
                   </div>
 
                   <div className="flex justify-between py-1 pt-2 text-sm font-bold">
                     <span className="text-[var(--text)]">{t.finalPriceLabel}</span>
-                    <span className="text-[var(--accent-hi)] font-mono">
+                    <span className="text-[var(--accent-hi)]">
                       {formatPrice(
                         lastCreatedAppointment?.price !== undefined
                           ? lastCreatedAppointment.price

@@ -1,14 +1,16 @@
 // Service worker сайта: позволяет установить сайт как приложение и ускоряет повторные открытия.
 // Страница — «сначала сеть» (всегда свежая версия, без сети — последняя сохранённая),
-// файлы сборки (/assets/*, с хешем в имени) и картинки сайта — из кеша.
+// файлы сборки (assets/*, с хешем в имени) и картинки сайта — из кеша.
 // Запросы к Supabase (данные, авторизация, фото) не кешируются.
-const VERSION = 'v1';
+const VERSION = 'v2';
+// Корень сайта (на GitHub Pages — /<repo>/), определяется по адресу самого service worker
+const ROOT = new URL('./', self.location).pathname;
 const STATIC_CACHE = `static-${VERSION}`;
 const PAGE_CACHE = `pages-${VERSION}`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(PAGE_CACHE).then((c) => c.addAll(['/'])).then(() => self.skipWaiting())
+    caches.open(PAGE_CACHE).then((c) => c.addAll([ROOT])).then(() => self.skipWaiting())
   );
 });
 
@@ -31,15 +33,15 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(PAGE_CACHE).then((c) => c.put('/', copy));
+          caches.open(PAGE_CACHE).then((c) => c.put(ROOT, copy));
           return res;
         })
-        .catch(() => caches.match('/'))
+        .catch(() => caches.match(ROOT))
     );
     return;
   }
 
-  if (url.pathname.startsWith('/assets/') || /\.(png|svg|webp|jpg|ico|woff2?)$/.test(url.pathname)) {
+  if (url.pathname.startsWith(ROOT + 'assets/') || /\.(png|svg|webp|jpg|ico|woff2?)$/.test(url.pathname)) {
     event.respondWith(
       caches.match(req).then((hit) =>
         hit ||

@@ -21,10 +21,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     // Открыто в Telegram — как тема Telegram
     const tgScheme = telegramWebApp()?.colorScheme;
     if (tgScheme === 'dark' || tgScheme === 'light') return tgScheme;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'dark';
+    // Фирменная тема студии — светлая; тёмную клиент включает сам
+    return 'light';
   });
 
   useEffect(() => {
@@ -36,23 +34,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     safeSet('nailartistry_theme', theme);
     syncTelegramColors();
   }, [theme]);
-
-  // Listen to system theme change if user hasn't overridden
-  useEffect(() => {
-    try {
-      const media = window.matchMedia('(prefers-color-scheme: dark)');
-      const listener = (e: MediaQueryListEvent) => {
-        const userSaved = safeGet('nailartistry_theme');
-        if (!userSaved) {
-          setThemeState(e.matches ? 'dark' : 'light');
-        }
-      };
-      media.addEventListener('change', listener);
-      return () => media.removeEventListener('change', listener);
-    } catch {
-      // ignore
-    }
-  }, []);
 
   const toggleTheme = () => {
     setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));

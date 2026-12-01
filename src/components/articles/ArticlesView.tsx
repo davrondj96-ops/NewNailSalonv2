@@ -104,7 +104,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
   };
 
   return (
-    <div className="py-8 max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="py-8 max-w-6xl mx-auto px-5 sm:px-6 md:px-10 space-y-8">
       
       {/* Editorial Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -114,7 +114,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
             <BookOpen className="w-3.5 h-3.5" />
             <span>{t.journalTitle}</span>
           </div>
-          <h1 className="font-['Unbounded'] text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text)]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[var(--text)]">
             {t.articlesTitle}
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-2)] font-normal mt-1 max-w-2xl leading-relaxed">
@@ -125,13 +125,13 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
         {/* Search Bar */}
         {articles.length > 0 && (
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Поиск по статьям..."
-              className="w-full glass rounded-full pl-10 pr-4 py-2.5 text-xs text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors shadow-sm"
+              className="w-full glass rounded-full pl-10 pr-4 py-2.5 text-xs text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
             />
           </div>
         )}
@@ -149,7 +149,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                   isSelected
-                    ? 'neon text-white font-semibold shadow-md'
+                    ? 'neon text-white font-semibold'
                     : 'glass text-[var(--text-2)] hover:text-[var(--text)] hover:border-[var(--glass-edge-top)]'
                 }`}
               >
@@ -164,7 +164,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
       {articles.length === 0 ? (
         <div className="py-20 text-center glass rounded-3xl max-w-lg mx-auto p-8">
           <BookOpen className="w-10 h-10 text-[var(--text-muted)] opacity-50 mx-auto mb-3" />
-          <h3 className="font-['Unbounded'] text-lg font-bold text-[var(--text)] mb-2">
+          <h3 className="font-serif text-2xl font-medium text-[var(--text)] mb-2">
             {t.noArticlesAvailable}
           </h3>
           <p className="text-xs text-[var(--text-2)]">
@@ -174,7 +174,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
       ) : filteredArticles.length === 0 ? (
         <div className="py-16 text-center glass rounded-3xl max-w-lg mx-auto p-8">
           <Search className="w-8 h-8 text-[var(--text-muted)] opacity-50 mx-auto mb-2" />
-          <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)] mb-1">
+          <h3 className="font-serif text-xl font-medium text-[var(--text)] mb-1">
             Ничего не найдено
           </h3>
           <p className="text-xs text-[var(--text-2)]">
@@ -187,10 +187,10 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
           {featuredArticle && selectedCategory === 'all' && !searchQuery && (
             <div 
               onClick={() => setActiveArticle(featuredArticle)}
-              className="relative rounded-[32px] overflow-hidden glass-card cursor-pointer group shadow-2xl"
+              className="relative rounded-[32px] overflow-hidden glass-card cursor-pointer group"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-                <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden bg-black/10">
+                <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden bg-[var(--almond)]">
                   {featuredArticle.image_url ? (
                     <img
                       src={featuredArticle.image_url}
@@ -212,14 +212,14 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
                         {getArticleCategory(featuredArticle) || 'Статья'}
                       </span>
                       {featuredArticle.read_time_min > 0 && (
-                        <div className="flex items-center gap-1 text-xs text-[var(--text-muted)] font-mono">
+                        <div className="flex items-center gap-1 text-xs text-[var(--text-muted)]">
                           <Clock className="w-3.5 h-3.5 text-[var(--accent)]" />
                           <span>{featuredArticle.read_time_min} {t.readingTime}</span>
                         </div>
                       )}
                     </div>
 
-                    <h2 className="font-['Unbounded'] text-xl sm:text-2xl font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors leading-tight">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors leading-tight">
                       {getArticleTitle(featuredArticle)}
                     </h2>
 
@@ -255,7 +255,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
                 className="flex flex-col justify-between glass-card overflow-hidden group cursor-pointer"
               >
                 <div>
-                  <div className="relative aspect-[16/10] overflow-hidden bg-black/10">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[var(--almond)]">
                     {art.image_url ? (
                       <img
                         src={art.image_url}
@@ -271,14 +271,14 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
 
                     {getArticleCategory(art) && (
                       <div className="absolute top-3 left-3">
-                        <span className="px-2.5 py-1 rounded-full glass text-white text-[10px] font-semibold shadow-sm">
+                        <span className="px-2.5 py-1 rounded-full chip-photo text-white text-[10px] font-semibold shadow-sm">
                           {getArticleCategory(art)}
                         </span>
                       </div>
                     )}
 
                     {art.read_time_min > 0 && (
-                      <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-full glass text-white text-[10px] font-mono flex items-center gap-1 shadow-sm">
+                      <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-full chip-photo text-white text-[10px] flex items-center gap-1 shadow-sm">
                         <Clock className="w-3 h-3 text-[var(--accent)]" />
                         <span>{art.read_time_min} {t.readingTime}</span>
                       </div>
@@ -286,7 +286,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
                   </div>
 
                   <div className="p-5 space-y-2">
-                    <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
+                    <h3 className="font-serif text-xl font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
                       {getArticleTitle(art)}
                     </h3>
                     <p className="text-xs text-[var(--text-2)] font-normal line-clamp-3 leading-relaxed">
@@ -317,9 +317,9 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveArticle(null);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[var(--overlay)] backdrop-blur-sm overflow-y-auto"
         >
-          <div className="w-full max-w-3xl glass rounded-3xl sm:rounded-[36px] overflow-hidden shadow-2xl my-auto relative max-h-[90vh] flex flex-col border border-[var(--glass-edge-top)]">
+          <div className="w-full max-w-3xl glass rounded-3xl sm:rounded-[36px] overflow-hidden my-auto relative max-h-[90vh] flex flex-col border border-[var(--glass-edge-top)]">
             
             {/* Modal Sticky Top Header */}
             <div className="flex items-center justify-between p-4 sm:p-5 border-b border-[var(--glass-edge-bottom)] bg-[var(--glass-top)] shrink-0">
@@ -328,7 +328,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
                   {getArticleCategory(activeArticle) || 'Журнал'}
                 </span>
                 {activeArticle.read_time_min > 0 && (
-                  <span className="text-xs text-[var(--text-muted)] font-mono">
+                  <span className="text-xs text-[var(--text-muted)]">
                     {activeArticle.read_time_min} {t.readingTime}
                   </span>
                 )}
@@ -369,7 +369,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
               
               {/* Article Cover Image (if present, else neutral gradient) */}
-              <div className="relative aspect-[21/9] rounded-2xl overflow-hidden glass bg-black/10">
+              <div className="relative aspect-[21/9] rounded-2xl overflow-hidden glass bg-[var(--almond)]">
                 {activeArticle.image_url ? (
                   <img
                     src={activeArticle.image_url}
@@ -385,7 +385,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
 
               {/* Title & Author Meta */}
               <div className="space-y-4">
-                <h1 className="font-['Unbounded'] text-xl sm:text-2xl lg:text-3xl font-bold text-[var(--text)] leading-tight">
+                <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-[var(--text)] leading-tight">
                   {getArticleTitle(activeArticle)}
                 </h1>
 
@@ -400,7 +400,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
                   </div>
 
                   {activeArticle.published_at && (
-                    <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] font-mono">
+                    <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                       <Calendar className="w-3.5 h-3.5 text-[var(--accent)]" />
                       <span>{formatTashkentDate(activeArticle.published_at)}</span>
                     </div>
@@ -423,7 +423,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
                 <div className="space-y-6 pt-4 border-t border-[var(--glass-edge-bottom)]">
                   {activeArticle.sections.map((sec, idx) => (
                     <div key={idx} className="space-y-2">
-                      <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)]">
+                      <h3 className="font-serif text-xl font-medium text-[var(--text)]">
                         {sec.title}
                       </h3>
                       <p className="text-sm text-[var(--text-2)] font-normal leading-relaxed">
@@ -489,13 +489,13 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
 
               {/* Recommended Salon Treatment CTA if present */}
               {activeArticle.recommended_service_name && (
-                <div className="p-6 rounded-3xl glass flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl border border-[var(--accent)]">
+                <div className="p-6 rounded-3xl glass flex flex-col sm:flex-row items-center justify-between gap-4 border border-[var(--accent)]">
                   <div>
                     <div className="flex items-center gap-1.5 text-xs text-[var(--accent)] font-semibold uppercase tracking-wider mb-1">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>{t.recommendedService}</span>
                     </div>
-                    <h4 className="font-['Unbounded'] text-base sm:text-lg font-bold text-[var(--text)]">
+                    <h4 className="font-serif text-xl sm:text-2xl font-medium text-[var(--text)]">
                       {activeArticle.recommended_service_name}
                     </h4>
                   </div>

@@ -31,18 +31,17 @@ export const ArticlesHomeSection: React.FC<ArticlesHomeSectionProps> = ({
   const previewArticles = articles.slice(0, 3);
 
   return (
-    <section className="py-12 border-t border-[var(--glass-edge-bottom)]">
-      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 md:py-28 bg-[var(--bg-alt)] hairline-t hairline-b">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="flex items-center gap-2 text-[var(--accent)] text-xs font-bold uppercase tracking-wider mb-2">
-              <span className="neon-dot !w-1.5 !h-1.5" />
+            <div className="eyebrow mb-3 flex items-center gap-2">
               <BookOpen className="w-3.5 h-3.5" />
               <span>{t.journalTitle}</span>
             </div>
-            <h2 className="font-['Unbounded'] text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text)]">
+            <h2 className="font-serif text-3xl md:text-5xl font-normal leading-tight text-[var(--text)]">
               {t.articlesTitle}
             </h2>
             <p className="text-sm text-[var(--text-2)] mt-1.5 max-w-xl font-normal">
@@ -52,7 +51,7 @@ export const ArticlesHomeSection: React.FC<ArticlesHomeSectionProps> = ({
 
           <button
             onClick={onExploreAll}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass hover:neon text-xs font-semibold text-[var(--text)] hover:text-white transition-all cursor-pointer self-start md:self-auto shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass hover:neon text-xs font-semibold text-[var(--text)] hover:text-white transition-all cursor-pointer self-start md:self-auto"
           >
             <span>{t.allArticles}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -74,7 +73,7 @@ export const ArticlesHomeSection: React.FC<ArticlesHomeSectionProps> = ({
               className="flex flex-col justify-between glass-card overflow-hidden group cursor-pointer"
             >
               <div>
-                <div className="relative aspect-[16/10] overflow-hidden bg-black/10">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[var(--almond)]">
                   {art.image_url ? (
                     <img
                       src={art.image_url}
@@ -90,14 +89,14 @@ export const ArticlesHomeSection: React.FC<ArticlesHomeSectionProps> = ({
 
                   {getArticleCategory(art) && (
                     <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-1 rounded-full glass text-white text-[10px] font-semibold shadow-sm">
+                      <span className="px-2.5 py-1 rounded-full chip-photo text-white text-[10px] font-semibold shadow-sm">
                         {getArticleCategory(art)}
                       </span>
                     </div>
                   )}
 
                   {art.read_time_min > 0 && (
-                    <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-full glass text-white text-[10px] font-mono flex items-center gap-1 shadow-sm">
+                    <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-full chip-photo text-white text-[10px] flex items-center gap-1 shadow-sm">
                       <Clock className="w-3 h-3 text-[var(--accent)]" />
                       <span>{art.read_time_min} {t.readingTime}</span>
                     </div>
@@ -105,7 +104,7 @@ export const ArticlesHomeSection: React.FC<ArticlesHomeSectionProps> = ({
                 </div>
 
                 <div className="p-5 space-y-2">
-                  <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
+                  <h3 className="font-serif text-xl font-medium text-[var(--text)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
                     {getArticleTitle(art)}
                   </h3>
                   <p className="text-xs text-[var(--text-2)] font-normal line-clamp-3 leading-relaxed">

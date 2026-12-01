@@ -22,7 +22,7 @@ export const CategoryChips: React.FC<CategoryChipsProps> = ({
         onClick={() => onSelectCategory('all')}
         className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
           selectedCategory === 'all'
-            ? 'neon text-white font-semibold shadow-md'
+            ? 'neon text-white font-semibold'
             : 'glass text-[var(--text-2)] hover:text-[var(--text)] hover:border-[var(--glass-edge-top)]'
         }`}
       >
@@ -35,7 +35,7 @@ export const CategoryChips: React.FC<CategoryChipsProps> = ({
           onClick={() => onSelectCategory(cat)}
           className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
             selectedCategory === cat
-              ? 'neon text-white font-semibold shadow-md'
+              ? 'neon text-white font-semibold'
               : 'glass text-[var(--text-2)] hover:text-[var(--text)] hover:border-[var(--glass-edge-top)]'
           }`}
         >

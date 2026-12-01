@@ -201,7 +201,7 @@ export const AvatarEditor: React.FC<Props> = ({ src, onReady }) => {
           type="button"
           onClick={() => applyZoom(zoom / 1.2)}
           title={t.avatarZoomOut}
-          className="p-2 rounded-full glass text-[var(--text-muted)] hover:text-white cursor-pointer"
+          className="p-2 rounded-full glass text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
         >
           <ZoomOut className="w-4 h-4" />
         </button>
@@ -219,7 +219,7 @@ export const AvatarEditor: React.FC<Props> = ({ src, onReady }) => {
           type="button"
           onClick={() => applyZoom(zoom * 1.2)}
           title={t.avatarZoomIn}
-          className="p-2 rounded-full glass text-[var(--text-muted)] hover:text-white cursor-pointer"
+          className="p-2 rounded-full glass text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
         >
           <ZoomIn className="w-4 h-4" />
         </button>

@@ -198,20 +198,20 @@ export const InspirationViewer: React.FC<InspirationViewerProps> = ({
       onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-[28px] sm:rounded-[32px] glass bg-[var(--bg)]/95 overflow-hidden border border-[var(--glass-edge-top)] shadow-2xl text-[var(--text)]"
+        className="relative w-full max-w-3xl max-h-[92vh] flex flex-col rounded-[28px] sm:rounded-[32px] glass bg-[var(--bg)]/95 overflow-hidden border border-[var(--glass-edge-top)] text-[var(--text)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header / Close & Counter */}
         <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 flex items-center gap-2">
           {hasMultiplePhotos && (
-            <span className="text-xs font-mono font-bold text-white px-3 py-1.5 rounded-full glass bg-black/50 border border-white/10 shadow-sm backdrop-blur-md">
+            <span className="text-xs font-bold text-white px-3 py-1.5 rounded-full chip-photo bg-black/50 border border-white/10 shadow-sm backdrop-blur-md">
               {currentIndex + 1} / {photos.length}
             </span>
           )}
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full glass bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-transform hover:scale-110 cursor-pointer shadow-md border border-white/10"
+            className="w-9 h-9 rounded-full chip-photo bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-transform hover:scale-110 cursor-pointer shadow-md border border-white/10"
             title={t.closeAction || t.close}
             aria-label={t.closeAction || t.close}
           >
@@ -238,7 +238,7 @@ export const InspirationViewer: React.FC<InspirationViewerProps> = ({
               <button
                 type="button"
                 onClick={() => setCurrentIndex((prev) => (prev - 1 + photos.length) % photos.length)}
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-transform hover:scale-110 cursor-pointer shadow-lg border border-white/10"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full chip-photo bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-transform hover:scale-110 cursor-pointer shadow-lg border border-white/10"
                 title={t.prevPhoto}
                 aria-label={t.prevPhoto}
               >
@@ -247,7 +247,7 @@ export const InspirationViewer: React.FC<InspirationViewerProps> = ({
               <button
                 type="button"
                 onClick={() => setCurrentIndex((prev) => (prev + 1) % photos.length)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-transform hover:scale-110 cursor-pointer shadow-lg border border-white/10"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full chip-photo bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition-transform hover:scale-110 cursor-pointer shadow-lg border border-white/10"
                 title={t.nextPhoto}
                 aria-label={t.nextPhoto}
               >
@@ -258,7 +258,7 @@ export const InspirationViewer: React.FC<InspirationViewerProps> = ({
 
           {/* Bottom Dots Indicator - only when multiple photos */}
           {hasMultiplePhotos && (
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full glass bg-black/50 border border-white/10 shadow-sm backdrop-blur-md">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full chip-photo bg-black/50 border border-white/10 shadow-sm backdrop-blur-md">
               {photos.map((_, idx) => (
                 <button
                   key={idx}
@@ -299,7 +299,7 @@ export const InspirationViewer: React.FC<InspirationViewerProps> = ({
         {/* Content Under Photo */}
         <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full glass text-[11px] font-semibold text-[var(--accent-hi)] inline-flex items-center gap-1.5 shadow-sm border border-[var(--glass-edge-top)]">
+            <span className="px-3 py-1 rounded-full glass text-[11px] font-semibold text-[var(--accent-hi)] inline-flex items-center gap-1.5 border border-[var(--glass-edge-top)]">
               {cat}
             </span>
 
@@ -315,7 +315,7 @@ export const InspirationViewer: React.FC<InspirationViewerProps> = ({
           </div>
 
           <div>
-            <h3 className="font-['Unbounded'] text-base sm:text-xl font-bold text-[var(--text)] tracking-tight">
+            <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--text)]">
               {title}
             </h3>
             {desc && (
@@ -331,9 +331,9 @@ export const InspirationViewer: React.FC<InspirationViewerProps> = ({
             <button
               type="button"
               onClick={() => toggleAttachInspo(item)}
-              className={`flex-1 sm:flex-none py-2.5 px-5 rounded-full text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm ${
+              className={`flex-1 sm:flex-none py-2.5 px-5 rounded-full text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 isAttached
-                  ? 'neon text-white shadow-md'
+                  ? 'neon text-white'
                   : 'glass hover:border-[var(--glass-edge-top)] text-[var(--text)]'
               }`}
             >
@@ -367,7 +367,7 @@ export const InspirationViewer: React.FC<InspirationViewerProps> = ({
             <button
               type="button"
               onClick={handleFavoriteClick}
-              className="w-10 h-10 rounded-full glass flex items-center justify-center transition-transform hover:scale-110 cursor-pointer shadow-sm ml-auto"
+              className="w-10 h-10 rounded-full glass flex items-center justify-center transition-transform hover:scale-110 cursor-pointer ml-auto"
               title={t.addToFavorites}
               aria-label={t.addToFavorites}
             >
@@ -375,7 +375,7 @@ export const InspirationViewer: React.FC<InspirationViewerProps> = ({
                 className={`w-4 h-4 ${
                   internalLiked
                     ? 'fill-rose-500 text-rose-500 drop-shadow-[0_0_6px_rgba(244,63,94,0.6)]'
-                    : 'text-[var(--text-muted)] hover:text-white'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
               />
             </button>

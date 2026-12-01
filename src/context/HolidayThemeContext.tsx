@@ -131,7 +131,7 @@ export const HolidayThemeProvider: React.FC<{ children: React.ReactNode }> = ({ 
       const secondary = holidayTheme.secondary_color || primary;
       const bg = holidayTheme.background_color || primary;
 
-      // Calculate on-primary contrast color (white or #1E1530)
+      // Calculate on-primary contrast color (white or #2C2A29)
       const getLuminance = (hex: string): number => {
         const clean = hex.replace('#', '');
         if (clean.length < 6) return 0.5;
@@ -143,11 +143,11 @@ export const HolidayThemeProvider: React.FC<{ children: React.ReactNode }> = ({ 
       };
 
       const pLum = getLuminance(primary);
-      const darkLum = getLuminance('#1E1530');
+      const darkLum = getLuminance('#2C2A29');
       const whiteLum = 1.0;
       const contrastWhite = (whiteLum + 0.05) / (pLum + 0.05);
       const contrastDark = (Math.max(pLum, darkLum) + 0.05) / (Math.min(pLum, darkLum) + 0.05);
-      const onPrimary = contrastDark > contrastWhite ? '#1E1530' : '#FFFFFF';
+      const onPrimary = contrastDark > contrastWhite ? '#2C2A29' : '#FFFFFF';
 
       const themeClass = `holiday-${holidayTheme.key}`;
       root.classList.add('holiday', themeClass);
@@ -155,7 +155,9 @@ export const HolidayThemeProvider: React.FC<{ children: React.ReactNode }> = ({ 
       root.style.setProperty('--accent', primary);
       root.style.setProperty('--accent-hi', primary);
       root.style.setProperty('--accent-deep', secondary);
-      root.style.setProperty('--glow', `${primary}b3`);
+      root.style.setProperty('--glow', `${primary}33`);
+      root.style.setProperty('--btn', primary);
+      root.style.setProperty('--btn-hover', secondary);
       root.style.setProperty('--blob1', primary);
       root.style.setProperty('--blob2', secondary);
       root.style.setProperty('--blob3', bg);
@@ -170,6 +172,8 @@ export const HolidayThemeProvider: React.FC<{ children: React.ReactNode }> = ({ 
         root.style.removeProperty('--accent-hi');
         root.style.removeProperty('--accent-deep');
         root.style.removeProperty('--glow');
+        root.style.removeProperty('--btn');
+        root.style.removeProperty('--btn-hover');
         root.style.removeProperty('--blob1');
         root.style.removeProperty('--blob2');
         root.style.removeProperty('--blob3');

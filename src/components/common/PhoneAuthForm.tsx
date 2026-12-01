@@ -94,7 +94,7 @@ export const PhoneAuthForm: React.FC<PhoneAuthFormProps> = ({
   };
 
   return (
-    <div className="w-full glass rounded-3xl p-6 sm:p-7 shadow-xl border border-[var(--glass-edge-top)]">
+    <div className="w-full glass rounded-3xl p-6 sm:p-7 border border-[var(--glass-edge-top)]">
       {/* Switcher */}
       <div className="flex glass p-1 rounded-full mb-5">
         <button
@@ -176,7 +176,7 @@ export const PhoneAuthForm: React.FC<PhoneAuthFormProps> = ({
                 Имя *
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-[var(--text-muted)] absolute top-3 left-3" />
+                <User className="w-4 h-4 text-[var(--text-muted)] absolute top-3 left-3 z-10 pointer-events-none" />
                 <input
                   type="text"
                   required
@@ -207,14 +207,14 @@ export const PhoneAuthForm: React.FC<PhoneAuthFormProps> = ({
             Номер телефона *
           </label>
           <div className="relative">
-            <Phone className="w-4 h-4 text-[var(--text-muted)] absolute top-3 left-3" />
+            <Phone className="w-4 h-4 text-[var(--text-muted)] absolute top-3 left-3 z-10 pointer-events-none" />
             <input
               type="tel"
               required
               value={phone}
               onChange={handlePhoneChange}
               placeholder="+998 90 123 45 67"
-              className="w-full glass rounded-xl py-2.5 pl-9 pr-3 text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
+              className="w-full glass rounded-xl py-2.5 pl-9 pr-3 text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
             />
           </div>
         </div>
@@ -224,7 +224,7 @@ export const PhoneAuthForm: React.FC<PhoneAuthFormProps> = ({
             Пароль * {mode === 'signup' && '(не менее 6 символов)'}
           </label>
           <div className="relative">
-            <Lock className="w-4 h-4 text-[var(--text-muted)] absolute top-3 left-3" />
+            <Lock className="w-4 h-4 text-[var(--text-muted)] absolute top-3 left-3 z-10 pointer-events-none" />
             <input
               type="password"
               required

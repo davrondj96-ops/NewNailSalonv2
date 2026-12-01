@@ -274,7 +274,7 @@ export const ChatView: React.FC = () => {
       <div className="py-12 max-w-md mx-auto px-4">
         <div className="p-6 rounded-3xl glass text-center mb-6">
           <Lock className="w-8 h-8 text-[var(--accent)] mx-auto mb-2" />
-          <h2 className="font-['Unbounded'] text-lg font-bold text-[var(--text)] mb-1">
+          <h2 className="font-serif text-2xl font-medium text-[var(--text)] mb-1">
             Онлайн-чат со студией
           </h2>
           <p className="text-xs text-[var(--text-muted)]">
@@ -299,7 +299,7 @@ export const ChatView: React.FC = () => {
       />
 
       {/* Container */}
-      <div className="flex flex-col h-[78vh] rounded-3xl glass overflow-hidden shadow-2xl border border-[var(--glass-edge-top)]">
+      <div className="flex flex-col h-[78vh] rounded-3xl glass overflow-hidden border border-[var(--glass-edge-top)]">
         
         {/* Chat Header */}
         <div className="p-4 sm:p-5 bg-[var(--glass-top)] border-b border-[var(--glass-edge-bottom)] flex items-center justify-between">
@@ -312,7 +312,7 @@ export const ChatView: React.FC = () => {
             </div>
 
             <div>
-              <h3 className="font-['Unbounded'] text-sm sm:text-base font-bold text-[var(--text)]">
+              <h3 className="text-sm sm:text-base font-semibold text-[var(--text)]">
                 {t.chatTitle}
               </h3>
               <p className="text-xs text-emerald-400 font-medium flex items-center gap-1">
@@ -323,7 +323,7 @@ export const ChatView: React.FC = () => {
 
           <div className="text-right hidden sm:block">
             <span className="text-[10px] uppercase text-[var(--text-muted)] block font-semibold">Studio Concierge</span>
-            <span className="text-xs text-[var(--text)] font-mono">NailArtistry Studio</span>
+            <span className="text-xs text-[var(--text)]">NailArtistry Studio</span>
           </div>
         </div>
 
@@ -388,13 +388,13 @@ export const ChatView: React.FC = () => {
                   className={`flex items-end gap-2.5 ${isMe ? 'justify-end' : 'justify-start'}`}
                 >
                   {!isMe && (
-                    <div className="w-8 h-8 rounded-full neon flex items-center justify-center text-white text-xs shrink-0 font-['Unbounded'] font-bold">
+                    <div className="w-8 h-8 rounded-full neon flex items-center justify-center text-white text-xs shrink-0 font-semibold">
                       N
                     </div>
                   )}
 
                   <div
-                    className={`max-w-[80%] sm:max-w-md rounded-2xl p-3.5 shadow-md ${
+                    className={`max-w-[80%] sm:max-w-md rounded-2xl p-3.5 ${
                       isMe
                         ? 'neon text-white rounded-br-xs'
                         : 'glass text-[var(--text)] rounded-bl-xs'
@@ -402,7 +402,7 @@ export const ChatView: React.FC = () => {
                   >
                     {/* Attachment image if present */}
                     {displayPhotoUrl && (
-                      <div className="mb-2 rounded-xl overflow-hidden border border-white/10 max-h-60 bg-black/20">
+                      <div className="mb-2 rounded-xl overflow-hidden border border-white/10 max-h-60 bg-[var(--almond)]">
                         <img
                           src={displayPhotoUrl}
                           alt="Вложение"

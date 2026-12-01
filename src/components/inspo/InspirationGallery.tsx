@@ -94,7 +94,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
   });
 
   return (
-    <div className="py-8 max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="py-8 max-w-6xl mx-auto px-5 sm:px-6 md:px-10 space-y-8">
       
       {/* Editorial Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[var(--glass-edge-bottom)]">
@@ -104,7 +104,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
             <Sparkles className="w-3.5 h-3.5" />
             <span>NailArtistry Lookbook</span>
           </div>
-          <h1 className="font-['Unbounded'] text-2xl sm:text-4xl lg:text-5xl font-bold text-[var(--text)] tracking-tight">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium text-[var(--text)]">
             {t.inspoTitle}
           </h1>
           <p className="text-xs sm:text-sm text-[var(--text-2)] font-normal mt-1 max-w-xl">
@@ -114,7 +114,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
 
         {/* Selected Inspos Counter & Quick Book Button */}
         {attachedInspos.length > 0 && (
-          <div className="p-4 rounded-3xl glass flex items-center gap-4 shadow-lg border border-[var(--glass-edge-top)]">
+          <div className="p-4 rounded-3xl glass flex items-center gap-4 border border-[var(--glass-edge-top)]">
             <div className="text-xs">
               <span className="text-[var(--text)] font-semibold block">
                 Выбрано референсов: {attachedInspos.length}
@@ -135,13 +135,13 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
-            <Search className="w-4 h-4 text-[var(--text-muted)] absolute top-3.5 left-4" />
+            <Search className="w-4 h-4 text-[var(--text-muted)] absolute top-3.5 left-4 z-10 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Поиск по названию или стилю (хром, френч, бархат...)"
-              className="w-full glass rounded-full py-3 pl-11 pr-4 text-xs text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors shadow-sm"
+              className="w-full glass rounded-full py-3 pl-11 pr-4 text-xs text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
             />
           </div>
         </div>
@@ -152,7 +152,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
             onClick={() => setSelectedTag('all')}
             className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
               selectedTag === 'all'
-                ? 'neon text-white font-semibold shadow-md'
+                ? 'neon text-white font-semibold'
                 : 'glass text-[var(--text-2)] hover:text-[var(--text)]'
             }`}
           >
@@ -168,7 +168,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
               onClick={() => setSelectedTag(selectedTag === tag ? 'all' : tag)}
               className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                 selectedTag === tag
-                  ? 'neon text-white font-semibold shadow-md'
+                  ? 'neon text-white font-semibold'
                   : 'glass text-[var(--text-2)] hover:text-[var(--text)]'
               }`}
             >
@@ -189,7 +189,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
       ) : filteredItems.length === 0 ? (
         <div className="py-20 text-center glass rounded-3xl p-8 max-w-md mx-auto">
           <Sparkles className="w-8 h-8 text-[var(--text-muted)] opacity-50 mx-auto mb-2" />
-          <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)] mb-1">
+          <h3 className="font-serif text-xl font-medium text-[var(--text)] mb-1">
             Ничего не найдено
           </h3>
           <p className="text-xs text-[var(--text-2)]">
@@ -215,7 +215,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
                 {/* Image */}
                 <div 
                   onClick={() => setSelectedItem(item)}
-                  className="aspect-[3/4] w-full overflow-hidden bg-black/10 relative cursor-pointer"
+                  className="aspect-[3/4] w-full overflow-hidden bg-[var(--almond)] relative cursor-pointer"
                 >
                   <img
                     src={coverUrl}
@@ -229,7 +229,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
                   <button
                     type="button"
                     onClick={(e) => toggleFavorite(item.id, e)}
-                    className="absolute top-3 right-3 w-8 h-8 rounded-full glass flex items-center justify-center transition-transform hover:scale-110 cursor-pointer shadow-sm z-10"
+                    className="absolute top-3 right-3 w-8 h-8 rounded-full chip-photo flex items-center justify-center transition-transform hover:scale-110 cursor-pointer shadow-sm z-10"
                     title={t.addToFavorites}
                     aria-label={t.addToFavorites}
                   >
@@ -243,13 +243,13 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
                   </button>
 
                   {/* Category Pill */}
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full glass text-[10px] text-white font-medium shadow-sm z-10">
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full chip-photo text-[10px] text-white font-medium shadow-sm z-10">
                     {cat}
                   </div>
 
                   {/* Multiple photos count badge: 📷 N */}
                   {photoCount > 1 && (
-                    <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full glass text-[10px] text-white font-medium shadow-sm flex items-center gap-1 z-10 backdrop-blur-md border border-white/10">
+                    <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full chip-photo text-[10px] text-white font-medium shadow-sm flex items-center gap-1 z-10 backdrop-blur-md border border-white/10">
                       <span>📷</span>
                       <span className="font-mono font-bold">{photoCount}</span>
                     </div>
@@ -257,7 +257,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
 
                   {/* Bottom Image Overlay Details */}
                   <div className={`absolute bottom-3 left-3 ${photoCount > 1 ? 'right-16' : 'right-3'} z-10 pointer-events-none`}>
-                    <h3 className="font-['Unbounded'] text-xs sm:text-sm font-bold text-white line-clamp-1">
+                    <h3 className="text-xs sm:text-sm font-semibold text-white line-clamp-1">
                       {title}
                     </h3>
                     {desc && (
@@ -275,7 +275,7 @@ export const InspirationGallery: React.FC<InspirationGalleryProps> = ({ masters,
                     onClick={() => toggleAttachInspo(item)}
                     className={`w-full py-2 px-3 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                       isAttached
-                        ? 'neon text-white shadow-md'
+                        ? 'neon text-white'
                         : 'glass hover:border-[var(--glass-edge-top)] text-[var(--text)]'
                     }`}
                   >

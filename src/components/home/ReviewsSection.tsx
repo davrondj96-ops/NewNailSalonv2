@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Star, MessageSquare, Quote, Plus, ShieldCheck, Lock, Image as ImageIcon, X } from 'lucide-react';
 import { Review } from '../../types/database';
+import { getHomeCopy } from '../../lib/homeCopy';
 import { useI18n } from '../../lib/i18n';
 import { useAuth } from '../../context/AuthContext';
 import { submitMyReview, fetchReviews, uploadReviewPhoto, deleteReviewPhotos } from '../../lib/supabase';
@@ -160,18 +161,17 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, isLoadi
   };
 
   return (
-    <section className="py-12 border-t border-[var(--glass-edge-bottom)]">
-      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 md:py-28">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="flex items-center gap-2 text-[var(--accent)] text-xs font-bold uppercase tracking-wider mb-2">
-              <span className="neon-dot !w-1.5 !h-1.5" />
+            <div className="eyebrow mb-3 flex items-center gap-2">
               <MessageSquare className="w-3.5 h-3.5" />
-              <span>Real Experiences</span>
+              <span>{getHomeCopy(language).reviewsEyebrow}</span>
             </div>
-            <h2 className="font-['Unbounded'] text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--text)]">
+            <h2 className="font-serif text-3xl md:text-5xl font-normal leading-tight text-[var(--text)]">
               {t.reviewsTitle}
             </h2>
             <p className="text-sm text-[var(--text-2)] mt-1.5 max-w-xl font-normal">
@@ -181,7 +181,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, isLoadi
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass hover:neon text-xs font-semibold text-[var(--text)] hover:text-white transition-all cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass hover:neon text-xs font-semibold text-[var(--text)] hover:text-white transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4 text-[var(--accent)]" />
             <span>Оставить отзыв</span>
@@ -198,7 +198,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, isLoadi
         ) : displayReviews.length === 0 ? (
           <div className="py-12 px-6 text-center glass rounded-[24px] max-w-lg mx-auto">
             <MessageSquare className="w-8 h-8 text-[var(--text-muted)] mx-auto mb-2 opacity-50" />
-            <h3 className="font-['Unbounded'] text-base font-bold text-[var(--text)] mb-1">
+            <h3 className="font-serif text-xl font-medium text-[var(--text)] mb-1">
               Пока нет отзывов
             </h3>
             <p className="text-xs text-[var(--text-2)] mb-4 font-normal">
@@ -237,7 +237,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, isLoadi
                     </div>
 
                     {rev.is_verified && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full glass border border-emerald-500/30 text-emerald-400 text-[10px] font-medium shadow-sm">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full glass border border-emerald-500/30 text-emerald-400 text-[10px] font-medium">
                         <ShieldCheck className="w-3 h-3 text-emerald-400" />
                         <span>Проверенный визит</span>
                       </span>
@@ -303,9 +303,9 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, isLoadi
 
       {/* Review Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-md glass rounded-3xl p-6 shadow-2xl relative border border-[var(--glass-edge-top)] space-y-4">
-            <h3 className="font-['Unbounded'] text-lg font-bold text-[var(--text)]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--overlay)] backdrop-blur-sm">
+          <div className="w-full max-w-md glass rounded-3xl p-6 relative border border-[var(--glass-edge-top)] space-y-4">
+            <h3 className="font-serif text-2xl font-medium text-[var(--text)]">
               Ваш отзыв о визите
             </h3>
             <p className="text-xs text-[var(--text-2)] font-normal">
@@ -451,7 +451,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, isLoadi
             <img src={activePhotoUrl} alt="Фото отзыва" className="w-full h-full object-contain max-h-[85vh]" />
             <button
               onClick={() => setActivePhotoUrl(null)}
-              className="absolute top-3 right-3 p-2 rounded-full glass text-white hover:bg-white/20 transition-colors"
+              className="absolute top-3 right-3 p-2 rounded-full chip-photo text-white hover:bg-white/20 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>

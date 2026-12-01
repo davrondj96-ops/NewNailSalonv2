@@ -16,8 +16,8 @@ export const HolidayCornerRibbon: React.FC<HolidayCornerRibbonProps> = ({
     return null;
   }
 
-  const primary = holidayTheme.primary_color || '#A855F7';
-  const secondary = holidayTheme.secondary_color || '#EC4899';
+  const primary = holidayTheme.primary_color || '#B58375';
+  const secondary = holidayTheme.secondary_color || '#D9B8AC';
 
   const config = {
     sm: {
@@ -40,7 +40,7 @@ export const HolidayCornerRibbon: React.FC<HolidayCornerRibbonProps> = ({
       aria-label={themeRibbonText}
     >
       <div
-        className={`absolute transform rotate-45 text-center font-['Unbounded'] font-bold tracking-wider uppercase text-white shadow-lg ${config.ribbon}`}
+        className={`absolute transform rotate-45 text-center font-semibold tracking-wider uppercase text-white shadow-lg ${config.ribbon}`}
         style={{
           background: `linear-gradient(135deg, ${primary}, ${secondary})`,
           boxShadow: `0 4px 15px ${primary}80`,

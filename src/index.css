@@ -1,55 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  /* Light Theme Tokens */
-  --bg: #F4F1FA;
-  --text: #1E1530;
-  --text-2: #524868;
-  --text-muted: #6B6182;
-  --glass-top: rgba(255, 255, 255, 0.85);
-  --glass-bottom: rgba(255, 255, 255, 0.60);
-  --glass-edge-top: #FFFFFF;
-  --glass-edge-bottom: rgba(216, 204, 236, 0.40);
-  --glass-shadow: 0 10px 30px rgba(91, 58, 140, 0.25);
-  --accent: #7E22CE;
-  --accent-hi: #A855F7;
-  --accent-deep: #6B21A8;
-  --glow: rgba(126, 34, 206, 0.60);
-  --blob1: #C4A1F5;
-  --blob2: #F5A8D4;
-  --blob3: #A5C8F7;
-  --blob-opacity: 0.45;
-  /* Матовая шапка: плотная подложка вместо прозрачного стекла */
-  --frost-top: rgba(255, 255, 255, 0.55);
-  --frost-bottom: rgba(246, 241, 252, 0.40);
-  --frost-sheen: rgba(255, 255, 255, 0.45);
-
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Unbounded', cursive, sans-serif;
+  --color-porcelain: var(--bg);
+  --color-almond: var(--almond);
+  --color-sand: var(--sand);
+  --color-blush: var(--blush);
+  --color-sage: var(--sage);
+  --color-rosewood: var(--accent);
+  --color-hairline: var(--hairline);
+}
+
+/*
+ * Палитра «воздушного минимализма»: фарфор, миндаль, розовое дерево, шалфей.
+ * Все компоненты берут цвета из этих переменных.
+ */
+:root {
+  --bg: #FAF8F5;
+  --bg-alt: #F4F1EC;
+  --surface: #FFFEFC;
+  --almond: #EFECE6;
+  --sand: #E4DFD7;
+  --blush: #EBDAD4;
+  --sage: #7F8F77;
+  --hairline: #E2DDD5;
+  --text: #2C2A29;
+  --text-2: #4F4A46;
+  --text-muted: #736C67;
+  --accent: #B58375;
+  --accent-hi: #B58375;
+  --accent-deep: #9E6E61;
+  --btn: #A9786A;
+  --btn-hover: #946556;
+  --glow: rgba(181, 131, 117, 0.18);
+
+  /* Совместимость со старыми именами (стекло → фарфоровые поверхности) */
+  --glass-top: #F3F0EB;
+  --glass-bottom: #ECE8E2;
+  --glass-edge-top: #E2DDD5;
+  --glass-edge-bottom: #E2DDD5;
+  --glass-shadow: 0 1px 2px rgba(44, 42, 41, 0.04), 0 8px 24px rgba(44, 42, 41, 0.04);
+  --frost-top: rgba(250, 248, 245, 0.9);
+  --frost-bottom: rgba(250, 248, 245, 0.9);
+  --frost-sheen: transparent;
+  --overlay: rgba(44, 42, 41, 0.4);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  color-scheme: light;
 }
 
 .dark {
-  /* Dark Theme Tokens */
-  --bg: #07060D;
-  --text: #F5F3FF;
-  --text-2: #C4BCD6;
-  --text-muted: #A198B5;
-  --glass-top: rgba(255, 255, 255, 0.12);
-  --glass-bottom: rgba(255, 255, 255, 0.04);
-  --glass-edge-top: rgba(255, 255, 255, 0.50);
-  --glass-edge-bottom: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.60);
-  --accent: #C08BFA;
-  --accent-hi: #C08BFA;
-  --accent-deep: #7E22CE;
-  --glow: rgba(168, 85, 247, 0.80);
-  --blob1: #7C3AED;
-  --blob2: #DB2777;
-  --blob3: #2563EB;
-  --blob-opacity: 0.55;
-  --frost-top: rgba(40, 30, 58, 0.38);
-  --frost-bottom: rgba(12, 9, 20, 0.58);
-  --frost-sheen: rgba(255, 255, 255, 0.10);
+  /* Тёмная тема: тёплый эспрессо вместо неона */
+  --bg: #1A1816;
+  --bg-alt: #211E1B;
+  --surface: #25221F;
+  --almond: #2C2825;
+  --sand: #3A3531;
+  --blush: #4A3732;
+  --sage: #A3B09B;
+  --hairline: #38332F;
+  --text: #F3EFEA;
+  --text-2: #D8D0C8;
+  --text-muted: #A89F97;
+  --accent: #D7A496;
+  --accent-hi: #D7A496;
+  --accent-deep: #B58375;
+  --btn: #B58375;
+  --btn-hover: #C4917F;
+  --glow: rgba(215, 164, 150, 0.2);
+
+  --glass-top: #2C2825;
+  --glass-bottom: #332E2A;
+  --glass-edge-top: #38332F;
+  --glass-edge-bottom: #38332F;
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --frost-top: rgba(26, 24, 22, 0.9);
+  --frost-bottom: rgba(26, 24, 22, 0.9);
+  --frost-sheen: transparent;
+  --overlay: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
 }
 
 @layer base {
@@ -57,87 +87,67 @@
     font-family: var(--font-sans);
     background-color: var(--bg);
     color: var(--text);
+    -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  h1, h2, h3, h4, .font-heading, .font-display {
+  h1, h2, .font-heading, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: 0;
   }
 }
 
 @layer components {
-  /* Neon Glass Card and Surface Utility */
+  /* Фарфоровая карточка с тонкой линией */
   .glass {
-    background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid var(--glass-edge-bottom);
-    border-top: 1px solid var(--glass-edge-top);
-    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    border-radius: 24px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
     position: relative;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
-                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
-                border-color 0.25s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
   }
 
-  /*
-   * Матовое стекло (шапка), как frosted-панели: цвета фона проступают сильно размытым
-   * сочным пятном, сверху — диагональный блик и зерно, светлая кромка по контуру.
-   */
+  /* Шапка: полупрозрачный фарфор с размытием */
   .glass-frosted {
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
-      linear-gradient(115deg, var(--frost-sheen) 0%, transparent 38%, transparent 62%, var(--frost-sheen) 100%),
-      linear-gradient(180deg, var(--frost-top), var(--frost-bottom));
-    backdrop-filter: blur(40px) saturate(180%) brightness(1.05);
-    -webkit-backdrop-filter: blur(40px) saturate(180%) brightness(1.05);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-top-color: rgba(255, 255, 255, 0.38);
-    box-shadow:
-      0 12px 40px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    background: var(--frost-top);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--hairline);
     position: relative;
   }
 
-  /* Interactive Glass Card with Subtle Lift and Highlight */
+  /* Поверхность модальных окон */
+  .glass-panel {
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 24px 60px rgba(44, 42, 41, 0.18);
+  }
+
   .glass-card {
-    background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid var(--glass-edge-bottom);
-    border-top: 1px solid var(--glass-edge-top);
-    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    border-radius: 24px;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
-                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
-                border-color 0.25s ease;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .glass-card:hover {
-    transform: translateY(-2px);
-    border-top-color: rgba(255, 255, 255, 0.7);
-    border-color: rgba(168, 85, 247, 0.35);
-    box-shadow: var(--glass-shadow), 0 0 20px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--hairline));
   }
 
-  /* Neon Primary Button and Active Badge Utility */
+  /* Основная кнопка: розовое дерево, без свечения */
   .neon {
-    background: linear-gradient(180deg, var(--accent-hi), var(--accent-deep));
+    background: var(--btn);
     color: #FFFFFF !important;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow: 0 0 18px var(--glow), 0 6px 20px var(--glow);
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
-                box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
-                opacity 0.2s ease;
+    border: 1px solid transparent;
+    transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.2s ease;
   }
 
   .neon:hover:not(:disabled) {
-    box-shadow: 0 0 24px var(--glow), 0 8px 26px var(--glow);
-    transform: translateY(-1px);
+    background: var(--btn-hover);
   }
 
   .neon:active:not(:disabled) {
@@ -146,12 +156,10 @@
 
   .neon:disabled {
     opacity: 0.45;
-    box-shadow: none;
     cursor: not-allowed;
     transform: none;
   }
 
-  /* Neon Dot Indicator */
   .neon-dot {
     width: 8px;
     height: 8px;
@@ -159,83 +167,77 @@
     min-height: 8px;
     border-radius: 9999px;
     background-color: var(--accent);
-    box-shadow: 0 0 10px var(--glow);
     display: inline-block;
   }
-}
 
-/* Background Animated Blobs */
-@keyframes blob-drift-1 {
-  0% {
-    transform: translate(0px, 0px) scale(1);
+  /* Подпись или кнопка поверх фотографии */
+  .chip-photo {
+    background: rgba(28, 25, 23, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
   }
-  33% {
-    transform: translate(40px, -30px) scale(1.08);
-  }
-  66% {
-    transform: translate(-30px, 25px) scale(0.95);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-}
 
-@keyframes blob-drift-2 {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(-35px, 35px) scale(1.06);
-  }
-  66% {
-    transform: translate(25px, -20px) scale(0.96);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-}
+  .hairline { border: 1px solid var(--hairline); }
+  .hairline-t { border-top: 1px solid var(--hairline); }
+  .hairline-b { border-bottom: 1px solid var(--hairline); }
+  .arch-top { border-radius: 260px 260px 16px 16px; }
 
-@keyframes blob-drift-3 {
-  0% {
-    transform: translate(0px, 0px) scale(1);
+  .eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
   }
-  33% {
-    transform: translate(30px, 20px) scale(0.94);
+
+  /* Плавное появление при прокрутке */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  66% {
-    transform: translate(-25px, -25px) scale(1.07);
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
   }
-  100% {
-    transform: translate(0px, 0px) scale(1);
+
+  .img-zoom-wrap img {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .img-zoom-wrap:hover img,
+  .group:hover .img-zoom-wrap img {
+    transform: scale(1.04);
   }
 }
 
-.animate-blob-1 {
-  animation: blob-drift-1 24s ease-in-out infinite alternate;
+/* Мягкое появление окон и меню */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
-
-.animate-blob-2 {
-  animation: blob-drift-2 28s ease-in-out infinite alternate;
-}
-
-.animate-blob-3 {
-  animation: blob-drift-3 22s ease-in-out infinite alternate;
+.animate-fade-in {
+  animation: fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-blob-1,
-  .animate-blob-2,
-  .animate-blob-3 {
+  .animate-fade-in {
     animation: none !important;
   }
   .glass,
   .glass-card,
-  .neon {
+  .neon,
+  .reveal,
+  .img-zoom-wrap img {
     transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* Custom scrollbar for neon glass theme */
+/* Тонкая полоса прокрутки */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -246,7 +248,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--glass-edge-top);
+  background: var(--sand);
   border-radius: 9999px;
 }
 

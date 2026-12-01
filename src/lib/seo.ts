@@ -94,8 +94,8 @@ export function updateStructuredData(settings: PublicSettings | null, rating?: {
     '@context': 'https://schema.org',
     '@type': 'NailSalon',
     name: settings.salon_name || 'NailArtistry',
-    url: window.location.origin + '/',
-    image: window.location.origin + '/og-image.png',
+    url: window.location.origin + import.meta.env.BASE_URL,
+    image: window.location.origin + import.meta.env.BASE_URL + 'og-image.png',
     priceRange: '$$',
   };
   if (settings.salon_phone) data.telephone = settings.salon_phone;

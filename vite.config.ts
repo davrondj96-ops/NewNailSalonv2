@@ -17,6 +17,8 @@ function siteUrl(url: string): Plugin {
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
+    // Для GitHub Pages сайт живёт по адресу /<repo>/ — путь задаётся в BASE_PATH при сборке
+    base: process.env.BASE_PATH || '/',
     plugins: [react(), tailwindcss(), siteUrl(env.VITE_SITE_URL || 'https://nailartistry.uz')],
     resolve: {
       alias: {

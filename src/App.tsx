@@ -40,7 +40,11 @@ import { BottomNav } from './components/common/BottomNav';
 import { HeroSection } from './components/home/HeroSection';
 import { ServicesSection } from './components/home/ServicesSection';
 import { MastersSection } from './components/home/MastersSection';
-import { InspoPreviewSection } from './components/home/InspoPreviewSection';
+import { PortfolioSection } from './components/home/PortfolioSection';
+import { PhilosophySection } from './components/home/PhilosophySection';
+import { SterilizationSection } from './components/home/SterilizationSection';
+import { FaqSection } from './components/home/FaqSection';
+import { Footer } from './components/common/Footer';
 import { ReviewsSection } from './components/home/ReviewsSection';
 import { ArticlesHomeSection } from './components/home/ArticlesHomeSection';
 import { NewsSection } from './components/home/NewsSection';
@@ -86,6 +90,17 @@ function MainLayout() {
   // Праздничный баннер: «Идеи к празднику» (тег в «Идеях») и «Подарить сертификат» (окно в профиле)
   const [inspoTag, setInspoTag] = useState<string | null>(null);
   const [openGift, setOpenGift] = useState(false);
+
+  // Переход к разделу главной (#prices, #faq…): с другой вкладки — сначала на главную
+  const pendingSection = useRef<string | null>(null);
+  const scrollToSection = (id: string) => {
+    if (currentTab !== 'home') {
+      pendingSection.current = id;
+      setCurrentTab('home');
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   // Toast State
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
@@ -233,7 +248,13 @@ function MainLayout() {
   useEffect(() => {
     syncTabToUrl(currentTab);
     updateSeo(currentTab, language, settings);
-    window.scrollTo({ top: 0 });
+    const section = pendingSection.current;
+    pendingSection.current = null;
+    if (section && currentTab === 'home') {
+      requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({ block: 'start' }));
+    } else {
+      window.scrollTo({ top: 0 });
+    }
   }, [currentTab, language, settings]);
 
   // Разметка для поисковиков: салон, адрес, телефон, рейтинг по отзывам
@@ -254,11 +275,11 @@ function MainLayout() {
   }, [isLoading, services, masters, openBookingModal]);
 
   return (
-    <div className="min-h-screen flex flex-col text-[var(--text)] selection:bg-[var(--accent)] selection:text-white pb-24 md:pb-8 relative">
+    <div className="min-h-screen flex flex-col text-[var(--text)] selection:bg-[var(--accent)] selection:text-white pb-20 md:pb-0 relative">
       <NeonBackground />
       
       {toastMessage && (
-        <div className="fixed top-4 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl shadow-2xl glass border border-[var(--glass-edge-top)] flex items-center gap-3 text-xs font-semibold animate-in fade-in slide-in-from-top-2">
+        <div className="fixed top-4 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl glass border border-[var(--glass-edge-top)] flex items-center gap-3 text-xs font-semibold animate-in fade-in slide-in-from-top-2">
           {toastMessage.type === 'success' ? (
             <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
           ) : (
@@ -267,7 +288,7 @@ function MainLayout() {
           <span className="flex-1 text-[var(--text)]">{toastMessage.text}</span>
           <button
             onClick={() => setToastMessage(null)}
-            className="p-1 rounded-lg hover:bg-white/10 text-[var(--text-muted)] hover:text-white cursor-pointer"
+            className="p-1 rounded-lg hover:bg-[var(--almond)] text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -284,11 +305,11 @@ function MainLayout() {
       <Header currentTab={currentTab} setCurrentTab={setCurrentTab} />
 
       {/* Main Content Area */}
-      <main className="flex-1 mt-4">
+      <main className="flex-1">
         <Suspense fallback={<SectionFallback />}>
         {currentTab === 'home' && (
-          <div className="space-y-6">
-            <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div>
+            <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
               <HolidayBanner
                 onGift={() => {
                   setOpenGift(true);
@@ -302,32 +323,30 @@ function MainLayout() {
               />
             </div>
 
-            <HeroSection 
-              banners={banners}
-              services={services} 
-              masters={masters} 
-              onExploreInspo={() => setCurrentTab('inspo')} 
+            <HeroSection banners={banners} onCalculate={() => scrollToSection('prices')} />
+            <PhilosophySection />
+            <PortfolioSection
+              inspos={inspos}
+              isLoading={isLoading}
+              onExploreMore={() => setCurrentTab('inspo')}
             />
             <ServicesSection services={services} isLoading={isLoading} />
             <MastersSection masters={masters} isLoading={isLoading} />
-            <InspoPreviewSection 
-              inspos={inspos} 
-              isLoading={isLoading} 
-              onExploreMore={() => setCurrentTab('inspo')} 
-            />
-            <ArticlesHomeSection 
+            <SterilizationSection />
+            <ReviewsSection reviews={reviews} isLoading={isLoading} />
+            <ArticlesHomeSection
               articles={articles}
               onExploreAll={() => {
                 setSelectedArticleId(null);
                 setCurrentTab('articles');
-              }} 
+              }}
               onSelectArticle={(art) => {
                 setSelectedArticleId(art.id);
                 setCurrentTab('articles');
               }}
             />
-            <ReviewsSection reviews={reviews} isLoading={isLoading} />
             <NewsSection news={news} />
+            <FaqSection />
           </div>
         )}
 
@@ -367,44 +386,7 @@ function MainLayout() {
         </Suspense>
       </main>
 
-      {/* Glass Footer */}
-      <footer className="border-t border-[var(--glass-edge-bottom)] py-10 mt-16 bg-[var(--glass-bottom)] backdrop-blur-md">
-        <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[var(--text-muted)]">
-          <div className="flex items-center gap-3">
-            <div className="w-6 h-6 rounded-full neon flex items-center justify-center text-white font-['Unbounded'] font-bold text-xs">
-              N
-            </div>
-            <span className="font-['Unbounded'] tracking-wide text-xs text-[var(--text)] uppercase font-bold">
-              {settings?.salon_name || 'NailArtistry Studio'}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5 sm:gap-6">
-            <button onClick={() => setCurrentTab('home')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
-              {t.navHome}
-            </button>
-            <button onClick={() => setCurrentTab('articles')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
-              {t.navArticles}
-            </button>
-            <button onClick={() => setCurrentTab('inspo')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
-              {t.navInspo}
-            </button>
-            <button onClick={() => setCurrentTab('appointments')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
-              {t.navAppointments}
-            </button>
-            <button onClick={() => setCurrentTab('reviews')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
-              {t.navReviews}
-            </button>
-            <button onClick={() => setCurrentTab('contacts')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
-              {t.navContacts}
-            </button>
-          </div>
-
-          <p className="text-[11px] text-[var(--text-muted)]">
-            © {new Date().getFullYear()} {settings?.salon_name || 'NailArtistry'} Luxury Lounge. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <Footer settings={settings} onNavigate={setCurrentTab} />
 
       {/* Fixed Mobile Bottom Navigation */}
       <BottomNav currentTab={currentTab} setCurrentTab={setCurrentTab} />

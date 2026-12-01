@@ -37,19 +37,19 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-2xl glass rounded-3xl sm:rounded-[36px] overflow-hidden shadow-2xl my-auto relative border border-[var(--glass-edge-top)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[var(--overlay)] backdrop-blur-sm overflow-y-auto">
+      <div className="w-full max-w-2xl glass rounded-3xl sm:rounded-[36px] overflow-hidden my-auto relative border border-[var(--glass-edge-top)]">
         
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full glass hover:neon flex items-center justify-center text-white transition-colors cursor-pointer shadow-md"
+          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full chip-photo hover:neon flex items-center justify-center text-white transition-colors cursor-pointer shadow-md"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Gallery Hero */}
-        <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-black/10 overflow-hidden">
+        <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-[var(--almond)] overflow-hidden">
           <HolidayCornerRibbon size="lg" />
           <img
             src={images[activeImageIndex] || service.image_url}
@@ -101,7 +101,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                   </span>
                 )}
               </div>
-              <h2 className="font-['Unbounded'] text-xl sm:text-2xl font-bold text-[var(--text)] mt-1">
+              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[var(--text)] mt-1">
                 {getServiceName()}
               </h2>
               <div className="flex items-center gap-3 mt-2 text-xs text-[var(--text-muted)]">
@@ -117,19 +117,19 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
               </div>
             </div>
 
-            <div className="glass px-4 py-3 rounded-2xl text-right shrink-0 shadow-sm border border-[var(--glass-edge-top)]">
+            <div className="glass px-4 py-3 rounded-2xl text-right shrink-0 border border-[var(--glass-edge-top)]">
               <span className="text-[10px] uppercase text-[var(--text-muted)] block font-semibold">{t.totalAmount}</span>
               {holidayTheme && holidayTheme.discount_percent > 0 ? (
                 <div>
-                  <span className="text-xl font-bold text-[var(--accent-hi)] font-mono tabular-nums block">
+                  <span className="text-xl font-bold text-[var(--accent-hi)] tabular-nums block">
                     {formatPrice(calculateHolidayPrice(service.price, holidayTheme.discount_percent))} {t.currency}
                   </span>
-                  <span className="text-xs text-[var(--text-muted)] line-through font-mono tabular-nums">
+                  <span className="text-xs text-[var(--text-muted)] line-through tabular-nums">
                     {formatPrice(service.price)}
                   </span>
                 </div>
               ) : (
-                <span className="text-xl font-bold text-[var(--accent-hi)] font-mono tabular-nums">
+                <span className="text-xl font-bold text-[var(--accent-hi)] tabular-nums">
                   {formatPrice(service.price)} {t.currency}
                 </span>
               )}
