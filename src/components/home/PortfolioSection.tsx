@@ -112,7 +112,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLo
         {inspos.length > 0 && (
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <button
-              onClick={() => setSwipeOpen(true)}
+              data-magnetic
+                onClick={() => setSwipeOpen(true)}
               className="px-7 py-3.5 rounded-2xl neon text-sm font-medium cursor-pointer inline-flex items-center gap-2"
             >
               <Heart className="w-4 h-4" />

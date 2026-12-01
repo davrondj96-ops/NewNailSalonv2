@@ -46,6 +46,7 @@ import { SterilizationSection } from './components/home/SterilizationSection';
 import { FaqSection } from './components/home/FaqSection';
 import { FreeSlotsSection } from './components/home/FreeSlotsSection';
 import { QuizSection } from './components/home/QuizSection';
+import { ServicesMarquee } from './components/home/ServicesMarquee';
 import { Footer } from './components/common/Footer';
 import { ReviewsSection } from './components/home/ReviewsSection';
 import { ArticlesHomeSection } from './components/home/ArticlesHomeSection';
@@ -53,6 +54,7 @@ import { NewsSection } from './components/home/NewsSection';
 import { ServiceDetailModal } from './components/service/ServiceDetailModal';
 import { readDeepLink, syncTabToUrl, updateSeo, updateStructuredData } from './lib/seo';
 import { bindTelegramBackButton } from './lib/telegram';
+import { useMagneticButtons } from './lib/magnetic';
 
 // Разделы, которые не нужны на главной, грузятся по требованию (меньше начальная загрузка)
 const BookingFlowModal = lazy(() => import('./components/booking/BookingFlowModal').then((m) => ({ default: m.BookingFlowModal })));
@@ -75,6 +77,7 @@ function MainLayout() {
   const { t, language } = useI18n();
   const { isAuthenticated } = useAuth();
   const { activeDetailService, closeServiceDetail, openBookingModal } = useBooking();
+  useMagneticButtons();
 
   // Прямые ссылки: ?tab=chat, ?book=1&service=<id>&master=<id> (например, для Instagram)
   const deepLink = useRef(readDeepLink());
@@ -331,6 +334,7 @@ function MainLayout() {
             <HeroSection banners={banners} onCalculate={() => scrollToSection('prices')} />
             <FreeSlotsSection services={services} masters={masters} isLoading={isLoading} />
             <PhilosophySection />
+            <ServicesMarquee services={services} />
             <PortfolioSection
               inspos={inspos}
               isLoading={isLoading}
@@ -353,6 +357,7 @@ function MainLayout() {
               }}
             />
             <NewsSection news={news} />
+            <ServicesMarquee services={services} reverse />
             <FaqSection />
           </div>
         )}
