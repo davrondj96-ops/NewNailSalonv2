@@ -37,7 +37,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
   const cardSub = active ? pickLang(language, active.subtitle, active.subtitle_uz, active.subtitle_en) : '';
 
   return (
-    <section className="pt-8 pb-20 md:pt-16 md:pb-28 overflow-hidden">
+    <section id="hero" className="pt-8 pb-20 md:pt-16 md:pb-28 overflow-hidden">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Текст */}
@@ -80,6 +80,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
                 </div>
               ))}
             </div>
+
+            <button
+              onClick={() =>
+                document.getElementById('philosophy')?.scrollIntoView({
+                  behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                })
+              }
+              className="hidden md:inline-flex items-center gap-3 pt-2 text-xs uppercase tracking-[0.18em] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer group"
+            >
+              <span className="relative w-5 h-8 rounded-full border border-current flex justify-center" aria-hidden="true">
+                <span className="scroll-dot absolute top-1.5 w-1 h-1.5 rounded-full bg-[var(--accent)]" />
+              </span>
+              {c.scrollHint}
+            </button>
           </div>
 
           {/* Арочное фото */}

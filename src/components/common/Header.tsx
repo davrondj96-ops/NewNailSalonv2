@@ -25,6 +25,7 @@ import { getClientAvatarSignedUrl } from '../../lib/supabase';
 import { useUnreadChat } from '../../lib/useUnreadChat';
 import { useInstallPrompt } from '../../lib/pwa';
 import { Wordmark } from './Wordmark';
+import { ScrollNavigator } from './ScrollNavigator';
 
 interface HeaderProps {
   currentTab: string;
@@ -166,6 +167,8 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab }) => 
           </button>
         </div>
       </div>
+
+      {currentTab === 'home' && !mobileMenuOpen && <ScrollNavigator />}
 
       {mobileMenuOpen && (
         <div className="lg:hidden hairline-t bg-[var(--bg)]">

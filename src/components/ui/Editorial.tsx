@@ -19,7 +19,7 @@ export const Reveal: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ classNa
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.01, rootMargin: '0px 0px -8% 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();

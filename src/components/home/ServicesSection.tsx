@@ -68,7 +68,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ services, isLo
   const serviceName = (s: Service) => pickLang(language, s.name, s.name_uz, s.name_en);
 
   return (
-    <section id="prices" className="py-20 md:py-28 bg-[var(--bg-alt)] hairline-t hairline-b scroll-mt-24">
+    <section id="prices" className="py-20 md:py-28 bg-[var(--bg-alt)] hairline-t hairline-b scroll-mt-28">
       <Container>
         <Reveal className="mb-12">
           <SectionHeading eyebrow={c.pricesEyebrow} title={c.pricesTitle} accent={c.pricesAccent} />

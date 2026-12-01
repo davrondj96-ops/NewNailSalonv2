@@ -47,7 +47,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLo
     }`;
 
   return (
-    <section id="portfolio" className="py-20 md:py-28 scroll-mt-24">
+    <section id="portfolio" className="py-20 md:py-28 scroll-mt-28">
       <Container>
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <SectionHeading eyebrow={c.portfolioEyebrow} title={c.portfolioTitle} accent={c.portfolioAccent} />

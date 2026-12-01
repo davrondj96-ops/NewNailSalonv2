@@ -8,7 +8,7 @@ export const PhilosophySection: React.FC = () => {
   const { language } = useI18n();
   const c = getHomeCopy(language);
   return (
-    <section id="philosophy" className="py-20 md:py-28 bg-[var(--bg-alt)] hairline-t hairline-b scroll-mt-24">
+    <section id="philosophy" className="py-20 md:py-28 bg-[var(--bg-alt)] hairline-t hairline-b scroll-mt-28">
       <Container>
         <Reveal className="mb-14">
           <SectionHeading eyebrow={c.philosophyEyebrow} title={c.philosophyTitle} accent={c.philosophyAccent} />
