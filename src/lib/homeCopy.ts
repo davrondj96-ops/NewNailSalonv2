@@ -81,6 +81,47 @@ export interface HomeCopy {
   language: string;
   prev: string;
   next: string;
+  // Свободные окна
+  slotsEyebrow: string;
+  slotsTitle: string;
+  slotsAccent: string;
+  slotsSub: string;
+  slotsToday: string;
+  slotsTomorrow: string;
+  slotsEmpty: string;
+  slotsNoService: string;
+  slotsHint: string;
+  slotsNearest: string;
+
+  // Квиз
+  quizEyebrow: string;
+  quizTitle: string;
+  quizAccent: string;
+  quizSub: string;
+  quizStart: string;
+  quizQuestion: string;
+  quizBack: string;
+  quizQuestions: { q: string; options: { id: string; label: string; hint: string }[] }[];
+  quizResult: string;
+  quizWhy: string;
+  quizRemoval: string;
+  quizLooks: string;
+  quizBook: string;
+  quizRestart: string;
+  quizAttach: string;
+
+  // Свайп по идеям
+  swipeOpen: string;
+  swipeTitle: string;
+  swipeHint: string;
+  swipeLike: string;
+  swipeNope: string;
+  swipeUndo: string;
+  swipeDone: (n: number) => string;
+  swipeDoneEmpty: string;
+  swipeBook: string;
+  swipeAgain: string;
+  swipeAttached: string;
 }
 
 const ru: HomeCopy = {
@@ -185,7 +226,7 @@ const ru: HomeCopy = {
   footerCall: 'Позвонить',
   footerRights: 'Все права защищены.',
   scrollHint: 'Листайте, чтобы увидеть больше',
-  sectionNames: { philosophy: 'Подход', portfolio: 'Портфолио', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', faq: 'Вопросы' },
+  sectionNames: { slots: 'Свободное время', philosophy: 'Подход', portfolio: 'Портфолио', quiz: 'Подбор', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', faq: 'Вопросы' },
   menu: 'Меню',
   menuSections: 'Разделы главной',
   menuPages: 'Страницы',
@@ -196,6 +237,72 @@ const ru: HomeCopy = {
   language: 'Язык',
   prev: 'Назад',
   next: 'Вперёд',
+  slotsEyebrow: 'Онлайн-запись',
+  slotsTitle: 'Свободное ',
+  slotsAccent: 'время',
+  slotsSub: 'Выберите услугу и день — нажмите на время, и запись откроется с уже выбранным окном.',
+  slotsToday: 'Сегодня',
+  slotsTomorrow: 'Завтра',
+  slotsEmpty: 'На этот день свободных окон нет — выберите другой день.',
+  slotsNoService: 'Услуги скоро появятся',
+  slotsHint: 'Время по Ташкенту',
+  slotsNearest: 'Ближайшее окно',
+
+  quizEyebrow: 'Подбор за 30 секунд',
+  quizTitle: 'Какой маникюр ',
+  quizAccent: 'подходит вам',
+  quizSub: 'Три вопроса — и мы подскажем услугу и идеи в вашем стиле.',
+  quizStart: 'Пройти подбор',
+  quizQuestion: 'Вопрос',
+  quizBack: 'Назад',
+  quizQuestions: [
+    {
+      q: 'Что для вас важнее всего?',
+      options: [
+        { id: 'bare', label: 'Ухоженный вид', hint: 'Без покрытия, просто аккуратно' },
+        { id: 'lasting', label: 'Стойкий цвет', hint: 'Чтобы держалось 3–4 недели' },
+        { id: 'length', label: 'Длина и форма', hint: 'Хочу длиннее и ровнее' },
+        { id: 'design', label: 'Дизайн', hint: 'Френч, рисунки, акценты' },
+      ],
+    },
+    {
+      q: 'Какие у вас сейчас ногти?',
+      options: [
+        { id: 'strong', label: 'Крепкие', hint: 'Растут ровно, не ломаются' },
+        { id: 'thin', label: 'Тонкие', hint: 'Слоятся и ломаются' },
+        { id: 'short', label: 'Короткие', hint: 'Хочется добавить длину' },
+        { id: 'old', label: 'Старое покрытие', hint: 'Нужно снять перед процедурой' },
+      ],
+    },
+    {
+      q: 'Какой стиль вам ближе?',
+      options: [
+        { id: 'nude', label: 'Нежный нюд', hint: 'Молочные и бежевые оттенки' },
+        { id: 'french', label: 'Френч и классика', hint: 'Тонкая линия улыбки' },
+        { id: 'art', label: 'Яркий арт', hint: 'Рисунки, персонажи, 3D' },
+        { id: 'dark', label: 'Тёмный и дерзкий', hint: 'Чёрный, готика, хром' },
+      ],
+    },
+  ],
+  quizResult: 'Вам подойдёт',
+  quizWhy: 'Подобрали по вашим ответам. Детали можно обсудить с мастером в чате.',
+  quizRemoval: 'Перед процедурой понадобится снятие старого покрытия:',
+  quizLooks: 'Идеи в вашем стиле',
+  quizBook: 'Записаться на эту услугу',
+  quizRestart: 'Пройти заново',
+  quizAttach: 'Нажмите на фото, чтобы прикрепить его к записи — мастер увидит референс заранее.',
+
+  swipeOpen: 'Подобрать свайпом',
+  swipeTitle: 'Нравится или нет?',
+  swipeHint: 'Вправо — нравится, влево — пропустить',
+  swipeLike: 'Нравится',
+  swipeNope: 'Пропустить',
+  swipeUndo: 'Вернуть',
+  swipeDone: (n) => `Вам понравилось: ${n}`,
+  swipeDoneEmpty: 'Ничего не приглянулось — загляните в раздел «Идеи», там больше работ.',
+  swipeBook: 'Записаться с этими идеями',
+  swipeAgain: 'Ещё раз',
+  swipeAttached: 'Понравившиеся фото прикреплены к записи — мастер увидит их заранее.',
 };
 
 const uz: HomeCopy = {
@@ -300,7 +407,7 @@ const uz: HomeCopy = {
   footerCall: 'Qo‘ng‘iroq qilish',
   footerRights: 'Barcha huquqlar himoyalangan.',
   scrollHint: 'Ko‘proq ko‘rish uchun pastga suring',
-  sectionNames: { philosophy: 'Yondashuv', portfolio: 'Portfolio', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', faq: 'Savollar' },
+  sectionNames: { slots: 'Bo‘sh vaqt', philosophy: 'Yondashuv', portfolio: 'Portfolio', quiz: 'Tanlov', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', faq: 'Savollar' },
   menu: 'Menyu',
   menuSections: 'Bosh sahifa bo‘limlari',
   menuPages: 'Sahifalar',
@@ -311,6 +418,72 @@ const uz: HomeCopy = {
   language: 'Til',
   prev: 'Orqaga',
   next: 'Oldinga',
+  slotsEyebrow: 'Onlayn yozilish',
+  slotsTitle: 'Bo‘sh ',
+  slotsAccent: 'vaqtlar',
+  slotsSub: 'Xizmat va kunni tanlang — vaqtni bossangiz, yozilish shu vaqt bilan ochiladi.',
+  slotsToday: 'Bugun',
+  slotsTomorrow: 'Ertaga',
+  slotsEmpty: 'Bu kunga bo‘sh vaqt yo‘q — boshqa kunni tanlang.',
+  slotsNoService: 'Xizmatlar tez orada paydo bo‘ladi',
+  slotsHint: 'Toshkent vaqti bilan',
+  slotsNearest: 'Eng yaqin vaqt',
+
+  quizEyebrow: '30 soniyada tanlov',
+  quizTitle: 'Sizga qaysi ',
+  quizAccent: 'manikyur mos',
+  quizSub: 'Uchta savol — va biz xizmat hamda uslubingizga mos g‘oyalarni taklif qilamiz.',
+  quizStart: 'Tanlovni boshlash',
+  quizQuestion: 'Savol',
+  quizBack: 'Orqaga',
+  quizQuestions: [
+    {
+      q: 'Siz uchun eng muhimi nima?',
+      options: [
+        { id: 'bare', label: 'Ozoda ko‘rinish', hint: 'Qoplamasiz, shunchaki tartibli' },
+        { id: 'lasting', label: 'Chidamli rang', hint: '3–4 hafta tursin' },
+        { id: 'length', label: 'Uzunlik va shakl', hint: 'Uzunroq va tekisroq' },
+        { id: 'design', label: 'Dizayn', hint: 'Frenç, rasmlar, aksentlar' },
+      ],
+    },
+    {
+      q: 'Hozir tirnoqlaringiz qanday?',
+      options: [
+        { id: 'strong', label: 'Mustahkam', hint: 'Tekis o‘sadi, sinmaydi' },
+        { id: 'thin', label: 'Yupqa', hint: 'Qatlanadi va sinadi' },
+        { id: 'short', label: 'Kalta', hint: 'Uzunlik qo‘shgim keladi' },
+        { id: 'old', label: 'Eski qoplama', hint: 'Avval olib tashlash kerak' },
+      ],
+    },
+    {
+      q: 'Qaysi uslub sizga yaqin?',
+      options: [
+        { id: 'nude', label: 'Nozik nyud', hint: 'Sutli va bej ranglar' },
+        { id: 'french', label: 'Frenç va klassika', hint: 'Nozik chiziq' },
+        { id: 'art', label: 'Yorqin art', hint: 'Rasmlar, personajlar, 3D' },
+        { id: 'dark', label: 'To‘q va jasur', hint: 'Qora, gotika, xrom' },
+      ],
+    },
+  ],
+  quizResult: 'Sizga mos keladi',
+  quizWhy: 'Javoblaringiz bo‘yicha tanladik. Tafsilotlarni chatda usta bilan kelishish mumkin.',
+  quizRemoval: 'Muolajadan oldin eski qoplamani olib tashlash kerak bo‘ladi:',
+  quizLooks: 'Uslubingizdagi g‘oyalar',
+  quizBook: 'Shu xizmatga yozilish',
+  quizRestart: 'Qaytadan',
+  quizAttach: 'Rasmni bosing — u yozuvga biriktiriladi va usta uni oldindan ko‘radi.',
+
+  swipeOpen: 'Surib tanlash',
+  swipeTitle: 'Yoqdimi yoki yo‘qmi?',
+  swipeHint: 'O‘ngga — yoqdi, chapga — o‘tkazib yuborish',
+  swipeLike: 'Yoqdi',
+  swipeNope: 'O‘tkazish',
+  swipeUndo: 'Qaytarish',
+  swipeDone: (n) => `Sizga yoqdi: ${n}`,
+  swipeDoneEmpty: 'Hech narsa yoqmadimi — «G‘oyalar» bo‘limida ko‘proq ishlar bor.',
+  swipeBook: 'Shu g‘oyalar bilan yozilish',
+  swipeAgain: 'Yana bir bor',
+  swipeAttached: 'Yoqqan rasmlar yozuvga biriktirildi — usta ularni oldindan ko‘radi.',
 };
 
 const en: HomeCopy = {
@@ -415,7 +588,7 @@ const en: HomeCopy = {
   footerCall: 'Call us',
   footerRights: 'All rights reserved.',
   scrollHint: 'Scroll to see more',
-  sectionNames: { philosophy: 'Approach', portfolio: 'Portfolio', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', faq: 'FAQ' },
+  sectionNames: { slots: 'Open slots', philosophy: 'Approach', portfolio: 'Portfolio', quiz: 'Match', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', faq: 'FAQ' },
   menu: 'Menu',
   menuSections: 'On this page',
   menuPages: 'Pages',
@@ -426,6 +599,72 @@ const en: HomeCopy = {
   language: 'Language',
   prev: 'Previous',
   next: 'Next',
+  slotsEyebrow: 'Online booking',
+  slotsTitle: 'Open ',
+  slotsAccent: 'slots',
+  slotsSub: 'Pick a service and a day — tap a time and booking opens with that slot already selected.',
+  slotsToday: 'Today',
+  slotsTomorrow: 'Tomorrow',
+  slotsEmpty: 'No open slots that day — try another day.',
+  slotsNoService: 'Services coming soon',
+  slotsHint: 'Tashkent time',
+  slotsNearest: 'Next available',
+
+  quizEyebrow: '30-second match',
+  quizTitle: 'Which manicure ',
+  quizAccent: 'suits you',
+  quizSub: 'Three questions and we’ll suggest a service and ideas in your style.',
+  quizStart: 'Start',
+  quizQuestion: 'Question',
+  quizBack: 'Back',
+  quizQuestions: [
+    {
+      q: 'What matters most to you?',
+      options: [
+        { id: 'bare', label: 'A neat look', hint: 'No polish, just well-groomed' },
+        { id: 'lasting', label: 'Lasting colour', hint: 'Should last 3–4 weeks' },
+        { id: 'length', label: 'Length and shape', hint: 'Longer and more even' },
+        { id: 'design', label: 'Design', hint: 'French, nail art, accents' },
+      ],
+    },
+    {
+      q: 'What are your nails like now?',
+      options: [
+        { id: 'strong', label: 'Strong', hint: 'Grow evenly, don’t break' },
+        { id: 'thin', label: 'Thin', hint: 'Peel and break' },
+        { id: 'short', label: 'Short', hint: 'I’d like more length' },
+        { id: 'old', label: 'Old polish', hint: 'Needs removing first' },
+      ],
+    },
+    {
+      q: 'Which style is closer to you?',
+      options: [
+        { id: 'nude', label: 'Soft nude', hint: 'Milky and beige shades' },
+        { id: 'french', label: 'French and classic', hint: 'A fine smile line' },
+        { id: 'art', label: 'Bold art', hint: 'Drawings, characters, 3D' },
+        { id: 'dark', label: 'Dark and daring', hint: 'Black, gothic, chrome' },
+      ],
+    },
+  ],
+  quizResult: 'Our pick for you',
+  quizWhy: 'Matched to your answers. You can discuss the details with the artist in chat.',
+  quizRemoval: 'You’ll also need your old polish removed first:',
+  quizLooks: 'Ideas in your style',
+  quizBook: 'Book this service',
+  quizRestart: 'Start over',
+  quizAttach: 'Tap a photo to attach it to your booking so the artist sees it in advance.',
+
+  swipeOpen: 'Swipe to choose',
+  swipeTitle: 'Love it or skip it?',
+  swipeHint: 'Right — love it, left — skip',
+  swipeLike: 'Love it',
+  swipeNope: 'Skip',
+  swipeUndo: 'Undo',
+  swipeDone: (n) => `You liked: ${n}`,
+  swipeDoneEmpty: 'Nothing caught your eye — see the Ideas section for more work.',
+  swipeBook: 'Book with these ideas',
+  swipeAgain: 'Again',
+  swipeAttached: 'Your favourites are attached to the booking so the artist sees them in advance.',
 };
 
 const copy: Record<Language, HomeCopy> = { ru, uz, en };

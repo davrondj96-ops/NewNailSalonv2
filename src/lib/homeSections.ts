@@ -2,7 +2,17 @@
  * Разделы главной в порядке на странице — единый источник для шапки, полноэкранного меню
  * и счётчиков «03 / 07» у заголовков. Названия — в homeCopy.sectionNames.
  */
-export const HOME_SECTIONS = ['philosophy', 'portfolio', 'prices', 'masters', 'sterilization', 'reviews', 'faq'] as const;
+export const HOME_SECTIONS = [
+  'slots',
+  'philosophy',
+  'portfolio',
+  'quiz',
+  'prices',
+  'masters',
+  'sterilization',
+  'reviews',
+  'faq',
+] as const;
 
 export type HomeSectionId = (typeof HOME_SECTIONS)[number];
 

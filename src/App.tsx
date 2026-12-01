@@ -44,6 +44,8 @@ import { PortfolioSection } from './components/home/PortfolioSection';
 import { PhilosophySection } from './components/home/PhilosophySection';
 import { SterilizationSection } from './components/home/SterilizationSection';
 import { FaqSection } from './components/home/FaqSection';
+import { FreeSlotsSection } from './components/home/FreeSlotsSection';
+import { QuizSection } from './components/home/QuizSection';
 import { Footer } from './components/common/Footer';
 import { ReviewsSection } from './components/home/ReviewsSection';
 import { ArticlesHomeSection } from './components/home/ArticlesHomeSection';
@@ -327,12 +329,14 @@ function MainLayout() {
             </div>
 
             <HeroSection banners={banners} onCalculate={() => scrollToSection('prices')} />
+            <FreeSlotsSection services={services} masters={masters} isLoading={isLoading} />
             <PhilosophySection />
             <PortfolioSection
               inspos={inspos}
               isLoading={isLoading}
               onExploreMore={() => setCurrentTab('inspo')}
             />
+            <QuizSection services={services} inspos={inspos} />
             <ServicesSection services={services} isLoading={isLoading} />
             <MastersSection masters={masters} isLoading={isLoading} />
             <SterilizationSection />

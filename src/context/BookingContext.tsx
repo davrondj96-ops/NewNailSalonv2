@@ -6,6 +6,8 @@ import { fetchAddonsByService, supabase, isSupabaseConfigured } from '../lib/sup
 interface BookingContextType {
   isBookingModalOpen: boolean;
   openBookingModal: (service?: Service, master?: Master, date?: string) => void;
+  /** Открыть запись сразу на шаге «Дата и время» с выбранными услугой, днём и временем */
+  openBookingAtSlot: (service: Service, date: string, time: string) => void;
   closeBookingModal: () => void;
   
   // Active selection
@@ -169,6 +171,18 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setIsBookingModalOpen(true);
   };
 
+  const openBookingAtSlot = (service: Service, date: string, time: string) => {
+    setSelectedServiceState(service);
+    setSelectedAddons([]);
+    setSelectedMaster(null);
+    setSelectedDate(date);
+    setSelectedTimeSlot(time);
+    // Шаги: услуга → [допы] → мастер → дата и время
+    const hasAddons = (addonsByService[service.id] || []).length > 0;
+    setBookingStep(hasAddons ? 4 : 3);
+    setIsBookingModalOpen(true);
+  };
+
   const closeBookingModal = () => {
     setIsBookingModalOpen(false);
   };
@@ -223,6 +237,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       value={{
         isBookingModalOpen,
         openBookingModal,
+        openBookingAtSlot,
         closeBookingModal,
         selectedService,
         setSelectedService,

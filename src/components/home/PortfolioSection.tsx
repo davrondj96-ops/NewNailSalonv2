@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight, Heart, X } from 'lucide-react';
 import { InspirationItem } from '../../types/database';
 import { useI18n, pickLang, translateCategoryOrTag } from '../../lib/i18n';
 import { getHomeCopy } from '../../lib/homeCopy';
 import { useBooking } from '../../context/BookingContext';
 import { Container, Reveal, SectionCard, SectionHeading } from '../ui/Editorial';
 import { DragSlider } from '../ui/DragSlider';
+import { SwipeIdeas } from '../inspo/SwipeIdeas';
 import { sectionCounter } from '../../lib/homeSections';
 
 interface PortfolioSectionProps {
@@ -23,6 +24,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLo
   const { attachedInspos, toggleAttachInspo, openBookingModal } = useBooking();
   const [filter, setFilter] = useState('all');
   const [opened, setOpened] = useState<InspirationItem | null>(null);
+  const [swipeOpen, setSwipeOpen] = useState(false);
 
   const categories = useMemo(
     () => Array.from(new Set(inspos.map((i) => i.category).filter(Boolean))).slice(0, 5),
@@ -108,10 +110,17 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLo
         )}
 
         {inspos.length > 0 && (
-          <div className="mt-10 text-center">
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <button
+              onClick={() => setSwipeOpen(true)}
+              className="px-7 py-3.5 rounded-2xl neon text-sm font-medium cursor-pointer inline-flex items-center gap-2"
+            >
+              <Heart className="w-4 h-4" />
+              {c.swipeOpen}
+            </button>
             <button
               onClick={onExploreMore}
-              className="px-7 py-3.5 rounded-full hairline hover:bg-[var(--almond)] text-[var(--text)] text-sm font-medium transition-colors cursor-pointer"
+              className="px-7 py-3.5 rounded-2xl hairline hover:bg-[var(--almond)] text-[var(--text)] text-sm font-medium transition-colors cursor-pointer"
             >
               {c.portfolioMore}
             </button>
@@ -174,6 +183,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLo
           </div>
         </div>
       )}
+      <SwipeIdeas inspos={inspos} open={swipeOpen} onClose={() => setSwipeOpen(false)} />
     </SectionCard>
   );
 };
