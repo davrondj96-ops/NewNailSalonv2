@@ -48,6 +48,7 @@ import { FreeSlotsSection } from './components/home/FreeSlotsSection';
 import { QuizSection } from './components/home/QuizSection';
 import { ServicesMarquee } from './components/home/ServicesMarquee';
 import { GiftSection } from './components/home/GiftSection';
+import { LocationSection } from './components/home/LocationSection';
 import { ClubSection } from './components/home/ClubSection';
 import { Footer } from './components/common/Footer';
 import { ReviewsSection } from './components/home/ReviewsSection';
@@ -333,8 +334,15 @@ function MainLayout() {
               />
             </div>
 
-            <HeroSection banners={banners} onCalculate={() => scrollToSection('prices')} />
+            <HeroSection
+              banners={banners}
+              onCalculate={() => scrollToSection('prices')}
+              address={settings?.salon_address}
+              hours={settings?.salon_working_hours}
+              onFind={() => scrollToSection('location')}
+            />
             <FreeSlotsSection services={services} masters={masters} isLoading={isLoading} />
+            <LocationSection settings={settings} />
             <PhilosophySection />
             <ServicesMarquee services={services} />
             <PortfolioSection

@@ -169,6 +169,21 @@ export interface HomeCopy {
   nextGoogle: string;
   nextBook: string;
   nextEventTitle: string;
+  // Как нас найти
+  findEyebrow: string;
+  findTitle: string;
+  findAccent: string;
+  findAddress: string;
+  findHours: string;
+  findPhone: string;
+  findOpenNow: (until: string) => string;
+  findClosedNow: (from: string) => string;
+  findRouteYandex: string;
+  findRouteGoogle: string;
+  findOpenMap: string;
+  findCopy: string;
+  findCopied: string;
+  findHeroChip: string;
 }
 
 const ru: HomeCopy = {
@@ -273,7 +288,7 @@ const ru: HomeCopy = {
   footerCall: 'Позвонить',
   footerRights: 'Все права защищены.',
   scrollHint: 'Листайте, чтобы увидеть больше',
-  sectionNames: { slots: 'Свободное время', philosophy: 'Подход', portfolio: 'Портфолио', quiz: 'Подбор', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', gift: 'Сертификат', club: 'Клуб', faq: 'Вопросы' },
+  sectionNames: { slots: 'Свободное время', location: 'Как нас найти', philosophy: 'Подход', portfolio: 'Портфолио', quiz: 'Подбор', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', gift: 'Сертификат', club: 'Клуб', faq: 'Вопросы' },
   menu: 'Меню',
   menuSections: 'Разделы главной',
   menuPages: 'Страницы',
@@ -396,6 +411,20 @@ const ru: HomeCopy = {
   nextGoogle: 'Google Календарь',
   nextBook: 'Записаться на эту дату',
   nextEventTitle: 'Маникюр в NailArtistry',
+  findEyebrow: 'Локация',
+  findTitle: 'Как нас ',
+  findAccent: 'найти',
+  findAddress: 'Адрес',
+  findHours: 'Часы работы',
+  findPhone: 'Телефон',
+  findOpenNow: (until) => `Открыто до ${until}`,
+  findClosedNow: (from) => `Закрыто · откроется в ${from}`,
+  findRouteYandex: 'Маршрут в Яндекс Картах',
+  findRouteGoogle: 'Google Maps',
+  findOpenMap: 'Открыть карту',
+  findCopy: 'Скопировать адрес',
+  findCopied: 'Адрес скопирован',
+  findHeroChip: 'Как добраться',
 };
 
 const uz: HomeCopy = {
@@ -500,7 +529,7 @@ const uz: HomeCopy = {
   footerCall: 'Qo‘ng‘iroq qilish',
   footerRights: 'Barcha huquqlar himoyalangan.',
   scrollHint: 'Ko‘proq ko‘rish uchun pastga suring',
-  sectionNames: { slots: 'Bo‘sh vaqt', philosophy: 'Yondashuv', portfolio: 'Portfolio', quiz: 'Tanlov', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', gift: 'Sertifikat', club: 'Klub', faq: 'Savollar' },
+  sectionNames: { slots: 'Bo‘sh vaqt', location: 'Manzil', philosophy: 'Yondashuv', portfolio: 'Portfolio', quiz: 'Tanlov', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', gift: 'Sertifikat', club: 'Klub', faq: 'Savollar' },
   menu: 'Menyu',
   menuSections: 'Bosh sahifa bo‘limlari',
   menuPages: 'Sahifalar',
@@ -623,6 +652,20 @@ const uz: HomeCopy = {
   nextGoogle: 'Google Kalendar',
   nextBook: 'Shu sanaga yozilish',
   nextEventTitle: 'NailArtistry’da manikyur',
+  findEyebrow: 'Manzil',
+  findTitle: 'Bizni qanday ',
+  findAccent: 'topish mumkin',
+  findAddress: 'Manzil',
+  findHours: 'Ish vaqti',
+  findPhone: 'Telefon',
+  findOpenNow: (until) => `${until} gacha ochiq`,
+  findClosedNow: (from) => `Yopiq · ${from} da ochiladi`,
+  findRouteYandex: 'Yandex Xaritada yo‘nalish',
+  findRouteGoogle: 'Google Maps',
+  findOpenMap: 'Xaritani ochish',
+  findCopy: 'Manzilni nusxalash',
+  findCopied: 'Manzil nusxalandi',
+  findHeroChip: 'Qanday borish mumkin',
 };
 
 const en: HomeCopy = {
@@ -727,7 +770,7 @@ const en: HomeCopy = {
   footerCall: 'Call us',
   footerRights: 'All rights reserved.',
   scrollHint: 'Scroll to see more',
-  sectionNames: { slots: 'Open slots', philosophy: 'Approach', portfolio: 'Portfolio', quiz: 'Match', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', gift: 'Gift card', club: 'Club', faq: 'FAQ' },
+  sectionNames: { slots: 'Open slots', location: 'Location', philosophy: 'Approach', portfolio: 'Portfolio', quiz: 'Match', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', gift: 'Gift card', club: 'Club', faq: 'FAQ' },
   menu: 'Menu',
   menuSections: 'On this page',
   menuPages: 'Pages',
@@ -850,6 +893,20 @@ const en: HomeCopy = {
   nextGoogle: 'Google Calendar',
   nextBook: 'Book for this date',
   nextEventTitle: 'Manicure at NailArtistry',
+  findEyebrow: 'Location',
+  findTitle: 'How to ',
+  findAccent: 'find us',
+  findAddress: 'Address',
+  findHours: 'Opening hours',
+  findPhone: 'Phone',
+  findOpenNow: (until) => `Open until ${until}`,
+  findClosedNow: (from) => `Closed · opens at ${from}`,
+  findRouteYandex: 'Route in Yandex Maps',
+  findRouteGoogle: 'Google Maps',
+  findOpenMap: 'Open map',
+  findCopy: 'Copy address',
+  findCopied: 'Address copied',
+  findHeroChip: 'Directions',
 };
 
 const copy: Record<Language, HomeCopy> = { ru, uz, en };

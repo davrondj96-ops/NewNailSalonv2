@@ -4,6 +4,7 @@
  */
 export const HOME_SECTIONS = [
   'slots',
+  'location',
   'philosophy',
   'portfolio',
   'quiz',

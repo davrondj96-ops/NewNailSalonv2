@@ -5,19 +5,27 @@ import { getHomeCopy } from '../../lib/homeCopy';
 import { useBooking } from '../../context/BookingContext';
 import { useHolidayTheme } from '../../context/HolidayThemeContext';
 import { Container, SectionCard } from '../ui/Editorial';
+import { MapPin } from 'lucide-react';
+import { openStatus } from '../../lib/location';
+import { tashkentNow } from '../../lib/tashkentTime';
 
 interface HeroSectionProps {
   banners?: HomeBanner[];
   onCalculate: () => void;
+  /** Адрес и часы салона — плашка «Как добраться» ведёт к разделу с картой */
+  address?: string;
+  hours?: string;
+  onFind?: () => void;
 }
 
 /** Фото по умолчанию, пока в админке не загружены баннеры главной */
 const FALLBACK_PHOTO =
   'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85';
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalculate }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalculate, address, hours, onFind }) => {
   const { language } = useI18n();
   const c = getHomeCopy(language);
+  const status = openStatus(hours, tashkentNow().time);
   const { openBookingModal } = useBooking();
   const { themeButtonText } = useHolidayTheme();
 
@@ -139,6 +147,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
                 {c.heroCtaCalc}
               </button>
             </div>
+
+            {address && onFind && (
+              <button
+                onClick={onFind}
+                className="group inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 rounded-2xl bg-[var(--card)] text-left text-sm text-[var(--text)] hover:bg-[var(--almond)] transition-colors cursor-pointer"
+              >
+                <MapPin className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                <span>{address}</span>
+                {status && (
+                  <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
+                    <span className={`w-1.5 h-1.5 rounded-full ${status.open ? 'bg-[var(--sage)]' : 'bg-[var(--text-muted)]'}`} />
+                    {status.open ? c.findOpenNow(status.until) : c.findClosedNow(status.from)}
+                  </span>
+                )}
+                <span className="text-[var(--accent)] inline-flex items-center gap-1">
+                  {c.findHeroChip}
+                  <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                </span>
+              </button>
+            )}
 
             <div className="pt-8 grid grid-cols-3 gap-6 hairline-t max-w-lg">
               {c.heroFacts.map((fact) => (
