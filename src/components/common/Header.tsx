@@ -115,7 +115,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onSec
 
           {/* Служебные кнопки и «Меню» */}
           <div className="plate flex-1 min-w-0 justify-end gap-1 px-1.5 md:px-2">
-            <button onClick={toggleTheme} className={`hidden sm:flex ${iconBtn}`} aria-label={theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}>
+            <button onClick={toggleTheme} className={iconBtn} aria-label={`${c.theme}: ${theme === 'dark' ? c.themeLight : c.themeDark}`} title={theme === 'dark' ? c.themeLight : c.themeDark}>
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <button

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowUpRight, Download, X } from 'lucide-react';
+import { ArrowUpRight, Download, Moon, Sun, X } from 'lucide-react';
 import { useI18n, Language } from '../../lib/i18n';
 import { getHomeCopy } from '../../lib/homeCopy';
 import { HOME_SECTIONS } from '../../lib/homeSections';
@@ -155,19 +155,30 @@ export const SiteMenu: React.FC<SiteMenuProps> = ({ open, onClose, currentTab, a
               </ul>
             </nav>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {LANGS.map((l) => (
-                <button key={l.id} onClick={() => setLanguage(l.id)} className={pill(language === l.id)}>
-                  {l.label}
-                </button>
-              ))}
-              <span className="w-px h-6 bg-[var(--hairline)] mx-1" />
-              <button onClick={() => setTheme('light')} className={pill(theme === 'light')}>
-                ☀
-              </button>
-              <button onClick={() => setTheme('dark')} className={pill(theme === 'dark')}>
-                ☾
-              </button>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">{c.language}</span>
+                <div className="flex gap-1.5">
+                  {LANGS.map((l) => (
+                    <button key={l.id} onClick={() => setLanguage(l.id)} className={pill(language === l.id)}>
+                      {l.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">{c.theme}</span>
+                <div className="flex gap-1.5">
+                  <button onClick={() => setTheme('light')} className={`${pill(theme === 'light')} flex items-center gap-1.5`}>
+                    <Sun className="w-3.5 h-3.5" />
+                    {c.themeLight}
+                  </button>
+                  <button onClick={() => setTheme('dark')} className={`${pill(theme === 'dark')} flex items-center gap-1.5`}>
+                    <Moon className="w-3.5 h-3.5" />
+                    {c.themeDark}
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div className="space-y-2">

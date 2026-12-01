@@ -75,6 +75,10 @@ export interface HomeCopy {
   menuSections: string;
   menuPages: string;
   dragHint: string;
+  theme: string;
+  themeLight: string;
+  themeDark: string;
+  language: string;
   prev: string;
   next: string;
 }
@@ -186,6 +190,10 @@ const ru: HomeCopy = {
   menuSections: 'Разделы главной',
   menuPages: 'Страницы',
   dragHint: 'Тяните',
+  theme: 'Тема',
+  themeLight: 'Светлая',
+  themeDark: 'Тёмная',
+  language: 'Язык',
   prev: 'Назад',
   next: 'Вперёд',
 };
@@ -297,6 +305,10 @@ const uz: HomeCopy = {
   menuSections: 'Bosh sahifa bo‘limlari',
   menuPages: 'Sahifalar',
   dragHint: 'Torting',
+  theme: 'Mavzu',
+  themeLight: 'Yorug‘',
+  themeDark: 'Qorong‘i',
+  language: 'Til',
   prev: 'Orqaga',
   next: 'Oldinga',
 };
@@ -408,6 +420,10 @@ const en: HomeCopy = {
   menuSections: 'On this page',
   menuPages: 'Pages',
   dragHint: 'Drag',
+  theme: 'Theme',
+  themeLight: 'Light',
+  themeDark: 'Dark',
+  language: 'Language',
   prev: 'Previous',
   next: 'Next',
 };
