@@ -21,7 +21,7 @@ export const MastersSection: React.FC<MastersSectionProps> = ({ masters, isLoadi
   const getMasterBio = (m: Master) => pickLang(language, m.bio, m.bio_uz, m.bio_en);
 
   return (
-    <section className="py-20 md:py-28">
+    <section id="masters" className="py-20 md:py-28 scroll-mt-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         
         {/* Header */}

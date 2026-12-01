@@ -8,7 +8,7 @@ export const FaqSection: React.FC = () => {
   const { language } = useI18n();
   const c = getHomeCopy(language);
   return (
-    <section id="faq" className="py-20 md:py-28 scroll-mt-24">
+    <section id="faq" className="py-20 md:py-28 scroll-mt-28">
       <Reveal className="max-w-3xl mx-auto px-5 sm:px-6 md:px-10">
         <SectionHeading eyebrow={c.faqEyebrow} title={c.faqTitle} accent={c.faqAccent} align="center" className="mb-12" />
         <div className="divide-y divide-[var(--hairline)] hairline-t hairline-b">

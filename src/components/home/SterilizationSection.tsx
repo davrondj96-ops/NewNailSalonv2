@@ -10,7 +10,7 @@ export const SterilizationSection: React.FC = () => {
   const { language } = useI18n();
   const c = getHomeCopy(language);
   return (
-    <section id="sterilization" className="py-20 md:py-28 bg-[var(--bg-alt)] hairline-t hairline-b scroll-mt-24">
+    <section id="sterilization" className="py-20 md:py-28 bg-[var(--bg-alt)] hairline-t hairline-b scroll-mt-28">
       <Container>
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">

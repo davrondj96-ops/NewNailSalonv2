@@ -161,7 +161,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, isLoadi
   };
 
   return (
-    <section className="py-20 md:py-28">
+    <section id="reviews" className="py-20 md:py-28 scroll-mt-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         
         {/* Header */}

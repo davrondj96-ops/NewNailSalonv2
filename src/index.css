@@ -41,8 +41,8 @@
   --glass-edge-top: #E2DDD5;
   --glass-edge-bottom: #E2DDD5;
   --glass-shadow: 0 1px 2px rgba(44, 42, 41, 0.04), 0 8px 24px rgba(44, 42, 41, 0.04);
-  --frost-top: rgba(250, 248, 245, 0.9);
-  --frost-bottom: rgba(250, 248, 245, 0.9);
+  --frost-top: rgba(250, 248, 245, 0.96);
+  --frost-bottom: rgba(250, 248, 245, 0.96);
   --frost-sheen: transparent;
   --overlay: rgba(44, 42, 41, 0.4);
 
@@ -75,8 +75,8 @@
   --glass-edge-top: #38332F;
   --glass-edge-bottom: #38332F;
   --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --frost-top: rgba(26, 24, 22, 0.9);
-  --frost-bottom: rgba(26, 24, 22, 0.9);
+  --frost-top: rgba(26, 24, 22, 0.96);
+  --frost-bottom: rgba(26, 24, 22, 0.96);
   --frost-sheen: transparent;
   --overlay: rgba(0, 0, 0, 0.6);
   color-scheme: dark;
@@ -110,11 +110,9 @@
     transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
   }
 
-  /* Шапка: полупрозрачный фарфор с размытием */
+  /* Шапка и нижнее меню: сплошной фарфор (без просвечивания контента) */
   .glass-frosted {
-    background: var(--frost-top);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--bg);
     border: 1px solid var(--hairline);
     position: relative;
   }
@@ -220,8 +218,20 @@
   animation: fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Точка в значке мыши «листайте вниз» */
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  80% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(10px); opacity: 0; }
+}
+.scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in {
+  .animate-fade-in,
+  .scroll-dot {
     animation: none !important;
   }
   .glass,
