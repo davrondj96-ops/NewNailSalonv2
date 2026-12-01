@@ -68,6 +68,15 @@ export interface HomeCopy {
   footerRights: string;
 
   scrollHint: string;
+
+  /** Названия разделов главной (шапка, меню, счётчики «03 / 07») */
+  sectionNames: Record<string, string>;
+  menu: string;
+  menuSections: string;
+  menuPages: string;
+  dragHint: string;
+  prev: string;
+  next: string;
 }
 
 const ru: HomeCopy = {
@@ -172,6 +181,13 @@ const ru: HomeCopy = {
   footerCall: 'Позвонить',
   footerRights: 'Все права защищены.',
   scrollHint: 'Листайте, чтобы увидеть больше',
+  sectionNames: { philosophy: 'Подход', portfolio: 'Портфолио', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', faq: 'Вопросы' },
+  menu: 'Меню',
+  menuSections: 'Разделы главной',
+  menuPages: 'Страницы',
+  dragHint: 'Тяните',
+  prev: 'Назад',
+  next: 'Вперёд',
 };
 
 const uz: HomeCopy = {
@@ -276,6 +292,13 @@ const uz: HomeCopy = {
   footerCall: 'Qo‘ng‘iroq qilish',
   footerRights: 'Barcha huquqlar himoyalangan.',
   scrollHint: 'Ko‘proq ko‘rish uchun pastga suring',
+  sectionNames: { philosophy: 'Yondashuv', portfolio: 'Portfolio', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', faq: 'Savollar' },
+  menu: 'Menyu',
+  menuSections: 'Bosh sahifa bo‘limlari',
+  menuPages: 'Sahifalar',
+  dragHint: 'Torting',
+  prev: 'Orqaga',
+  next: 'Oldinga',
 };
 
 const en: HomeCopy = {
@@ -380,6 +403,13 @@ const en: HomeCopy = {
   footerCall: 'Call us',
   footerRights: 'All rights reserved.',
   scrollHint: 'Scroll to see more',
+  sectionNames: { philosophy: 'Approach', portfolio: 'Portfolio', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', faq: 'FAQ' },
+  menu: 'Menu',
+  menuSections: 'On this page',
+  menuPages: 'Pages',
+  dragHint: 'Drag',
+  prev: 'Previous',
+  next: 'Next',
 };
 
 const copy: Record<Language, HomeCopy> = { ru, uz, en };
