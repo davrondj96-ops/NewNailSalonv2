@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Салон маникюра в Ташкенте — онлайн-запись | NailArtistry</title>
+    <meta name="description" content="Студия маникюра и нейл-арта в Ташкенте: маникюр, педикюр, наращивание, дизайн ногтей. Онлайн-запись к мастеру 24/7, цены, идеи дизайна и чат с салоном." />
+    <meta name="keywords" content="маникюр Ташкент, педикюр, наращивание ногтей, дизайн ногтей, гель-лак, нейл-арт, запись на маникюр, manikyur Toshkent" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <meta property="og:url" content="__SITE_URL__/" />
+
+    <!-- Превью ссылки в Telegram, Instagram, WhatsApp, Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NailArtistry" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="uz_UZ" />
+    <meta property="og:title" content="Салон маникюра в Ташкенте — онлайн-запись | NailArtistry" />
+    <meta property="og:description" content="Маникюр, педикюр, наращивание и дизайн ногтей. Запишитесь онлайн за минуту." />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Салон маникюра в Ташкенте — онлайн-запись | NailArtistry" />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+
+    <!-- Установка как приложение (PWA) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#07060D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="NailArtistry" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Ранняя связь с сервером данных — быстрее первая загрузка -->
+    <link rel="preconnect" href="https://ueilwjmurinwivsoorju.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('nailartistry_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <script>
+      // Telegram Mini App: скрипт Telegram грузим только при запуске из бота (данные запуска в адресе)
+      (function() {
+        try {
+          var tg = /tgWebApp/.test(location.hash + location.search);
+          if (tg) sessionStorage.setItem('nailartistry_tg', '1');
+          else tg = sessionStorage.getItem('nailartistry_tg') === '1';
+          if (tg) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg)] text-[var(--text)] antialiased selection:bg-[var(--accent)] selection:text-white min-h-screen overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

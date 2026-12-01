@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Theme Tokens */
+  --bg: #F4F1FA;
+  --text: #1E1530;
+  --text-2: #524868;
+  --text-muted: #6B6182;
+  --glass-top: rgba(255, 255, 255, 0.85);
+  --glass-bottom: rgba(255, 255, 255, 0.60);
+  --glass-edge-top: #FFFFFF;
+  --glass-edge-bottom: rgba(216, 204, 236, 0.40);
+  --glass-shadow: 0 10px 30px rgba(91, 58, 140, 0.25);
+  --accent: #7E22CE;
+  --accent-hi: #A855F7;
+  --accent-deep: #6B21A8;
+  --glow: rgba(126, 34, 206, 0.60);
+  --blob1: #C4A1F5;
+  --blob2: #F5A8D4;
+  --blob3: #A5C8F7;
+  --blob-opacity: 0.45;
+  /* Матовая шапка: плотная подложка вместо прозрачного стекла */
+  --frost-top: rgba(255, 255, 255, 0.55);
+  --frost-bottom: rgba(246, 241, 252, 0.40);
+  --frost-sheen: rgba(255, 255, 255, 0.45);
+
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Unbounded', cursive, sans-serif;
+}
+
+.dark {
+  /* Dark Theme Tokens */
+  --bg: #07060D;
+  --text: #F5F3FF;
+  --text-2: #C4BCD6;
+  --text-muted: #A198B5;
+  --glass-top: rgba(255, 255, 255, 0.12);
+  --glass-bottom: rgba(255, 255, 255, 0.04);
+  --glass-edge-top: rgba(255, 255, 255, 0.50);
+  --glass-edge-bottom: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.60);
+  --accent: #C08BFA;
+  --accent-hi: #C08BFA;
+  --accent-deep: #7E22CE;
+  --glow: rgba(168, 85, 247, 0.80);
+  --blob1: #7C3AED;
+  --blob2: #DB2777;
+  --blob3: #2563EB;
+  --blob-opacity: 0.55;
+  --frost-top: rgba(40, 30, 58, 0.38);
+  --frost-bottom: rgba(12, 9, 20, 0.58);
+  --frost-sheen: rgba(255, 255, 255, 0.10);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, .font-heading, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Neon Glass Card and Surface Utility */
+  .glass {
+    background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-edge-bottom);
+    border-top: 1px solid var(--glass-edge-top);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    border-radius: 24px;
+    position: relative;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.25s ease;
+  }
+
+  /*
+   * Матовое стекло (шапка), как frosted-панели: цвета фона проступают сильно размытым
+   * сочным пятном, сверху — диагональный блик и зерно, светлая кромка по контуру.
+   */
+  .glass-frosted {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(115deg, var(--frost-sheen) 0%, transparent 38%, transparent 62%, var(--frost-sheen) 100%),
+      linear-gradient(180deg, var(--frost-top), var(--frost-bottom));
+    backdrop-filter: blur(40px) saturate(180%) brightness(1.05);
+    -webkit-backdrop-filter: blur(40px) saturate(180%) brightness(1.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top-color: rgba(255, 255, 255, 0.38);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    position: relative;
+  }
+
+  /* Interactive Glass Card with Subtle Lift and Highlight */
+  .glass-card {
+    background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-edge-bottom);
+    border-top: 1px solid var(--glass-edge-top);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    border-radius: 24px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.25s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-2px);
+    border-top-color: rgba(255, 255, 255, 0.7);
+    border-color: rgba(168, 85, 247, 0.35);
+    box-shadow: var(--glass-shadow), 0 0 20px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  /* Neon Primary Button and Active Badge Utility */
+  .neon {
+    background: linear-gradient(180deg, var(--accent-hi), var(--accent-deep));
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 18px var(--glow), 0 6px 20px var(--glow);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 0.2s ease;
+  }
+
+  .neon:hover:not(:disabled) {
+    box-shadow: 0 0 24px var(--glow), 0 8px 26px var(--glow);
+    transform: translateY(-1px);
+  }
+
+  .neon:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .neon:disabled {
+    opacity: 0.45;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Neon Dot Indicator */
+  .neon-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    min-height: 8px;
+    border-radius: 9999px;
+    background-color: var(--accent);
+    box-shadow: 0 0 10px var(--glow);
+    display: inline-block;
+  }
+}
+
+/* Background Animated Blobs */
+@keyframes blob-drift-1 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(40px, -30px) scale(1.08);
+  }
+  66% {
+    transform: translate(-30px, 25px) scale(0.95);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes blob-drift-2 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(-35px, 35px) scale(1.06);
+  }
+  66% {
+    transform: translate(25px, -20px) scale(0.96);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes blob-drift-3 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, 20px) scale(0.94);
+  }
+  66% {
+    transform: translate(-25px, -25px) scale(1.07);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob-1 {
+  animation: blob-drift-1 24s ease-in-out infinite alternate;
+}
+
+.animate-blob-2 {
+  animation: blob-drift-2 28s ease-in-out infinite alternate;
+}
+
+.animate-blob-3 {
+  animation: blob-drift-3 22s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob-1,
+  .animate-blob-2,
+  .animate-blob-3 {
+    animation: none !important;
+  }
+  .glass,
+  .glass-card,
+  .neon {
+    transition: none !important;
+  }
+}
+
+/* Custom scrollbar for neon glass theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-edge-top);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}

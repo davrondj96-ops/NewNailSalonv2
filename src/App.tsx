@@ -1,0 +1,451 @@
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { X, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ThemeProvider } from './context/ThemeContext';
+import { I18nProvider, useI18n } from './lib/i18n';
+import { AuthProvider } from './context/AuthContext';
+import { BookingProvider, useBooking } from './context/BookingContext';
+import { HolidayThemeProvider } from './context/HolidayThemeContext';
+import { NeonBackground } from './components/common/NeonBackground';
+import { HolidayBanner } from './components/home/HolidayBanner';
+import { 
+  fetchActiveServices, 
+  fetchActiveMasters, 
+  fetchInspirationItems, 
+  fetchReviews, 
+  fetchPublicSettings,
+  fetchHomeBanners,
+  fetchJournalArticles,
+  fetchNews,
+  isSupabaseConfigured,
+  supabase,
+  getMyReferral,
+  applyReferralCode
+} from './lib/supabase';
+import { safeGet, safeSet, safeRemove } from './lib/safeStorage';
+import { useAuth } from './context/AuthContext';
+import { 
+  Service, 
+  Master, 
+  InspirationItem, 
+  Review, 
+  PublicSettings,
+  HomeBanner,
+  Article,
+  NewsItem
+} from './types/database';
+
+// Components
+import { Header } from './components/common/Header';
+import { BottomNav } from './components/common/BottomNav';
+import { HeroSection } from './components/home/HeroSection';
+import { ServicesSection } from './components/home/ServicesSection';
+import { MastersSection } from './components/home/MastersSection';
+import { InspoPreviewSection } from './components/home/InspoPreviewSection';
+import { ReviewsSection } from './components/home/ReviewsSection';
+import { ArticlesHomeSection } from './components/home/ArticlesHomeSection';
+import { NewsSection } from './components/home/NewsSection';
+import { ServiceDetailModal } from './components/service/ServiceDetailModal';
+import { readDeepLink, syncTabToUrl, updateSeo, updateStructuredData } from './lib/seo';
+import { bindTelegramBackButton } from './lib/telegram';
+
+// Разделы, которые не нужны на главной, грузятся по требованию (меньше начальная загрузка)
+const BookingFlowModal = lazy(() => import('./components/booking/BookingFlowModal').then((m) => ({ default: m.BookingFlowModal })));
+const InspirationGallery = lazy(() => import('./components/inspo/InspirationGallery').then((m) => ({ default: m.InspirationGallery })));
+const MyAppointments = lazy(() => import('./components/appointments/MyAppointments').then((m) => ({ default: m.MyAppointments })));
+const ChatView = lazy(() => import('./components/chat/ChatView').then((m) => ({ default: m.ChatView })));
+const ProfileView = lazy(() => import('./components/profile/ProfileView').then((m) => ({ default: m.ProfileView })));
+const ContactsView = lazy(() => import('./components/contacts/ContactsView').then((m) => ({ default: m.ContactsView })));
+const ArticlesView = lazy(() => import('./components/articles/ArticlesView').then((m) => ({ default: m.ArticlesView })));
+
+function SectionFallback() {
+  return (
+    <div className="py-24 flex justify-center">
+      <div className="w-8 h-8 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin" />
+    </div>
+  );
+}
+
+function MainLayout() {
+  const { t, language } = useI18n();
+  const { isAuthenticated } = useAuth();
+  const { activeDetailService, closeServiceDetail, openBookingModal } = useBooking();
+
+  // Прямые ссылки: ?tab=chat, ?book=1&service=<id>&master=<id> (например, для Instagram)
+  const deepLink = useRef(readDeepLink());
+  const [currentTab, setCurrentTab] = useState<string>(deepLink.current.tab ?? 'home');
+  const [services, setServices] = useState<Service[]>([]);
+  const [masters, setMasters] = useState<Master[]>([]);
+  const [inspos, setInspos] = useState<InspirationItem[]>([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [banners, setBanners] = useState<HomeBanner[]>([]);
+  const [articles, setArticles] = useState<Article[]>([]);
+  const [news, setNews] = useState<NewsItem[]>([]);
+  const [settings, setSettings] = useState<PublicSettings | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
+  // Праздничный баннер: «Идеи к празднику» (тег в «Идеях») и «Подарить сертификат» (окно в профиле)
+  const [inspoTag, setInspoTag] = useState<string | null>(null);
+  const [openGift, setOpenGift] = useState(false);
+
+  // Toast State
+  const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
+
+  useEffect(() => {
+    if (toastMessage) {
+      const timer = setTimeout(() => setToastMessage(null), 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [toastMessage]);
+
+  // Тег «Идеи к празднику» и окно сертификата — только для перехода с баннера
+  useEffect(() => {
+    if (currentTab !== 'inspo') setInspoTag(null);
+    if (currentTab !== 'profile') setOpenGift(false);
+  }, [currentTab]);
+
+  // Telegram Mini App: «Назад» в шапке Telegram возвращает на главную
+  useEffect(() => bindTelegramBackButton(currentTab !== 'home', () => setCurrentTab('home')), [currentTab]);
+
+  // Ref for throttling tab return refetch (at most once every 60s)
+  const lastVisibilityRefetch = useRef<number>(Date.now());
+
+  // 1. Capture ?ref=CODE from URL
+  useEffect(() => {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const refCode = urlParams.get('ref');
+      if (refCode) {
+        safeSet('nailartistry_ref', refCode.trim().toUpperCase());
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, '', cleanUrl);
+      }
+    } catch (e) {
+      console.warn('Error reading URL ref param:', e);
+    }
+  }, []);
+
+  // 2. Auto-apply referral code after sign-in if available
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const savedRef = safeGet('nailartistry_ref');
+    if (savedRef) {
+      getMyReferral().then(async (res) => {
+        // ALWAYS remove saved code after checking/trying to apply so it doesn't repeat on every login
+        safeRemove('nailartistry_ref');
+        if (res.referral?.can_apply_code) {
+          const applyRes = await applyReferralCode(savedRef);
+          if (applyRes.success) {
+            const percent = res.referral.new_percent || 10;
+            setToastMessage({ text: t.referralAppliedToast(percent), type: 'success' });
+          } else if (applyRes.error) {
+            setToastMessage({ text: applyRes.error, type: 'error' });
+          }
+        }
+      }).catch(() => {
+        safeRemove('nailartistry_ref');
+      });
+    }
+  }, [isAuthenticated, t]);
+
+  useEffect(() => {
+    async function loadData() {
+      setIsLoading(true);
+      try {
+        const [srvs, mstrs, ins, revs, setts, bnnrs, arts, nws] = await Promise.all([
+          fetchActiveServices(),
+          fetchActiveMasters(),
+          fetchInspirationItems(),
+          fetchReviews(),
+          fetchPublicSettings(),
+          fetchHomeBanners(),
+          fetchJournalArticles(),
+          fetchNews(),
+        ]);
+        setServices(srvs);
+        setMasters(mstrs);
+        setInspos(ins);
+        setReviews(revs);
+        if (setts) setSettings(setts);
+        setBanners(bnnrs);
+        setArticles(arts);
+        setNews(nws);
+      } catch (e) {
+        console.warn('Initial data load error:', e);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    loadData();
+
+    // 1. Realtime subscription to home_banners and posts
+    let channel: any = null;
+    if (isSupabaseConfigured) {
+      channel = supabase
+        .channel('public-content-realtime')
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'home_banners' },
+          () => {
+            fetchHomeBanners().then(setBanners);
+          }
+        )
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'posts' },
+          () => {
+            fetchJournalArticles().then(setArticles);
+            fetchNews().then(setNews);
+          }
+        )
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'services' },
+          () => {
+            fetchActiveServices().then(setServices);
+          }
+        )
+        .subscribe();
+    }
+
+    // 2. Refetch on visibilitychange (return to tab), throttled to at most once per minute
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        const now = Date.now();
+        if (now - lastVisibilityRefetch.current >= 60000) {
+          lastVisibilityRefetch.current = now;
+          fetchHomeBanners().then(setBanners);
+          fetchJournalArticles().then(setArticles);
+          fetchNews().then(setNews);
+        }
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      if (channel) {
+        supabase.removeChannel(channel);
+      }
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, []);
+
+  // Адрес страницы и заголовок вкладки браузера следуют за разделом
+  useEffect(() => {
+    syncTabToUrl(currentTab);
+    updateSeo(currentTab, language, settings);
+    window.scrollTo({ top: 0 });
+  }, [currentTab, language, settings]);
+
+  // Разметка для поисковиков: салон, адрес, телефон, рейтинг по отзывам
+  useEffect(() => {
+    const rated = reviews.filter((r) => r.rating > 0);
+    const value = rated.length ? rated.reduce((s, r) => s + r.rating, 0) / rated.length : 0;
+    updateStructuredData(settings, { value, count: rated.length });
+  }, [settings, reviews]);
+
+  // ?book=1 — сразу открыть запись (с услугой/мастером из ссылки, если указаны)
+  useEffect(() => {
+    const link = deepLink.current;
+    if (!link.book || isLoading) return;
+    link.book = false;
+    const service = link.serviceId ? services.find((s) => s.id === link.serviceId) : undefined;
+    const master = link.masterId ? masters.find((m) => m.id === link.masterId) : undefined;
+    openBookingModal(service, master);
+  }, [isLoading, services, masters, openBookingModal]);
+
+  return (
+    <div className="min-h-screen flex flex-col text-[var(--text)] selection:bg-[var(--accent)] selection:text-white pb-24 md:pb-8 relative">
+      <NeonBackground />
+      
+      {toastMessage && (
+        <div className="fixed top-4 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl shadow-2xl glass border border-[var(--glass-edge-top)] flex items-center gap-3 text-xs font-semibold animate-in fade-in slide-in-from-top-2">
+          {toastMessage.type === 'success' ? (
+            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+          ) : (
+            <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+          )}
+          <span className="flex-1 text-[var(--text)]">{toastMessage.text}</span>
+          <button
+            onClick={() => setToastMessage(null)}
+            className="p-1 rounded-lg hover:bg-white/10 text-[var(--text-muted)] hover:text-white cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {!isSupabaseConfigured && (
+        <div className="bg-[var(--accent-deep)] text-white text-xs font-semibold py-2 px-4 text-center sticky top-0 z-50 shadow-md">
+          Сайт не подключён к серверу
+        </div>
+      )}
+
+      {/* Editorial Top Bar */}
+      <Header currentTab={currentTab} setCurrentTab={setCurrentTab} />
+
+      {/* Main Content Area */}
+      <main className="flex-1 mt-4">
+        <Suspense fallback={<SectionFallback />}>
+        {currentTab === 'home' && (
+          <div className="space-y-6">
+            <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+              <HolidayBanner
+                onGift={() => {
+                  setOpenGift(true);
+                  setCurrentTab('profile');
+                }}
+                onIdeas={(tag) => {
+                  setInspoTag(tag);
+                  setCurrentTab('inspo');
+                }}
+                inspoTags={isLoading ? [] : inspos.flatMap((i) => [...(i.tags ?? []), i.category])}
+              />
+            </div>
+
+            <HeroSection 
+              banners={banners}
+              services={services} 
+              masters={masters} 
+              onExploreInspo={() => setCurrentTab('inspo')} 
+            />
+            <ServicesSection services={services} isLoading={isLoading} />
+            <MastersSection masters={masters} isLoading={isLoading} />
+            <InspoPreviewSection 
+              inspos={inspos} 
+              isLoading={isLoading} 
+              onExploreMore={() => setCurrentTab('inspo')} 
+            />
+            <ArticlesHomeSection 
+              articles={articles}
+              onExploreAll={() => {
+                setSelectedArticleId(null);
+                setCurrentTab('articles');
+              }} 
+              onSelectArticle={(art) => {
+                setSelectedArticleId(art.id);
+                setCurrentTab('articles');
+              }}
+            />
+            <ReviewsSection reviews={reviews} isLoading={isLoading} />
+            <NewsSection news={news} />
+          </div>
+        )}
+
+        {currentTab === 'articles' && (
+          <ArticlesView 
+            articles={articles}
+            services={services} 
+            initialArticleId={selectedArticleId}
+          />
+        )}
+
+        {currentTab === 'inspo' && (
+          <InspirationGallery key={inspoTag ?? 'all'} masters={masters} initialTag={inspoTag} />
+        )}
+
+        {currentTab === 'appointments' && (
+          <MyAppointments services={services} masters={masters} onNavigateTab={setCurrentTab} />
+        )}
+
+        {currentTab === 'chat' && (
+          <ChatView />
+        )}
+
+        {currentTab === 'profile' && (
+          <ProfileView openGift={openGift} onGiftOpened={() => setOpenGift(false)} />
+        )}
+
+        {currentTab === 'reviews' && (
+          <div className="py-6">
+            <ReviewsSection reviews={reviews} isLoading={isLoading} />
+          </div>
+        )}
+
+        {currentTab === 'contacts' && (
+          <ContactsView settings={settings} />
+        )}
+        </Suspense>
+      </main>
+
+      {/* Glass Footer */}
+      <footer className="border-t border-[var(--glass-edge-bottom)] py-10 mt-16 bg-[var(--glass-bottom)] backdrop-blur-md">
+        <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[var(--text-muted)]">
+          <div className="flex items-center gap-3">
+            <div className="w-6 h-6 rounded-full neon flex items-center justify-center text-white font-['Unbounded'] font-bold text-xs">
+              N
+            </div>
+            <span className="font-['Unbounded'] tracking-wide text-xs text-[var(--text)] uppercase font-bold">
+              {settings?.salon_name || 'NailArtistry Studio'}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 sm:gap-6">
+            <button onClick={() => setCurrentTab('home')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
+              {t.navHome}
+            </button>
+            <button onClick={() => setCurrentTab('articles')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
+              {t.navArticles}
+            </button>
+            <button onClick={() => setCurrentTab('inspo')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
+              {t.navInspo}
+            </button>
+            <button onClick={() => setCurrentTab('appointments')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
+              {t.navAppointments}
+            </button>
+            <button onClick={() => setCurrentTab('reviews')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
+              {t.navReviews}
+            </button>
+            <button onClick={() => setCurrentTab('contacts')} className="hover:text-[var(--text)] cursor-pointer transition-colors">
+              {t.navContacts}
+            </button>
+          </div>
+
+          <p className="text-[11px] text-[var(--text-muted)]">
+            © {new Date().getFullYear()} {settings?.salon_name || 'NailArtistry'} Luxury Lounge. All rights reserved.
+          </p>
+        </div>
+      </footer>
+
+      {/* Fixed Mobile Bottom Navigation */}
+      <BottomNav currentTab={currentTab} setCurrentTab={setCurrentTab} />
+
+      {/* Service Detail Modal */}
+      {activeDetailService && (
+        <ServiceDetailModal
+          service={activeDetailService}
+          masters={masters}
+          onClose={closeServiceDetail}
+        />
+      )}
+
+      {/* Global Booking Flow Modal */}
+      <Suspense fallback={null}>
+        <BookingFlowModal 
+          services={services} 
+          masters={masters}
+          onSuccessRedirect={() => setCurrentTab('appointments')}
+          onNavigateTab={setCurrentTab}
+        />
+      </Suspense>
+
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <I18nProvider>
+          <HolidayThemeProvider>
+            <BookingProvider>
+              <MainLayout />
+            </BookingProvider>
+          </HolidayThemeProvider>
+        </I18nProvider>
+      </AuthProvider>
+    </ThemeProvider>
+  );
+}
+
+export default App;
