@@ -7,7 +7,6 @@ export const HOME_SECTIONS = [
   'philosophy',
   'portfolio',
   'quiz',
-  'tryon',
   'prices',
   'masters',
   'sterilization',

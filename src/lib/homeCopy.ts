@@ -122,22 +122,6 @@ export interface HomeCopy {
   swipeBook: string;
   swipeAgain: string;
   swipeAttached: string;
-  // Примерочная
-  tryEyebrow: string;
-  tryTitle: string;
-  tryAccent: string;
-  trySub: string;
-  tryShade: string;
-  tryShape: string;
-  tryLength: string;
-  tryFinish: string;
-  tryShapes: Record<string, string>;
-  tryLengths: Record<string, string>;
-  tryFinishes: Record<string, string>;
-  tryShades: Record<string, string>;
-  tryBook: string;
-  tryComment: (shade: string, shape: string, length: string, finish: string) => string;
-
   // Сертификат
   giftEyebrow: string;
   giftTitle: string;
@@ -289,7 +273,7 @@ const ru: HomeCopy = {
   footerCall: 'Позвонить',
   footerRights: 'Все права защищены.',
   scrollHint: 'Листайте, чтобы увидеть больше',
-  sectionNames: { slots: 'Свободное время', philosophy: 'Подход', portfolio: 'Портфолио', quiz: 'Подбор', tryon: 'Примерочная', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', gift: 'Сертификат', club: 'Клуб', faq: 'Вопросы' },
+  sectionNames: { slots: 'Свободное время', philosophy: 'Подход', portfolio: 'Портфолио', quiz: 'Подбор', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', gift: 'Сертификат', club: 'Клуб', faq: 'Вопросы' },
   menu: 'Меню',
   menuSections: 'Разделы главной',
   menuPages: 'Страницы',
@@ -366,20 +350,6 @@ const ru: HomeCopy = {
   swipeBook: 'Записаться с этими идеями',
   swipeAgain: 'Ещё раз',
   swipeAttached: 'Понравившиеся фото прикреплены к записи — мастер увидит их заранее.',
-  tryEyebrow: 'Примерочная',
-  tryTitle: 'Примерьте ',
-  tryAccent: 'оттенок',
-  trySub: 'Выберите цвет, форму, длину и покрытие — посмотрите, как это будет выглядеть, и запишитесь с готовым образом.',
-  tryShade: 'Оттенок',
-  tryShape: 'Форма',
-  tryLength: 'Длина',
-  tryFinish: 'Покрытие',
-  tryShapes: { square: 'Квадрат', squoval: 'Мягкий квадрат', oval: 'Овал', almond: 'Миндаль' },
-  tryLengths: { short: 'Короткая', medium: 'Средняя', long: 'Длинная' },
-  tryFinishes: { gloss: 'Глянец', matte: 'Матовое', french: 'Френч', chrome: 'Хром' },
-  tryShades: { milk: 'Молочный', nude: 'Нюд', latte: 'Латте', blush: 'Пудровый', rose: 'Розовое дерево', red: 'Классический красный', wine: 'Бордо', black: 'Чёрный', lilac: 'Лаванда', sage: 'Шалфей', sky: 'Небесный', white: 'Белый' },
-  tryBook: 'Записаться с этим образом',
-  tryComment: (shade, shape, length, finish) => `Примерочная: ${shade}, форма «${shape}», длина «${length}», покрытие «${finish}»`,
 
   giftEyebrow: 'Подарок',
   giftTitle: 'Подарочный ',
@@ -530,7 +500,7 @@ const uz: HomeCopy = {
   footerCall: 'Qo‘ng‘iroq qilish',
   footerRights: 'Barcha huquqlar himoyalangan.',
   scrollHint: 'Ko‘proq ko‘rish uchun pastga suring',
-  sectionNames: { slots: 'Bo‘sh vaqt', philosophy: 'Yondashuv', portfolio: 'Portfolio', quiz: 'Tanlov', tryon: 'Kiyib ko‘rish', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', gift: 'Sertifikat', club: 'Klub', faq: 'Savollar' },
+  sectionNames: { slots: 'Bo‘sh vaqt', philosophy: 'Yondashuv', portfolio: 'Portfolio', quiz: 'Tanlov', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', gift: 'Sertifikat', club: 'Klub', faq: 'Savollar' },
   menu: 'Menyu',
   menuSections: 'Bosh sahifa bo‘limlari',
   menuPages: 'Sahifalar',
@@ -607,20 +577,6 @@ const uz: HomeCopy = {
   swipeBook: 'Shu g‘oyalar bilan yozilish',
   swipeAgain: 'Yana bir bor',
   swipeAttached: 'Yoqqan rasmlar yozuvga biriktirildi — usta ularni oldindan ko‘radi.',
-  tryEyebrow: 'Kiyib ko‘rish',
-  tryTitle: 'Rangni ',
-  tryAccent: 'sinab ko‘ring',
-  trySub: 'Rang, shakl, uzunlik va qoplamani tanlang — qanday ko‘rinishini ko‘ring va tayyor obraz bilan yoziling.',
-  tryShade: 'Rang',
-  tryShape: 'Shakl',
-  tryLength: 'Uzunlik',
-  tryFinish: 'Qoplama',
-  tryShapes: { square: 'Kvadrat', squoval: 'Yumshoq kvadrat', oval: 'Oval', almond: 'Bodom' },
-  tryLengths: { short: 'Kalta', medium: 'O‘rta', long: 'Uzun' },
-  tryFinishes: { gloss: 'Yaltiroq', matte: 'Mat', french: 'Frenç', chrome: 'Xrom' },
-  tryShades: { milk: 'Sutli', nude: 'Nyud', latte: 'Latte', blush: 'Pudra', rose: 'Atirgul daraxti', red: 'Klassik qizil', wine: 'Bordo', black: 'Qora', lilac: 'Lavanda', sage: 'Shalfey', sky: 'Osmon', white: 'Oq' },
-  tryBook: 'Shu obraz bilan yozilish',
-  tryComment: (shade, shape, length, finish) => `Kiyib ko‘rish: ${shade}, shakl «${shape}», uzunlik «${length}», qoplama «${finish}»`,
 
   giftEyebrow: 'Sovg‘a',
   giftTitle: 'Sovg‘a ',
@@ -771,7 +727,7 @@ const en: HomeCopy = {
   footerCall: 'Call us',
   footerRights: 'All rights reserved.',
   scrollHint: 'Scroll to see more',
-  sectionNames: { slots: 'Open slots', philosophy: 'Approach', portfolio: 'Portfolio', quiz: 'Match', tryon: 'Try-on', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', gift: 'Gift card', club: 'Club', faq: 'FAQ' },
+  sectionNames: { slots: 'Open slots', philosophy: 'Approach', portfolio: 'Portfolio', quiz: 'Match', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', gift: 'Gift card', club: 'Club', faq: 'FAQ' },
   menu: 'Menu',
   menuSections: 'On this page',
   menuPages: 'Pages',
@@ -848,20 +804,6 @@ const en: HomeCopy = {
   swipeBook: 'Book with these ideas',
   swipeAgain: 'Again',
   swipeAttached: 'Your favourites are attached to the booking so the artist sees them in advance.',
-  tryEyebrow: 'Try-on',
-  tryTitle: 'Try a ',
-  tryAccent: 'shade',
-  trySub: 'Pick a colour, shape, length and finish — see how it looks, then book with your look ready.',
-  tryShade: 'Shade',
-  tryShape: 'Shape',
-  tryLength: 'Length',
-  tryFinish: 'Finish',
-  tryShapes: { square: 'Square', squoval: 'Squoval', oval: 'Oval', almond: 'Almond' },
-  tryLengths: { short: 'Short', medium: 'Medium', long: 'Long' },
-  tryFinishes: { gloss: 'Gloss', matte: 'Matte', french: 'French', chrome: 'Chrome' },
-  tryShades: { milk: 'Milky', nude: 'Nude', latte: 'Latte', blush: 'Powder pink', rose: 'Rosewood', red: 'Classic red', wine: 'Burgundy', black: 'Black', lilac: 'Lavender', sage: 'Sage', sky: 'Sky blue', white: 'White' },
-  tryBook: 'Book this look',
-  tryComment: (shade, shape, length, finish) => `Try-on: ${shade}, ${shape} shape, ${length} length, ${finish} finish`,
 
   giftEyebrow: 'A gift',
   giftTitle: 'Gift ',

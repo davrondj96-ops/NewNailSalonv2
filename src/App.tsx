@@ -47,7 +47,6 @@ import { FaqSection } from './components/home/FaqSection';
 import { FreeSlotsSection } from './components/home/FreeSlotsSection';
 import { QuizSection } from './components/home/QuizSection';
 import { ServicesMarquee } from './components/home/ServicesMarquee';
-import { TryOnSection } from './components/home/TryOnSection';
 import { GiftSection } from './components/home/GiftSection';
 import { ClubSection } from './components/home/ClubSection';
 import { Footer } from './components/common/Footer';
@@ -344,7 +343,6 @@ function MainLayout() {
               onExploreMore={() => setCurrentTab('inspo')}
             />
             <QuizSection services={services} inspos={inspos} />
-            <TryOnSection />
             <ServicesSection services={services} isLoading={isLoading} />
             <MastersSection masters={masters} isLoading={isLoading} />
             <SterilizationSection />
