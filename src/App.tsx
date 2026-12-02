@@ -49,6 +49,11 @@ import { QuizSection } from './components/home/QuizSection';
 import { ServicesMarquee } from './components/home/ServicesMarquee';
 import { GiftSection } from './components/home/GiftSection';
 import { LocationSection } from './components/home/LocationSection';
+import { PromosSection } from './components/home/PromosSection';
+import { FloatingBook } from './components/common/FloatingBook';
+import { WelcomePopup } from './components/common/WelcomePopup';
+import { readOffers } from './lib/offers';
+import { getHomeCopy } from './lib/homeCopy';
 import { ClubSection } from './components/home/ClubSection';
 import { Footer } from './components/common/Footer';
 import { ReviewsSection } from './components/home/ReviewsSection';
@@ -340,6 +345,7 @@ function MainLayout() {
               address={settings?.salon_address}
               hours={settings?.salon_working_hours}
               onFind={() => scrollToSection('location')}
+              firstVisitPercent={readOffers(settings).firstVisit}
             />
             <FreeSlotsSection services={services} masters={masters} isLoading={isLoading} />
             <LocationSection settings={settings} />
@@ -351,6 +357,7 @@ function MainLayout() {
               onExploreMore={() => setCurrentTab('inspo')}
             />
             <QuizSection services={services} inspos={inspos} />
+            <PromosSection settings={settings} onSection={scrollToSection} />
             <ServicesSection services={services} isLoading={isLoading} />
             <MastersSection masters={masters} isLoading={isLoading} />
             <SterilizationSection />
@@ -411,6 +418,18 @@ function MainLayout() {
       </main>
 
       <Footer settings={settings} onNavigate={setCurrentTab} />
+
+      <FloatingBook label={getHomeCopy(language).floatBook} />
+      <WelcomePopup
+        enabled={currentTab === 'home'}
+        percent={readOffers(settings).firstVisit}
+        title={getHomeCopy(language).welcomeTitle}
+        text={getHomeCopy(language).welcomeText}
+        book={getHomeCopy(language).welcomeBook}
+        later={getHomeCopy(language).welcomeLater}
+        closeLabel={getHomeCopy(language).close}
+        onBook={() => scrollToSection('slots')}
+      />
 
       {/* Fixed Mobile Bottom Navigation */}
       <BottomNav currentTab={currentTab} setCurrentTab={setCurrentTab} />

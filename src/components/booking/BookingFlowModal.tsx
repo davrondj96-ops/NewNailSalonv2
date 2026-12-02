@@ -297,6 +297,10 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
           setAppliedPromo(null);
           setPromoErrorMessage(null);
           setPromoStatusMessage(t.referralDiscountLabel(preview.referral_percent || 10));
+        } else if (preview.discount_reason === 'FIRST_VISIT') {
+          setAppliedPromo(null);
+          setPromoErrorMessage(null);
+          setPromoStatusMessage(t.firstVisitDiscountLabel);
         } else {
           if (codeToApply && !preview.promo_code) {
             setAppliedPromo(null);
@@ -1369,6 +1373,8 @@ export const BookingFlowModal: React.FC<BookingFlowModalProps> = ({
                                   ? t.loyaltyDiscountLabel(pricePreview.loyalty_every || 5, pricePreview.loyalty_percent || 10)
                                   : pricePreview?.discount_reason === 'REFERRAL'
                                   ? t.referralDiscountLabel(pricePreview.referral_percent || 10)
+                                  : pricePreview?.discount_reason === 'FIRST_VISIT'
+                                  ? t.firstVisitDiscountLabel
                                   : (pricePreview?.promo_code ? `${pricePreview.promo_code}` : t.promoAppliedBadge)}
                               </span>
                               <span className="font-mono">

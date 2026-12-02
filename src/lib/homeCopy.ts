@@ -184,6 +184,31 @@ export interface HomeCopy {
   findCopy: string;
   findCopied: string;
   findHeroChip: string;
+  // Круглая кнопка, плавающая запись, акции, окно «Впервые у нас?»
+  ringText: (percent: number) => string;
+  ringTextNoDiscount: string;
+  ringBook: string;
+  floatBook: string;
+  promoEyebrow: string;
+  promoTitle: string;
+  promoAccent: string;
+  promoFirstTitle: (p: number) => string;
+  promoFirstText: string;
+  promoLoyaltyTitle: (every: number, p: number) => string;
+  promoLoyaltyText: string;
+  promoReferralTitle: (newP: number, invP: number) => string;
+  promoReferralText: string;
+  promoGiftTitle: string;
+  promoGiftText: string;
+  promoHolidayText: (p: number) => string;
+  promoBook: string;
+  promoMore: string;
+  promoInvite: string;
+  promoGiftCta: string;
+  welcomeTitle: string;
+  welcomeText: (p: number) => string;
+  welcomeBook: string;
+  welcomeLater: string;
 }
 
 const ru: HomeCopy = {
@@ -288,7 +313,7 @@ const ru: HomeCopy = {
   footerCall: 'Позвонить',
   footerRights: 'Все права защищены.',
   scrollHint: 'Листайте, чтобы увидеть больше',
-  sectionNames: { slots: 'Свободное время', location: 'Как нас найти', philosophy: 'Подход', portfolio: 'Портфолио', quiz: 'Подбор', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', gift: 'Сертификат', club: 'Клуб', faq: 'Вопросы' },
+  sectionNames: { slots: 'Свободное время', location: 'Как нас найти', philosophy: 'Подход', portfolio: 'Портфолио', quiz: 'Подбор', promos: 'Акции', prices: 'Прайс', masters: 'Мастера', sterilization: 'Стерильность', reviews: 'Отзывы', gift: 'Сертификат', club: 'Клуб', faq: 'Вопросы' },
   menu: 'Меню',
   menuSections: 'Разделы главной',
   menuPages: 'Страницы',
@@ -425,6 +450,30 @@ const ru: HomeCopy = {
   findCopy: 'Скопировать адрес',
   findCopied: 'Адрес скопирован',
   findHeroChip: 'Как добраться',
+  ringText: (p) => `−${p}% на первый визит ✦ −${p}% на первый визит ✦ `,
+  ringTextNoDiscount: 'Онлайн-запись 24/7 ✦ Ташкент ✦ Онлайн-запись 24/7 ✦ Ташкент ✦ ',
+  ringBook: 'Записаться',
+  floatBook: 'Онлайн-запись',
+  promoEyebrow: 'Предложения',
+  promoTitle: 'Акции ',
+  promoAccent: 'месяца',
+  promoFirstTitle: (p) => `−${p}% на первый визит`,
+  promoFirstText: 'Для новых клиентов. Скидка применится сама при онлайн-записи — без промокодов.',
+  promoLoyaltyTitle: (n, p) => `Каждый ${n}-й визит −${p}%`,
+  promoLoyaltyText: 'Мы считаем визиты за вас — скидка подставится в запись автоматически.',
+  promoReferralTitle: (a, b) => `Подруге −${a}%, вам −${b}%`,
+  promoReferralText: 'Поделитесь своей ссылкой: подруге скидка на первый визит, вам — на следующий, когда она придёт.',
+  promoGiftTitle: 'Подарочный сертификат',
+  promoGiftText: 'Любая сумма от 50 000 сум, красивая открытка. Оплата в студии.',
+  promoHolidayText: (p) => `Праздничная скидка ${p}% на все услуги — успейте записаться.`,
+  promoBook: 'Записаться',
+  promoMore: 'Подробнее',
+  promoInvite: 'Пригласить',
+  promoGiftCta: 'Оформить',
+  welcomeTitle: 'Впервые у нас?',
+  welcomeText: (p) => `Дарим −${p}% на первый визит. Скидка применится автоматически, когда вы запишетесь онлайн.`,
+  welcomeBook: 'Выбрать время',
+  welcomeLater: 'Не сейчас',
 };
 
 const uz: HomeCopy = {
@@ -529,7 +578,7 @@ const uz: HomeCopy = {
   footerCall: 'Qo‘ng‘iroq qilish',
   footerRights: 'Barcha huquqlar himoyalangan.',
   scrollHint: 'Ko‘proq ko‘rish uchun pastga suring',
-  sectionNames: { slots: 'Bo‘sh vaqt', location: 'Manzil', philosophy: 'Yondashuv', portfolio: 'Portfolio', quiz: 'Tanlov', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', gift: 'Sertifikat', club: 'Klub', faq: 'Savollar' },
+  sectionNames: { slots: 'Bo‘sh vaqt', location: 'Manzil', philosophy: 'Yondashuv', portfolio: 'Portfolio', quiz: 'Tanlov', promos: 'Aksiyalar', prices: 'Narxlar', masters: 'Ustalar', sterilization: 'Sterillik', reviews: 'Sharhlar', gift: 'Sertifikat', club: 'Klub', faq: 'Savollar' },
   menu: 'Menyu',
   menuSections: 'Bosh sahifa bo‘limlari',
   menuPages: 'Sahifalar',
@@ -666,6 +715,30 @@ const uz: HomeCopy = {
   findCopy: 'Manzilni nusxalash',
   findCopied: 'Manzil nusxalandi',
   findHeroChip: 'Qanday borish mumkin',
+  ringText: (p) => `Birinchi tashrifga −${p}% ✦ birinchi tashrifga −${p}% ✦ `,
+  ringTextNoDiscount: 'Onlayn yozilish 24/7 · Toshkent · Onlayn yozilish 24/7 · Toshkent · ',
+  ringBook: 'Yozilish',
+  floatBook: 'Onlayn yozilish',
+  promoEyebrow: 'Takliflar',
+  promoTitle: 'Oy ',
+  promoAccent: 'aksiyalari',
+  promoFirstTitle: (p) => `Birinchi tashrifga −${p}%`,
+  promoFirstText: 'Yangi mijozlar uchun. Chegirma onlayn yozilishda o‘zi qo‘llanadi — promokodsiz.',
+  promoLoyaltyTitle: (n, p) => `Har ${n}-tashrif −${p}%`,
+  promoLoyaltyText: 'Tashriflarni biz sanaymiz — chegirma yozuvga avtomatik qo‘shiladi.',
+  promoReferralTitle: (a, b) => `Dugonangizga −${a}%, sizga −${b}%`,
+  promoReferralText: 'Havolangizni ulashing: dugonangizga birinchi tashrifga, sizga — keyingisiga chegirma.',
+  promoGiftTitle: 'Sovg‘a sertifikati',
+  promoGiftText: '50 000 so‘mdan istalgan summa, chiroyli otkritka. To‘lov studiyada.',
+  promoHolidayText: (p) => `Barcha xizmatlarga ${p}% bayram chegirmasi.`,
+  promoBook: 'Yozilish',
+  promoMore: 'Batafsil',
+  promoInvite: 'Taklif qilish',
+  promoGiftCta: 'Rasmiylashtirish',
+  welcomeTitle: 'Birinchi marta keldingizmi?',
+  welcomeText: (p) => `Birinchi tashrifga −${p}% sovg‘a. Onlayn yozilganingizda chegirma avtomatik qo‘llanadi.`,
+  welcomeBook: 'Vaqt tanlash',
+  welcomeLater: 'Hozir emas',
 };
 
 const en: HomeCopy = {
@@ -770,7 +843,7 @@ const en: HomeCopy = {
   footerCall: 'Call us',
   footerRights: 'All rights reserved.',
   scrollHint: 'Scroll to see more',
-  sectionNames: { slots: 'Open slots', location: 'Location', philosophy: 'Approach', portfolio: 'Portfolio', quiz: 'Match', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', gift: 'Gift card', club: 'Club', faq: 'FAQ' },
+  sectionNames: { slots: 'Open slots', location: 'Location', philosophy: 'Approach', portfolio: 'Portfolio', quiz: 'Match', promos: 'Offers', prices: 'Prices', masters: 'Artists', sterilization: 'Hygiene', reviews: 'Reviews', gift: 'Gift card', club: 'Club', faq: 'FAQ' },
   menu: 'Menu',
   menuSections: 'On this page',
   menuPages: 'Pages',
@@ -907,6 +980,30 @@ const en: HomeCopy = {
   findCopy: 'Copy address',
   findCopied: 'Address copied',
   findHeroChip: 'Directions',
+  ringText: (p) => `${p}% off your first visit ✦ ${p}% off your first visit ✦ `,
+  ringTextNoDiscount: 'Online booking 24/7 · Tashkent · Online booking 24/7 · Tashkent · ',
+  ringBook: 'Book',
+  floatBook: 'Book online',
+  promoEyebrow: 'Offers',
+  promoTitle: 'This month’s ',
+  promoAccent: 'offers',
+  promoFirstTitle: (p) => `${p}% off your first visit`,
+  promoFirstText: 'For new clients. Applied automatically when you book online — no codes needed.',
+  promoLoyaltyTitle: (n, p) => `Every ${n}th visit ${p}% off`,
+  promoLoyaltyText: 'We count your visits — the discount is applied to your booking automatically.',
+  promoReferralTitle: (a, b) => `${a}% off for a friend, ${b}% for you`,
+  promoReferralText: 'Share your link: your friend gets a first-visit discount, you get one on your next visit after hers.',
+  promoGiftTitle: 'Gift certificate',
+  promoGiftText: 'Any amount from 50,000 UZS with a beautiful card. Pay at the studio.',
+  promoHolidayText: (p) => `Holiday discount: ${p}% off all services.`,
+  promoBook: 'Book',
+  promoMore: 'Learn more',
+  promoInvite: 'Invite',
+  promoGiftCta: 'Get one',
+  welcomeTitle: 'First time here?',
+  welcomeText: (p) => `Enjoy ${p}% off your first visit. It’s applied automatically when you book online.`,
+  welcomeBook: 'Pick a time',
+  welcomeLater: 'Not now',
 };
 
 const copy: Record<Language, HomeCopy> = { ru, uz, en };

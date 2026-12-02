@@ -317,6 +317,37 @@
   animation-play-state: paused;
 }
 
+/* Вращающаяся надпись вокруг круглой кнопки */
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+.ring-spin {
+  animation: ring-spin 18s linear infinite;
+  transform-origin: 50% 50%;
+}
+.group:hover .ring-spin {
+  animation-duration: 9s;
+}
+
+/* Пульсирующее кольцо плавающей кнопки записи */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+.pulse-ring::before,
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid var(--btn);
+  animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+.pulse-ring::after {
+  animation-delay: 1.2s;
+}
+
 /* Точка в значке мыши «листайте вниз» */
 @keyframes scroll-dot {
   0% { transform: translateY(0); opacity: 0; }
@@ -331,7 +362,10 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .scroll-dot,
-  .marquee-track {
+  .marquee-track,
+  .ring-spin,
+  .pulse-ring::before,
+  .pulse-ring::after {
     animation: none !important;
   }
   .marquee {

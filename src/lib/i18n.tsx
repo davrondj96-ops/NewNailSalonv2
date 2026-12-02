@@ -404,6 +404,7 @@ export interface Translations {
   referralCodeAppliedToast: (percent: number) => string;
   referralAppliedToast: (percent: number) => string;
   referralDiscountLabel: (percent: number) => string;
+  firstVisitDiscountLabel: string;
 
   giftCertificatesTitle: string;
   buyGiftCertificateBtn: string;
@@ -878,6 +879,7 @@ const translations: Record<Language, Translations> = {
     referralCodeAppliedToast: (p) => `Код принят! Скидка ${p}% на первый визит`,
     referralAppliedToast: (p) => `Код принят! Скидка ${p}% на первый визит`,
     referralDiscountLabel: (p) => `Приведи подругу −${p}%`,
+    firstVisitDiscountLabel: 'Скидка на первый визит',
 
     // Gift Certificates
     giftCertificatesTitle: 'Подарочные сертификаты',
@@ -1355,6 +1357,7 @@ const translations: Record<Language, Translations> = {
     referralCodeAppliedToast: (p) => `Kod qabul qilindi! Birinchi tashrifga ${p}% chegirma`,
     referralAppliedToast: (p) => `Kod qabul qilindi! Birinchi tashrifga ${p}% chegirma`,
     referralDiscountLabel: (p) => `Do‘stingni taklif qil −${p}%`,
+    firstVisitDiscountLabel: 'Birinchi tashrif uchun chegirma',
 
     // Gift Certificates
     giftCertificatesTitle: 'Sovg‘a sertifikatlari',
@@ -1832,6 +1835,7 @@ const translations: Record<Language, Translations> = {
     referralCodeAppliedToast: (p) => `Code accepted! ${p}% off your first visit`,
     referralAppliedToast: (p) => `Code accepted! ${p}% off your first visit`,
     referralDiscountLabel: (p) => `Referral Discount −${p}%`,
+    firstVisitDiscountLabel: 'First visit discount',
 
     // Gift Certificates
     giftCertificatesTitle: 'Gift Certificates',
