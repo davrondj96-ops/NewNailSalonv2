@@ -13,6 +13,7 @@ import { useUnreadChat } from '../../lib/useUnreadChat';
 import { Wordmark } from './Wordmark';
 import { SiteMenu } from './SiteMenu';
 import { Garland } from '../holiday/Garland';
+import { FlagRibbon } from '../holiday/FlagRibbon';
 
 interface HeaderProps {
   currentTab: string;
@@ -176,6 +177,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onSec
           </button>
         </div>
         {holidayTheme?.decor === 'snow' && <Garland />}
+        {holidayTheme?.decor === 'flag' && <FlagRibbon />}
       </header>
 
       <SiteMenu

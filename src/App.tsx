@@ -53,7 +53,7 @@ import { PromosSection } from './components/home/PromosSection';
 import { FloatingBook } from './components/common/FloatingBook';
 import { WelcomePopup } from './components/common/WelcomePopup';
 import { readOffers } from './lib/offers';
-import { Snowfall } from './components/holiday/Snowfall';
+import { DECOR_PARTICLES, HolidayParticles } from './components/holiday/HolidayParticles';
 import { useHolidayTheme } from './context/HolidayThemeContext';
 import { useTheme } from './context/ThemeContext';
 import { getHomeCopy } from './lib/homeCopy';
@@ -426,7 +426,9 @@ function MainLayout() {
 
       <Footer settings={settings} onNavigate={setCurrentTab} />
 
-      {holidayTheme?.decor === 'snow' && <Snowfall dark={theme === 'dark'} />}
+      {holidayTheme && DECOR_PARTICLES[holidayTheme.decor] && (
+        <HolidayParticles kind={DECOR_PARTICLES[holidayTheme.decor]!} dark={theme === 'dark'} />
+      )}
       <FloatingBook label={getHomeCopy(language).floatBook} />
       <WelcomePopup
         enabled={currentTab === 'home'}

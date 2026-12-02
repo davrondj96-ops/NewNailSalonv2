@@ -357,6 +357,17 @@
   animation: bulb-twinkle 2.6s ease-in-out infinite;
 }
 
+/* Национальные праздники: лента флага мягко колышется */
+@keyframes flag-wave {
+  0%, 100% { transform: scaleY(1) translateY(0); }
+  50% { transform: scaleY(0.85) translateY(1px); }
+}
+.flag-ribbon {
+  box-shadow: 0 4px 14px rgba(44, 143, 176, 0.18);
+  animation: flag-wave 3.2s ease-in-out infinite;
+  transform-origin: top;
+}
+
 /* Новый год: иней по краю арки с фото */
 .decor-snow .arch-top {
   position: relative;
@@ -387,6 +398,7 @@
   .scroll-dot,
   .marquee-track,
   .garland-bulb,
+  .flag-ribbon,
   .ring-spin,
   .pulse-ring::before,
   .pulse-ring::after {
