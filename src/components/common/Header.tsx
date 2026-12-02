@@ -12,6 +12,7 @@ import { getClientAvatarSignedUrl } from '../../lib/supabase';
 import { useUnreadChat } from '../../lib/useUnreadChat';
 import { Wordmark } from './Wordmark';
 import { SiteMenu } from './SiteMenu';
+import { Garland } from '../holiday/Garland';
 
 interface HeaderProps {
   currentTab: string;
@@ -55,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onSec
   const { clientProfile } = useAuth();
   const { openBookingModal } = useBooking();
   const { theme, toggleTheme } = useTheme();
-  const { themeButtonText } = useHolidayTheme();
+  const { themeButtonText, holidayTheme } = useHolidayTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const unread = useUnreadChat(currentTab);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
@@ -174,6 +175,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onSec
             <Dots />
           </button>
         </div>
+        {holidayTheme?.decor === 'snow' && <Garland />}
       </header>
 
       <SiteMenu

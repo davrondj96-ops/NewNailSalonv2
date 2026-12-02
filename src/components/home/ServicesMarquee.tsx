@@ -2,6 +2,8 @@ import React from 'react';
 import { Service } from '../../types/database';
 import { useI18n, pickLang } from '../../lib/i18n';
 import { useBooking } from '../../context/BookingContext';
+import { useHolidayTheme } from '../../context/HolidayThemeContext';
+import { holidayPalette } from '../../lib/holidayStyle';
 
 interface ServicesMarqueeProps {
   services: Service[];
@@ -19,6 +21,8 @@ const FALLBACK = ['Маникюр', 'Нюд', 'Френч', 'Укреплени�
 export const ServicesMarquee: React.FC<ServicesMarqueeProps> = ({ services, reverse }) => {
   const { language } = useI18n();
   const { openServiceDetail } = useBooking();
+  const { holidayTheme } = useHolidayTheme();
+  const glyph = holidayPalette(holidayTheme?.decor, 'light')?.glyph || '✦';
 
   const items: { key: string; label: string; service?: Service }[] = services.length
     ? services.map((s) => ({ key: s.id, label: pickLang(language, s.name, s.name_uz, s.name_en), service: s }))
@@ -47,7 +51,7 @@ export const ServicesMarquee: React.FC<ServicesMarqueeProps> = ({ services, reve
             </span>
           )}
           <span className="text-[var(--accent)] text-lg md:text-2xl" aria-hidden="true">
-            ✦
+            {glyph}
           </span>
         </React.Fragment>
       ))}

@@ -53,6 +53,9 @@ import { PromosSection } from './components/home/PromosSection';
 import { FloatingBook } from './components/common/FloatingBook';
 import { WelcomePopup } from './components/common/WelcomePopup';
 import { readOffers } from './lib/offers';
+import { Snowfall } from './components/holiday/Snowfall';
+import { useHolidayTheme } from './context/HolidayThemeContext';
+import { useTheme } from './context/ThemeContext';
 import { getHomeCopy } from './lib/homeCopy';
 import { ClubSection } from './components/home/ClubSection';
 import { Footer } from './components/common/Footer';
@@ -86,6 +89,8 @@ function MainLayout() {
   const { isAuthenticated } = useAuth();
   const { activeDetailService, closeServiceDetail, openBookingModal } = useBooking();
   useMagneticButtons();
+  const { holidayTheme } = useHolidayTheme();
+  const { theme } = useTheme();
 
   // Прямые ссылки: ?tab=chat, ?book=1&service=<id>&master=<id> (например, для Instagram)
   const deepLink = useRef(readDeepLink());
@@ -327,7 +332,7 @@ function MainLayout() {
         <Suspense fallback={<SectionFallback />}>
         {currentTab === 'home' && (
           <div className="space-y-2.5">
-            <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10 empty:hidden">
+            <div className="mx-2.5 md:mx-6 empty:hidden">
               <HolidayBanner
                 onGift={() => {
                   setOpenGift(true);
@@ -421,6 +426,7 @@ function MainLayout() {
 
       <Footer settings={settings} onNavigate={setCurrentTab} />
 
+      {holidayTheme?.decor === 'snow' && <Snowfall dark={theme === 'dark'} />}
       <FloatingBook label={getHomeCopy(language).floatBook} />
       <WelcomePopup
         enabled={currentTab === 'home'}

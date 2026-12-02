@@ -3,6 +3,7 @@ import { Sparkles, Gift, Clock, Calendar, ArrowRight, PartyPopper, Flame } from 
 import { useHolidayTheme } from '../../context/HolidayThemeContext';
 import { useI18n } from '../../lib/i18n';
 import { useBooking } from '../../context/BookingContext';
+import { Countdown } from '../holiday/Countdown';
 
 interface HolidayBannerProps {
   /** «Подарить сертификат» (если у праздника включено promote_gifts). */
@@ -22,8 +23,7 @@ export const HolidayBanner: React.FC<HolidayBannerProps> = ({ onGift, onIdeas, i
     return null;
   }
 
-  const primary = holidayTheme.primary_color || '#B58375';
-  const secondary = holidayTheme.secondary_color || '#D9B8AC';
+  const primary = 'var(--btn)';
 
   const getDaysLeftText = () => {
     if (holidayTheme.days_left === 0) {
@@ -56,94 +56,74 @@ export const HolidayBanner: React.FC<HolidayBannerProps> = ({ onGift, onIdeas, i
   const giftLabel = language === 'uz' ? "Sertifikat sovg'a qilish" : language === 'en' ? 'Gift a certificate' : 'Подарить сертификат';
   const ideasLabel = language === 'uz' ? "Bayram g'oyalari" : language === 'en' ? 'Holiday ideas' : 'Идеи к празднику';
 
+  const countdownLabels: [string, string, string, string] =
+    language === 'uz' ? ['kun', 'soat', 'daqiqa', 'soniya'] : language === 'en' ? ['days', 'hours', 'min', 'sec'] : ['дней', 'часов', 'минут', 'секунд'];
+  const holidayUntil = language === 'uz' ? 'Bayramgacha' : language === 'en' ? 'Until the holiday' : 'До праздника';
+  const showCountdown = !holidayTheme.is_personal && !!holidayTheme.holiday_date && holidayTheme.days_left > 0;
+  const badge = holidayTheme.is_personal
+    ? language === 'uz' ? 'Tug‘ilgan kuningiz bilan!' : language === 'en' ? 'Happy Birthday!' : 'С днём рождения!'
+    : holidayTheme.years
+    ? language === 'uz' ? `Studiyamizga ${holidayTheme.years} yil!` : language === 'en' ? `${holidayTheme.years} years of the studio!` : `Нам ${holidayTheme.years} лет!`
+    : language === 'uz' ? 'Bayramona taklif' : language === 'en' ? 'Holiday special' : 'Праздничное предложение';
+
   return (
-    <div className="w-full relative overflow-hidden rounded-[28px] sm:rounded-[32px] glass p-5 sm:p-7 border border-[var(--glass-edge-top)] my-6">
-      {/* Background glow mesh */}
-      <div 
-        className="absolute -right-20 -top-20 w-72 h-72 rounded-full filter blur-[50px] opacity-40 pointer-events-none"
-        style={{ background: `radial-gradient(circle, ${primary} 0%, ${secondary} 70%)` }}
+    <section
+      className="holiday-stage relative overflow-hidden rounded-[24px] md:rounded-[32px] px-5 pt-9 pb-6 sm:px-10 sm:py-10 mb-2.5"
+      style={{ background: 'var(--holiday-stage)', color: 'var(--holiday-stage-text)' }}
+    >
+      {/* Мягкое свечение и иней */}
+      <div
+        className="pointer-events-none absolute -right-24 -top-24 w-[420px] h-[420px] rounded-full opacity-40"
+        style={{ background: `radial-gradient(circle, ${primary} 0%, transparent 65%)` }}
       />
-      <div 
-        className="absolute -left-20 -bottom-20 w-60 h-60 rounded-full filter blur-[50px] opacity-30 pointer-events-none"
-        style={{ background: `radial-gradient(circle, ${secondary} 0%, transparent 70%)` }}
+      <div
+        className="pointer-events-none absolute -left-16 -bottom-28 w-[360px] h-[360px] rounded-full opacity-25"
+        style={{ background: 'radial-gradient(circle, var(--holiday-stage-accent) 0%, transparent 65%)' }}
       />
 
-      <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        
-        {/* Left Info Column */}
-        <div className="flex-1 space-y-3">
-          
-          {/* Top badges: Theme type / Discount / Days Left */}
+      <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
+        <div className="lg:col-span-7 space-y-2.5 sm:space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            
-            {/* Holiday celebration badge */}
-            <span 
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-white shadow-md uppercase tracking-wider"
-              style={{
-                background: `linear-gradient(135deg, ${primary}, ${secondary})`,
-                boxShadow: `0 0 12px ${primary}80`
-              }}
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.16em]"
+              style={{ background: 'rgba(255,255,255,0.08)', color: 'var(--holiday-stage-accent)' }}
             >
               <PartyPopper className="w-3.5 h-3.5" />
-              <span>
-                {holidayTheme.is_personal
-                  ? (language === 'uz' ? 'Tug‘ilgan kuningiz bilan!' : language === 'en' ? 'Happy Birthday!' : 'С Днём Рождения!')
-                  : holidayTheme.years
-                  ? (language === 'uz' ? `Studiyamizga ${holidayTheme.years} yil!` : language === 'en' ? `${holidayTheme.years} Years Studio Anniversary!` : `Нам ${holidayTheme.years} лет!`)
-                  : (language === 'uz' ? 'Bayramona taklif' : language === 'en' ? 'Holiday Special' : 'Праздничное предложение')}
-              </span>
+              {badge}
             </span>
-
-            {/* Discount pill if discount > 0 */}
             {holidayTheme.discount_percent > 0 && (
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-950 shadow-sm">
-                <span>-{holidayTheme.discount_percent}%</span>
-                <span className="text-[10px] font-sans font-semibold uppercase">
-                  {language === 'uz' ? 'chegirma' : language === 'en' ? 'off' : 'скидка'}
-                </span>
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-[#2C2A29]">
+                −{holidayTheme.discount_percent}% {language === 'uz' ? 'chegirma' : language === 'en' ? 'off' : 'скидка'}
               </span>
             )}
-
-            {/* Days left pill */}
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass text-[11px] font-medium text-[var(--text-2)]">
-              <Clock className="w-3 h-3 text-[var(--accent)]" />
-              <span>{getDaysLeftText()}</span>
-            </span>
+            {!showCountdown && (
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] bg-white/[0.08]">
+                <Clock className="w-3 h-3" />
+                {getDaysLeftText()}
+              </span>
+            )}
           </div>
 
-          {/* Main Title */}
           {themeTitle && (
-            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-medium text-[var(--text)]">
+            <h2 className="font-serif text-[34px] sm:text-5xl md:text-6xl leading-[1.05]" style={{ color: 'var(--holiday-stage-text)' }}>
               {themeTitle}
             </h2>
           )}
-
-          {/* Subtitle */}
-          {themeSubtitle && (
-            <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed max-w-2xl font-normal">
-              {themeSubtitle}
+          {themeSubtitle && <p className="hidden sm:block text-sm sm:text-base opacity-75 max-w-xl leading-relaxed">{themeSubtitle}</p>}
+          {themeGiftText && (
+            <p className="inline-flex items-center gap-2 text-sm" style={{ color: 'var(--holiday-stage-accent)' }}>
+              <Gift className="w-4 h-4 shrink-0" />
+              {themeGiftText}
             </p>
           )}
-
-          {/* Gift announcement if gift_text provided */}
-          {themeGiftText && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl glass border border-[var(--glass-edge-top)] text-xs text-[var(--text)] font-medium">
-              <Gift className="w-4 h-4 text-[var(--accent-hi)] shrink-0 animate-bounce" />
-              <span>{themeGiftText}</span>
-            </div>
-          )}
-
-          {/* Свободное время до праздника */}
           {freeText && (
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--accent-hi)]">
+            <p className="flex items-center gap-2 text-sm" style={{ color: 'var(--holiday-stage-accent)' }}>
               <Flame className="w-4 h-4 shrink-0" />
-              <span>{freeText}</span>
-            </div>
+              {freeText}
+            </p>
           )}
-
-          {/* Предупреждение о предоплате в пиковые дни */}
           {holidayTheme.deposit_on_peak && !holidayTheme.is_personal && (
-            <p className="text-[11px] text-[var(--text-2)]">
+            <p className="text-xs opacity-60">
               {language === 'uz'
                 ? "Bayram arafasidagi kunlarga oldindan to'lov bilan yoziladi"
                 : language === 'en'
@@ -151,44 +131,48 @@ export const HolidayBanner: React.FC<HolidayBannerProps> = ({ onGift, onIdeas, i
                 : 'На самые загруженные дни перед праздником — запись с предоплатой'}
             </p>
           )}
-
         </div>
 
-        {/* Right CTA Buttons */}
-        <div className="shrink-0 w-full sm:w-auto flex flex-col gap-2.5">
-          <button
-            onClick={() => openBookingModal()}
-            className="w-full sm:w-auto px-7 py-3.5 rounded-full neon font-semibold text-xs tracking-wider uppercase shadow-xl active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2 group"
-          >
-            <Calendar className="w-4 h-4 text-white" />
-            <span>{themeButtonText || t.quickBookBtn}</span>
-            <ArrowRight className="w-4 h-4 text-white/80 group-hover:translate-x-1 transition-transform" />
-          </button>
-          {(holidayTheme.promote_gifts && onGift) || (ideasTag && onIdeas) ? (
-            <div className="flex gap-2">
-              {holidayTheme.promote_gifts && onGift && (
-                <button
-                  onClick={onGift}
-                  className="flex-1 px-4 py-2.5 rounded-full glass border border-[var(--glass-edge-top)] text-[11px] font-semibold uppercase tracking-wider text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-                >
-                  <Gift className="w-3.5 h-3.5 text-[var(--accent-hi)]" />
-                  <span>{giftLabel}</span>
-                </button>
-              )}
-              {ideasTag && onIdeas && (
-                <button
-                  onClick={() => onIdeas(ideasTag)}
-                  className="flex-1 px-4 py-2.5 rounded-full glass border border-[var(--glass-edge-top)] text-[11px] font-semibold uppercase tracking-wider text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-[var(--accent-hi)]" />
-                  <span>{ideasLabel}</span>
-                </button>
-              )}
+        <div className="lg:col-span-5 space-y-5 lg:justify-self-end">
+          {showCountdown && (
+            <div>
+              <p className="hidden sm:block text-[11px] uppercase tracking-[0.18em] opacity-60 mb-3">{holidayUntil}</p>
+              <Countdown date={holidayTheme.holiday_date} labels={countdownLabels} />
             </div>
-          ) : null}
+          )}
+          <div className="flex flex-wrap gap-2">
+            <button
+              data-magnetic
+              onClick={() => openBookingModal()}
+              className="flex-1 sm:flex-none justify-center px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl text-sm font-medium cursor-pointer inline-flex items-center gap-2 group transition-colors"
+              style={{ background: 'var(--holiday-stage-text)', color: 'var(--holiday-stage)' }}
+            >
+              <Calendar className="w-4 h-4" />
+              {themeButtonText || t.quickBookBtn}
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            </button>
+            {holidayTheme.promote_gifts && onGift && (
+              <button
+                onClick={onGift}
+                className="px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl text-sm border border-white/20 hover:bg-white/10 inline-flex items-center gap-2 cursor-pointer transition-colors"
+                aria-label={giftLabel}
+              >
+                <Gift className="w-4 h-4" />
+                <span className="hidden sm:inline">{giftLabel}</span>
+              </button>
+            )}
+            {ideasTag && onIdeas && (
+              <button
+                onClick={() => onIdeas(ideasTag)}
+                className="px-5 py-3.5 rounded-2xl text-sm border border-white/20 hover:bg-white/10 inline-flex items-center gap-2 cursor-pointer transition-colors"
+              >
+                <Sparkles className="w-4 h-4" />
+                {ideasLabel}
+              </button>
+            )}
+          </div>
         </div>
-
       </div>
-    </div>
+    </section>
   );
 };

@@ -2,6 +2,8 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import { HolidayTheme } from '../types/database';
 import { fetchActiveHolidayTheme, isSupabaseConfigured, supabase } from '../lib/supabase';
 import { useI18n, pickLang } from '../lib/i18n';
+import { holidayPalette } from '../lib/holidayStyle';
+import { useTheme } from './ThemeContext';
 import { useAuth } from './AuthContext';
 
 interface HolidayThemeContextType {
@@ -24,6 +26,7 @@ const HolidayThemeContext = createContext<HolidayThemeContextType | undefined>(u
 export const HolidayThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { language } = useI18n();
   const { user } = useAuth();
+  const { theme } = useTheme();
 
   const [holidayTheme, setHolidayTheme] = useState<HolidayTheme | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -127,8 +130,10 @@ export const HolidayThemeProvider: React.FC<{ children: React.ReactNode }> = ({ 
   useEffect(() => {
     const root = document.documentElement;
     if (holidayTheme) {
-      const primary = holidayTheme.primary_color || '#E11D48';
-      const secondary = holidayTheme.secondary_color || primary;
+      // Мягкая палитра по типу декора (под дизайн сайта); неизвестный декор — цвета из админки
+      const palette = holidayPalette(holidayTheme.decor, theme === 'dark' ? 'dark' : 'light');
+      const primary = palette?.btn || holidayTheme.primary_color || '#E11D48';
+      const secondary = palette?.btnHover || holidayTheme.secondary_color || primary;
       const bg = holidayTheme.background_color || primary;
 
       // Calculate on-primary contrast color (white or #2C2A29)
@@ -150,10 +155,19 @@ export const HolidayThemeProvider: React.FC<{ children: React.ReactNode }> = ({ 
       const onPrimary = contrastDark > contrastWhite ? '#2C2A29' : '#FFFFFF';
 
       const themeClass = `holiday-${holidayTheme.key}`;
-      root.classList.add('holiday', themeClass);
+      const decorClass = `decor-${holidayTheme.decor || 'none'}`;
+      root.classList.add('holiday', themeClass, decorClass);
+      const stage = palette?.stage || '#1F1C1A';
+      root.style.setProperty('--holiday-stage', stage);
+      root.style.setProperty('--holiday-stage-text', palette?.stageText || '#F3EFEA');
+      root.style.setProperty('--holiday-stage-accent', palette?.stageAccent || primary);
+      root.style.setProperty('--holiday-bulb-1', palette?.stageAccent || primary);
+      root.style.setProperty('--holiday-bulb-2', primary);
+      root.style.setProperty('--holiday-bulb-3', theme === 'dark' ? '#DDE7F0' : '#9FB6CC');
+      root.style.setProperty('--holiday-wire', theme === 'dark' ? 'rgba(255,255,255,0.25)' : 'rgba(44,42,41,0.25)');
 
-      root.style.setProperty('--accent', primary);
-      root.style.setProperty('--accent-hi', primary);
+      root.style.setProperty('--accent', palette?.accent || primary);
+      root.style.setProperty('--accent-hi', palette?.accent || primary);
       root.style.setProperty('--accent-deep', secondary);
       root.style.setProperty('--glow', `${primary}33`);
       root.style.setProperty('--btn', primary);
@@ -167,7 +181,10 @@ export const HolidayThemeProvider: React.FC<{ children: React.ReactNode }> = ({ 
       root.style.setProperty('--holiday-on-primary', onPrimary);
 
       return () => {
-        root.classList.remove('holiday', themeClass);
+        root.classList.remove('holiday', themeClass, decorClass);
+        ['--holiday-stage', '--holiday-stage-text', '--holiday-stage-accent', '--holiday-bulb-1', '--holiday-bulb-2', '--holiday-bulb-3', '--holiday-wire'].forEach((v) =>
+          root.style.removeProperty(v)
+        );
         root.style.removeProperty('--accent');
         root.style.removeProperty('--accent-hi');
         root.style.removeProperty('--accent-deep');
@@ -202,7 +219,7 @@ export const HolidayThemeProvider: React.FC<{ children: React.ReactNode }> = ({ 
       root.style.removeProperty('--holiday-bg');
       root.style.removeProperty('--holiday-on-primary');
     }
-  }, [holidayTheme]);
+  }, [holidayTheme, theme]);
 
   // Localized ready-to-display strings
   const themeTitle = holidayTheme

@@ -7,6 +7,7 @@ import { useHolidayTheme } from '../../context/HolidayThemeContext';
 import { Container, SectionCard } from '../ui/Editorial';
 import { MapPin } from 'lucide-react';
 import { RingButton } from './RingButton';
+import { holidayPalette } from '../../lib/holidayStyle';
 import { openStatus } from '../../lib/location';
 import { tashkentNow } from '../../lib/tashkentTime';
 
@@ -30,7 +31,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
   const c = getHomeCopy(language);
   const status = openStatus(hours, tashkentNow().time);
   const { openBookingModal } = useBooking();
-  const { themeButtonText } = useHolidayTheme();
+  const { themeButtonText, themeTitle, holidayTheme } = useHolidayTheme();
+  const glyph = holidayPalette(holidayTheme?.decor, 'light')?.glyph || '✦';
 
   const photos = banners.filter((b) => b.imageUrl);
   const [index, setIndex] = useState(0);
@@ -244,7 +246,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ banners = [], onCalcul
               </div>
 
               <RingButton
-                text={firstVisitPercent > 0 ? c.ringText(firstVisitPercent) : c.ringTextNoDiscount}
+                text={
+                  holidayTheme && themeTitle
+                    ? `${themeTitle} ${glyph} ${themeButtonText || c.ringBook} ${glyph} `
+                    : firstVisitPercent > 0
+                    ? c.ringText(firstVisitPercent)
+                    : c.ringTextNoDiscount
+                }
                 label={c.ringBook}
                 onClick={() => openBookingModal()}
                 className="!absolute right-1 sm:-right-12 -top-4 sm:top-[12%] z-10 !w-28 !h-28 sm:!w-44 sm:!h-44 shadow-[0_18px_40px_rgba(44,42,41,0.14)]"

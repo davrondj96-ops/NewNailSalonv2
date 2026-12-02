@@ -348,6 +348,29 @@
   animation-delay: 1.2s;
 }
 
+/* Гирлянда: мерцающие огоньки */
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px 1px currentColor; }
+  50% { opacity: 0.35; box-shadow: 0 0 0 0 currentColor; }
+}
+.garland-bulb {
+  animation: bulb-twinkle 2.6s ease-in-out infinite;
+}
+
+/* Новый год: иней по краю арки с фото */
+.decor-snow .arch-top {
+  position: relative;
+}
+.decor-snow .arch-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), inset 0 0 38px 10px rgba(226, 236, 246, 0.75);
+  z-index: 1;
+}
+
 /* Точка в значке мыши «листайте вниз» */
 @keyframes scroll-dot {
   0% { transform: translateY(0); opacity: 0; }
@@ -363,6 +386,7 @@
   .animate-fade-in,
   .scroll-dot,
   .marquee-track,
+  .garland-bulb,
   .ring-spin,
   .pulse-ring::before,
   .pulse-ring::after {
