@@ -17,7 +17,8 @@ const num = (v: unknown, max = 100) => {
 export function readOffers(settings: PublicSettings | null): Offers {
   const s = (settings || {}) as Record<string, unknown>;
   return {
-    firstVisit: num(s.first_visit_percent),
+    // Скидка новичку из админки — она же скидка на первый визит для любого нового клиента
+    firstVisit: num(s.referral_new_percent),
     loyaltyEvery: num(s.loyalty_every_n_visits, 1000),
     loyaltyPercent: num(s.loyalty_discount_percent),
     referralNew: num(s.referral_new_percent),

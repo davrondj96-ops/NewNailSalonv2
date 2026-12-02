@@ -1,5 +1,5 @@
 -- Скидка на первый визит берётся из поля админки «скидка новичку» (referral_new_percent),
--- чтобы процент менялся из админки. Отдельная настройка first_visit_percent больше не нужна.
+-- чтобы процент менялся из админки. Отдельная настройка first_visit_percent больше не используется.
 
 grant create on schema public to app_definer;
 set local role app_definer;
@@ -20,4 +20,4 @@ $mig$;
 reset role;
 revoke create on schema public from app_definer;
 
-delete from public.public_settings where key = 'first_visit_percent';
+-- Строка first_visit_percent в настройках больше не используется (оставлена, ни на что не влияет).

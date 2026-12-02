@@ -324,10 +324,9 @@ export interface PublicSettings {
   salon_map_url?: string;
   salon_working_hours?: string;
   booking_cancel_min_hours?: number | string;
-  /** Скидка на первый визит любому новому клиенту, % (0 — выключена) */
-  first_visit_percent?: string;
   loyalty_every_n_visits?: string;
   loyalty_discount_percent?: string;
+  /** Скидка новичку (первый визит), % — задаётся в админке */
   referral_new_percent?: string;
   referral_inviter_percent?: string;
   /** Ссылки «оставить отзыв» на картах — показываются после оценки 5★ */

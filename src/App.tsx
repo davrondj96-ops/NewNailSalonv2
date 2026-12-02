@@ -247,6 +247,8 @@ function MainLayout() {
           fetchHomeBanners().then(setBanners);
           fetchJournalArticles().then(setArticles);
           fetchNews().then(setNews);
+          // Проценты скидок и контакты из админки — без перезагрузки страницы
+          fetchPublicSettings().then((st) => st && setSettings(st));
         }
       }
     };
