@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "build:hosting": "BASE_PATH=/ VITE_SITE_URL=https://nailartistry.uz vite build && cd dist && rm -f ../nailartistry-site.zip && zip -qr9 ../nailartistry-site.zip ."
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.2",

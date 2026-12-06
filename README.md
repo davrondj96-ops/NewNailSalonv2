@@ -38,3 +38,12 @@ npm run build    # сборка в dist/
 Пуш в `main` собирает сайт и кладёт его в ветку `gh-pages` (GitHub Actions).
 В настройках репозитория: Settings → Pages → Deploy from a branch → `gh-pages`.
 Для своего домена задайте переменные репозитория `BASE_PATH=/` и `VITE_SITE_URL=https://nailartistry.uz`.
+
+## Свой хостинг (nailartistry.uz)
+
+```bash
+npm run build:hosting   # соберёт dist/ и архив nailartistry-site.zip для корня домена
+```
+
+Содержимое архива загрузить в `public_html` (вместе со скрытым файлом `.htaccess`).
+`.htaccess` включает HTTPS, убирает www, настраивает кеш и сжатие (Apache).
