@@ -4,15 +4,10 @@ import React, { useEffect, useRef } from 'react';
 export type ParticleKind = 'snow' | 'tulips' | 'sakura' | 'flowers' | 'leaves' | 'confetti' | 'balloons' | 'stars';
 
 /** Какой декор у какого праздника (decor из админки). Флаг рисуется лентой в шапке, частиц нет. */
+/** Какой декор у какого праздника (decor из админки). Сейчас декор только у Нового года,
+ *  остальные праздники меняют лишь цвета; виды ниже оставлены, чтобы включить их одной строкой. */
 export const DECOR_PARTICLES: Record<string, ParticleKind | undefined> = {
   snow: 'snow',
-  tulips: 'tulips',
-  sakura: 'sakura',
-  flowers: 'flowers',
-  pumpkin: 'leaves',
-  confetti: 'confetti',
-  balloons: 'balloons',
-  crescent: 'stars',
 };
 
 interface P {
