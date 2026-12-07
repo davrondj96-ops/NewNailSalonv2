@@ -6,7 +6,7 @@ import {
   Clock, 
   Navigation, 
   ShieldCheck, 
-  Coffee, 
+  CalendarCheck, 
   Car,
   MessageCircle
 } from 'lucide-react';
@@ -227,9 +227,9 @@ export const ContactsView: React.FC<ContactsViewProps> = ({ settings }) => {
             {/* Lounge Amenities */}
             <div className="grid grid-cols-3 gap-3">
               <div className="p-3.5 rounded-2xl glass text-center">
-                <Coffee className="w-5 h-5 text-[var(--accent)] mx-auto mb-1.5" />
-                <span className="text-[11px] font-semibold text-[var(--text)] block">Coffee & Tea</span>
-                <span className="text-[9px] text-[var(--text-muted)]">Горячие напитки</span>
+                <CalendarCheck className="w-5 h-5 text-[var(--accent)] mx-auto mb-1.5" />
+                <span className="text-[11px] font-semibold text-[var(--text)] block">Online 24/7</span>
+                <span className="text-[9px] text-[var(--text-muted)]">Запись онлайн</span>
               </div>
 
               <div className="p-3.5 rounded-2xl glass text-center">

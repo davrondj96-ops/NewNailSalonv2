@@ -1099,7 +1099,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
                   value={prefNotes}
                   onChange={(e) => setPrefNotes(e.target.value)}
                   rows={2}
-                  placeholder="Люблю пить тихий чай, тихая атмосфера, тонкое покрытие..."
+                  placeholder="Тихая атмосфера, тонкое покрытие, без резких запахов..."
                   className="w-full glass rounded-2xl p-3.5 text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>

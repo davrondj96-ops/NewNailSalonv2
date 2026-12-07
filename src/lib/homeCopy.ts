@@ -242,7 +242,7 @@ const ru: HomeCopy = {
     },
     {
       title: 'Атмосфера отдыха',
-      text: 'Удобное кресло, чай или свежий кофе, спокойная музыка и никакой спешки во время процедуры.',
+      text: 'Удобное кресло, спокойная музыка и никакой спешки — процедура проходит в тишине и комфорте.',
     },
   ],
 
@@ -507,7 +507,7 @@ const uz: HomeCopy = {
     },
     {
       title: 'Dam olish muhiti',
-      text: 'Qulay kreslo, choy yoki yangi qahva, sokin musiqa va muolaja vaqtida shoshilmaslik.',
+      text: 'Qulay kreslo, sokin musiqa va shoshilmaslik — muolaja tinch va qulay o‘tadi.',
     },
   ],
 
@@ -772,7 +772,7 @@ const en: HomeCopy = {
     },
     {
       title: 'A place to unwind',
-      text: 'A comfortable chair, tea or fresh coffee, calm music and no rush during your appointment.',
+      text: 'A comfortable chair, calm music and no rush — your appointment is quiet and relaxed.',
     },
   ],
 
