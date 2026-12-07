@@ -41,12 +41,12 @@ export const ServicesMarquee: React.FC<ServicesMarqueeProps> = ({ services, reve
               type="button"
               tabIndex={copy > 0 ? -1 : 0}
               onClick={() => openServiceDetail(item.service!)}
-              className="font-serif italic text-3xl md:text-5xl whitespace-nowrap px-6 md:px-10 text-[var(--bg)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+              className="font-serif italic text-3xl md:text-5xl whitespace-nowrap px-6 md:px-10 text-[var(--on-inverse)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
               {item.label}
             </button>
           ) : (
-            <span className="font-serif italic text-3xl md:text-5xl whitespace-nowrap px-6 md:px-10 text-[var(--bg)]">
+            <span className="font-serif italic text-3xl md:text-5xl whitespace-nowrap px-6 md:px-10 text-[var(--on-inverse)]">
               {item.label}
             </span>
           )}
@@ -60,7 +60,7 @@ export const ServicesMarquee: React.FC<ServicesMarqueeProps> = ({ services, reve
 
   return (
     <div
-      className="section-card !bg-[var(--text)] overflow-hidden py-6 md:py-9 marquee"
+      className="section-card !bg-[var(--inverse)] overflow-hidden py-6 md:py-9 marquee"
       style={{ ['--marquee-duration' as string]: `${row.length * 9}s` }}
     >
       <div className={`marquee-track flex w-max ${reverse ? 'marquee-reverse' : ''}`}>
