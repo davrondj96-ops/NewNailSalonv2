@@ -123,7 +123,11 @@ export const PromosSection: React.FC<PromosSectionProps> = ({ settings, onSectio
                 <button
                   onClick={p.onClick}
                   className={`mt-6 self-start inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
-                    onDark ? 'bg-white text-[var(--text)] hover:bg-white/90' : 'neon'
+                    p.tone === 'dark'
+                      ? 'bg-[var(--on-inverse)] text-[var(--inverse)] hover:opacity-90'
+                      : onDark
+                      ? 'bg-white text-[#2C2A29] hover:bg-white/90'
+                      : 'neon'
                   }`}
                 >
                   {p.cta}
