@@ -31,7 +31,7 @@ const DESIGNS: Record<Design, { bg: string; text: string; muted: string; accent:
     swatch: '#F3F0EC',
   },
   night: {
-    bg: 'radial-gradient(120% 120% at 80% 0%, #3A332E 0%, #1A1816 60%)',
+    bg: 'radial-gradient(120% 120% at 80% 0%, #2E3850 0%, #141821 60%)',
     text: '#F3EFEA',
     muted: 'rgba(243,239,234,0.6)',
     accent: '#D7A496',

@@ -28,7 +28,7 @@ interface Promo {
 }
 
 const TONES: Record<Tone, string> = {
-  dark: 'bg-[var(--text)] text-[var(--bg)]',
+  dark: 'bg-[var(--inverse)] text-[var(--on-inverse)]',
   accent: 'bg-[var(--btn)] text-white',
   tint: 'bg-[var(--card-tint)] text-[var(--text)]',
   card: 'bg-[var(--almond)] text-[var(--text)]',

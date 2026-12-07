@@ -121,7 +121,7 @@ const LoyaltyCard: React.FC<{ onOpenProfile: () => void }> = ({ onOpenProfile })
   const off = isAuthenticated && loaded && (!loyalty || !loyalty.enabled);
 
   return (
-    <div className="rounded-3xl bg-[var(--text)] text-[var(--bg)] p-6 sm:p-8 flex flex-col lg:min-h-[360px] relative overflow-hidden">
+    <div className="rounded-3xl bg-[var(--inverse)] text-[var(--on-inverse)] p-6 sm:p-8 flex flex-col lg:min-h-[360px] relative overflow-hidden">
       <div
         className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full opacity-30"
         style={{ background: 'radial-gradient(circle, var(--accent), transparent 70%)' }}
@@ -137,7 +137,7 @@ const LoyaltyCard: React.FC<{ onOpenProfile: () => void }> = ({ onOpenProfile })
             <span
               key={i}
               className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors duration-500 ${
-                on ? 'bg-[var(--accent)] text-[var(--text)]' : 'border border-current opacity-40'
+                on ? 'bg-[var(--accent)] text-[var(--inverse)]' : 'border border-current opacity-40'
               }`}
               style={{ transitionDelay: `${i * 60}ms` }}
             >
@@ -153,7 +153,7 @@ const LoyaltyCard: React.FC<{ onOpenProfile: () => void }> = ({ onOpenProfile })
             <p className="text-sm opacity-80 leading-relaxed max-w-sm">{c.loyaltyGuest}</p>
             <button
               onClick={onOpenProfile}
-              className="mt-5 px-6 py-3.5 rounded-2xl bg-[var(--bg)] text-[var(--text)] text-sm font-medium hover:opacity-90 cursor-pointer"
+              className="mt-5 px-6 py-3.5 rounded-2xl bg-[var(--on-inverse)] text-[var(--inverse)] text-sm font-medium hover:opacity-90 cursor-pointer"
             >
               {c.loyaltyLogin}
             </button>

@@ -23,6 +23,9 @@
   --card: #FBFAF7;
   --card-tint: #F3EBE6;
   --plate: #FFFFFF;
+  /* Контрастные «тёмные» карточки (лояльность, акция первого визита) */
+  --inverse: #2C2A29;
+  --on-inverse: #FAF8F5;
   --plate-shadow: 0 0 0 1px rgba(44, 42, 41, 0.06), 0 10px 30px rgba(44, 42, 41, 0.08);
   --bg-alt: #F4F1EC;
   --surface: #FFFEFC;
@@ -57,37 +60,39 @@
 }
 
 .dark {
-  /* Тёмная тема: тёплый эспрессо вместо неона */
-  --bg: #1A1816;
-  --page: #141210;
-  --card: #1E1B19;
-  --card-tint: #262019;
-  --plate: #2E2A27;
+  /* Тёмная тема «Ночной синий»: глубокий сине-серый, пудровые акценты */
+  --bg: #141821;
+  --page: #0D1017;
+  --card: #171C25;
+  --card-tint: #1D2330;
+  --plate: #232A37;
+  --inverse: #232B3B;
+  --on-inverse: #EEF1F6;
   --plate-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 30px rgba(0, 0, 0, 0.45);
-  --bg-alt: #211E1B;
-  --surface: #25221F;
-  --almond: #2C2825;
-  --sand: #3A3531;
-  --blush: #4A3732;
+  --bg-alt: #1A1F2A;
+  --surface: #1E2430;
+  --almond: #262D3A;
+  --sand: #343C4B;
+  --blush: #3B2E36;
   --sage: #A3B09B;
-  --hairline: #38332F;
-  --text: #F3EFEA;
-  --text-2: #D8D0C8;
-  --text-muted: #A89F97;
-  --accent: #D7A496;
-  --accent-hi: #D7A496;
+  --hairline: #2C3442;
+  --text: #EEF1F6;
+  --text-2: #CBD2DD;
+  --text-muted: #949DAC;
+  --accent: #E0AFA2;
+  --accent-hi: #E0AFA2;
   --accent-deep: #B58375;
-  --btn: #B58375;
-  --btn-hover: #C4917F;
+  --btn: #C08C7E;
+  --btn-hover: #CE9C8E;
   --glow: rgba(215, 164, 150, 0.2);
 
-  --glass-top: #2C2825;
-  --glass-bottom: #332E2A;
-  --glass-edge-top: #38332F;
-  --glass-edge-bottom: #38332F;
+  --glass-top: #262D3A;
+  --glass-bottom: #2C3442;
+  --glass-edge-top: #2C3442;
+  --glass-edge-bottom: #2C3442;
   --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --frost-top: rgba(26, 24, 22, 0.96);
-  --frost-bottom: rgba(26, 24, 22, 0.96);
+  --frost-top: rgba(20,24,33,0.96);
+  --frost-bottom: rgba(20,24,33,0.96);
   --frost-sheen: transparent;
   --overlay: rgba(0, 0, 0, 0.6);
   color-scheme: dark;
