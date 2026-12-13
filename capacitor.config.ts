@@ -26,8 +26,8 @@ const config: CapacitorConfig = {
       showSpinner: false,
     },
     SystemBars: {
-      insetsHandling: 'css',
-      initialViewportFitValueHint: 'cover',
+      // Отступы под строкой состояния делает само приложение (MainActivity)
+      insetsHandling: 'disable',
     },
   },
 };

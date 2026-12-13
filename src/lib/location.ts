@@ -39,7 +39,7 @@ export function parseMapCoords(url?: string | null): LatLng | null {
 
 /** Карта для встраивания (Яндекс, без ключа API) с меткой салона */
 export const yandexEmbedUrl = ({ lat, lon }: LatLng, zoom = 16) =>
-  `https://yandex.ru/map-widget/v1/?ll=${lon}%2C${lat}&z=${zoom}&pt=${lon}%2C${lat}%2Cpm2rdm`;
+  `https://yandex.uz/map-widget/v1/?ll=${lon}%2C${lat}&z=${zoom}&pt=${lon}%2C${lat}%2Cpm2rdm`;
 
 /** Маршрут до салона в Яндекс Картах (точку старта выберет приложение) */
 export const yandexRouteUrl = ({ lat, lon }: LatLng) => `https://yandex.ru/maps/?rtext=~${lat}%2C${lon}&rtt=auto`;

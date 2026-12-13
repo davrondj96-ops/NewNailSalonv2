@@ -1,7 +1,9 @@
-import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { closeTopOverlay } from './backStack';
+
+const AppTheme = registerPlugin<{ setBackground(o: { color: string }): Promise<void> }>('AppTheme');
 
 /** Сайт открыт внутри приложения (Android / iOS), а не в браузере. */
 export const isNativeApp = () => Capacitor.isNativePlatform();
@@ -15,6 +17,9 @@ export function initNativeApp() {
   const syncBars = () => {
     const dark = document.documentElement.classList.contains('dark');
     SystemBars.setStyle({ style: dark ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => undefined);
+    // Полосы над и под страницей — цвета фона сайта
+    const page = getComputedStyle(document.documentElement).getPropertyValue('--page').trim();
+    if (/^#[0-9a-f]{6}$/i.test(page)) AppTheme.setBackground({ color: page }).catch(() => undefined);
   };
   syncBars();
   new MutationObserver(syncBars).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
