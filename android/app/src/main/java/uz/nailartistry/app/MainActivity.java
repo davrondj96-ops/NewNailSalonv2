@@ -1,5 +1,6 @@
 package uz.nailartistry.app;
 
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.WebResourceRequest;
@@ -8,6 +9,8 @@ import androidx.activity.EdgeToEdge;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
@@ -30,6 +33,14 @@ public class MainActivity extends BridgeActivity {
             Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
             v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
             return WindowInsetsCompat.CONSUMED;
+        });
+
+        // Значки строки состояния: тёмные на светлом фоне, светлые на тёмном (сайт потом уточняет по своей теме)
+        webView.post(() -> {
+            boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+            WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+            bars.setAppearanceLightStatusBars(!night);
+            bars.setAppearanceLightNavigationBars(!night);
         });
 
         // Встроенные на страницу окна (карта Яндекса) грузятся внутри страницы, а не открываются как внешние ссылки.
