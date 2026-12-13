@@ -9,6 +9,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useBooking } from '../../context/BookingContext';
 import { fetchMyAppointments, getMyLoyalty, getMyReferral, subscribeToLoyaltyChanges } from '../../lib/supabase';
 import { Container, Reveal, SectionCard, SectionHeading } from '../ui/Editorial';
+import { isNativeApp } from '../../lib/native';
 
 interface ClubSectionProps {
   onOpenProfile: () => void;
@@ -286,13 +287,13 @@ const NextVisitCard: React.FC = () => {
           <button data-magnetic onClick={book} className="px-5 py-3 rounded-xl neon text-sm font-medium cursor-pointer">
             {c.nextBook}
           </button>
-          <button
+          {!isNativeApp() && <button
             onClick={() => downloadIcs(next, c.nextEventTitle, c.nextSub)}
             className="px-4 py-3 rounded-xl hairline text-sm text-[var(--text)] hover:bg-[var(--card)] inline-flex items-center gap-2 cursor-pointer"
           >
             <CalendarPlus className="w-4 h-4" />
             {c.nextCalendar}
-          </button>
+          </button>}
           <a
             href={googleUrl}
             target="_blank"

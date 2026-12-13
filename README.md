@@ -47,3 +47,19 @@ npm run build:hosting   # соберёт dist/ и архив nailartistry-site.z
 
 Содержимое архива загрузить в `public_html` (вместе со скрытым файлом `.htaccess`).
 `.htaccess` включает HTTPS, убирает www, настраивает кеш и сжатие (Apache).
+
+## Android-приложение
+
+Приложение (Capacitor) открывает живой сайт https://nailartistry.uz: после перезаливки сайта изменения сразу видны в приложении,
+выпускать новую версию в Google Play нужно только при изменениях в `android/`, `capacitor.config.ts` или `app-shell/`.
+
+- `capacitor.config.ts` — id `uz.nailartistry.app`, адрес сайта, заставка, системные панели.
+- `app-shell/offline.html` — экран «Нет подключения к интернету».
+- `assets/` — исходники иконки и заставки (`npx @capacitor/assets generate --android`).
+- `src/lib/native.ts` — поведение сайта внутри приложения: кнопка «Назад», цвет строки состояния, заставка.
+- `src/lib/backStack.ts` — `useBackClose(open, onClose)`: окно закрывается системной кнопкой «Назад».
+
+Сборка тестового APK (нужны JDK 21 и Android SDK, `ANDROID_HOME`): `npm run android:apk`.
+На GitHub: Actions → «Android APK» → Run workflow, APK — в артефактах запуска.
+
+Ключ подписи для Google Play (`*.jks`, `keystore.properties`) в репозиторий не добавляется.

@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useBooking } from '../../context/BookingContext';
 import { safeGet, safeSet } from '../../lib/safeStorage';
+import { useBackClose } from '../../lib/backStack';
 
 interface WelcomePopupProps {
   percent: number;
@@ -26,6 +27,7 @@ export const WelcomePopup: React.FC<WelcomePopupProps> = ({ percent, enabled, ti
   const { isAuthenticated, isLoading } = useAuth();
   const { isBookingModalOpen } = useBooking();
   const [open, setOpen] = useState(false);
+  useBackClose(open, () => setOpen(false));
   const fired = useRef(false);
 
   useEffect(() => {

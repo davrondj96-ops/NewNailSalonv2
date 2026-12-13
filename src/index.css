@@ -444,3 +444,20 @@
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 16px);
 }
+
+/* Android-приложение (Capacitor): страница под строкой состояния — отступ сверху и подложка под значками */
+.native-app body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--page);
+  z-index: 100;
+  pointer-events: none;
+}
+.native-app header.sticky {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.625rem);
+}
+.native-app .fixed.inset-0:not(.pointer-events-none) {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+}

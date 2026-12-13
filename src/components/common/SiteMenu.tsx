@@ -8,6 +8,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useHolidayTheme } from '../../context/HolidayThemeContext';
 import { useInstallPrompt } from '../../lib/pwa';
 import { Wordmark } from './Wordmark';
+import { useBackClose } from '../../lib/backStack';
 
 interface SiteMenuProps {
   open: boolean;
@@ -51,6 +52,7 @@ export const SiteMenu: React.FC<SiteMenuProps> = ({ open, onClose, currentTab, a
     };
   }, [open, onClose]);
 
+  useBackClose(open, onClose);
   if (!open) return null;
 
   const pages = [

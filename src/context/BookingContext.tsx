@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { Service, Master, InspirationItem, Appointment, ServiceAddon, AddonChoice } from '../types/database';
 import { tashkentDateAt } from '../lib/tashkentTime';
 import { fetchAddonsByService, supabase, isSupabaseConfigured } from '../lib/supabase';
+import { useBackClose } from '../lib/backStack';
 
 interface BookingContextType {
   isBookingModalOpen: boolean;
@@ -231,6 +232,8 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const closeServiceDetail = () => {
     setActiveDetailService(null);
   };
+  useBackClose(isBookingModalOpen, closeBookingModal);
+  useBackClose(!!activeDetailService, closeServiceDetail);
 
   return (
     <BookingContext.Provider

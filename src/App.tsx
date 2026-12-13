@@ -66,6 +66,7 @@ import { ServiceDetailModal } from './components/service/ServiceDetailModal';
 import { readDeepLink, syncTabToUrl, updateSeo, updateStructuredData } from './lib/seo';
 import { bindTelegramBackButton } from './lib/telegram';
 import { useMagneticButtons } from './lib/magnetic';
+import { bindNativeBackButton } from './lib/native';
 
 // Разделы, которые не нужны на главной, грузятся по требованию (меньше начальная загрузка)
 const BookingFlowModal = lazy(() => import('./components/booking/BookingFlowModal').then((m) => ({ default: m.BookingFlowModal })));
@@ -141,6 +142,10 @@ function MainLayout() {
 
   // Telegram Mini App: «Назад» в шапке Telegram возвращает на главную
   useEffect(() => bindTelegramBackButton(currentTab !== 'home', () => setCurrentTab('home')), [currentTab]);
+  // Android-приложение: системная кнопка «Назад»
+  const tabRef = useRef(currentTab);
+  tabRef.current = currentTab;
+  useEffect(() => bindNativeBackButton(() => tabRef.current === 'home', () => setCurrentTab('home')), []);
 
   // Ref for throttling tab return refetch (at most once every 60s)
   const lastVisibilityRefetch = useRef<number>(Date.now());

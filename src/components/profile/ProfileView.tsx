@@ -63,6 +63,7 @@ import {
 import { PhoneAuthForm } from '../common/PhoneAuthForm';
 import { formatPhoneDisplay } from '../../lib/phoneUtils';
 import { parseSupabaseError } from '../../lib/errorUtils';
+import { useBackClose } from '../../lib/backStack';
 
 interface ProfileViewProps {
   /** Открыть окно «Подарить сертификат» (кнопка праздничного баннера); после входа — тоже. */
@@ -138,6 +139,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
   // Gift Certificate Modals State
   const [showGiftModal, setShowGiftModal] = useState(false);
   const [showCheckGiftModal, setShowCheckGiftModal] = useState(false);
+  useBackClose(showGiftModal, () => setShowGiftModal(false));
+  useBackClose(showCheckGiftModal, () => setShowCheckGiftModal(false));
   const [giftAmountChoice, setGiftAmountChoice] = useState<number>(300000);
   const [customGiftAmount, setCustomGiftAmount] = useState<string>('');
   const [giftRecipientName, setGiftRecipientName] = useState('');
@@ -293,6 +296,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ openGift, onGiftOpened
     setAvatarCropPreviewUrl(null);
     setAvatarError(null);
   };
+  useBackClose(!!avatarCropPreviewUrl, handleCancelAvatarCrop);
 
   const handleSaveAvatar = async () => {
     if (!avatarExportRef.current || !user?.id) return;

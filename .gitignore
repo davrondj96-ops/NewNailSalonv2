@@ -7,3 +7,8 @@ coverage/
 .env*
 !.env.example
 nailartistry-site.zip
+
+# Android: ключи подписи не храним в репозитории
+*.jks
+*.keystore
+keystore.properties

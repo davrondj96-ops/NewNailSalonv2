@@ -4,6 +4,7 @@ import { InspirationItem } from '../../types/database';
 import { useI18n, pickLang, translateCategoryOrTag } from '../../lib/i18n';
 import { getHomeCopy } from '../../lib/homeCopy';
 import { useBooking } from '../../context/BookingContext';
+import { useBackClose } from '../../lib/backStack';
 
 interface SwipeIdeasProps {
   inspos: InspirationItem[];
@@ -93,6 +94,7 @@ export const SwipeIdeas: React.FC<SwipeIdeasProps> = ({ inspos, open, onClose })
     };
   }, [open, onClose, decide, undo]);
 
+  useBackClose(open, onClose);
   if (!open) return null;
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {

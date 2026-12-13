@@ -18,6 +18,7 @@ import { useI18n, pickLang, translateCategoryOrTag } from '../../lib/i18n';
 import { useBooking } from '../../context/BookingContext';
 import { FormattedText } from '../common/FormattedText';
 import { formatTashkentDate } from '../../lib/dateUtils';
+import { useBackClose } from '../../lib/backStack';
 
 interface ArticlesViewProps {
   articles: Article[];
@@ -37,6 +38,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [activeArticle, setActiveArticle] = useState<Article | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
+  useBackClose(!!activeArticle, () => setActiveArticle(null));
 
   const getArticleTitle = (a: Article) => pickLang(language, a.title, a.title_uz, a.title_en);
   const getArticleSummary = (a: Article) => pickLang(language, a.summary, a.summary_uz, a.summary_en);

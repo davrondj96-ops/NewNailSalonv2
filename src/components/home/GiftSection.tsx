@@ -8,6 +8,7 @@ import { requestGiftCertificate } from '../../lib/supabase';
 import { parseSupabaseError } from '../../lib/errorUtils';
 import { PhoneAuthForm } from '../common/PhoneAuthForm';
 import { Container, Reveal, SectionCard, SectionHeading, formatSum } from '../ui/Editorial';
+import { useBackClose } from '../../lib/backStack';
 
 type Design = 'nude' | 'marble' | 'night' | 'holiday';
 
@@ -67,6 +68,7 @@ export const GiftSection: React.FC<GiftSectionProps> = ({ onOpenProfile }) => {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  useBackClose(authOpen, () => setAuthOpen(false));
   const pendingSubmit = useRef(false);
 
   const finalAmount = isCustom ? Number(custom.replace(/\D/g, '')) || 0 : amount;

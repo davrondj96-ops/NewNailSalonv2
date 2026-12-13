@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NailArtistry</string>
+    <string name="title_activity_main">NailArtistry</string>
+    <string name="package_name">uz.nailartistry.app</string>
+    <string name="custom_url_scheme">uz.nailartistry.app</string>
+</resources>

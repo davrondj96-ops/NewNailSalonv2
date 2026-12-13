@@ -9,6 +9,7 @@ import { useAuth } from '../../context/AuthContext';
 import { submitMyReview, fetchReviews, uploadReviewPhoto, deleteReviewPhotos } from '../../lib/supabase';
 import { PhoneAuthForm } from '../common/PhoneAuthForm';
 import { parseSupabaseError } from '../../lib/errorUtils';
+import { useBackClose } from '../../lib/backStack';
 
 interface ReviewsSectionProps {
   reviews: Review[];
@@ -74,6 +75,8 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ reviews, isLoadi
 
   // Lightbox modal state
   const [activePhotoUrl, setActivePhotoUrl] = useState<string | null>(null);
+  useBackClose(isModalOpen, () => setIsModalOpen(false));
+  useBackClose(!!activePhotoUrl, () => setActivePhotoUrl(null));
 
   const displayReviews = serverReviews || reviews;
 

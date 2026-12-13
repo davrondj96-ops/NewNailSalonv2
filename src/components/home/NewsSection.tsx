@@ -5,6 +5,7 @@ import { useI18n, pickLang, translateCategoryOrTag } from '../../lib/i18n';
 import { SectionHeading } from '../ui/Editorial';
 import { formatTashkentDate } from '../../lib/dateUtils';
 import { FormattedText } from '../common/FormattedText';
+import { useBackClose } from '../../lib/backStack';
 
 interface NewsSectionProps {
   news?: NewsItem[];
@@ -40,6 +41,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ news = [] }) => {
     setActiveNews(item);
   };
 
+  useBackClose(!!activeNews, () => closeModal());
   const closeModal = () => {
     const closedId = activeNews?.id;
     setActiveNews(null);

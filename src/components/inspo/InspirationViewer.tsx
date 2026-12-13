@@ -13,6 +13,7 @@ import { InspirationItem } from '../../types/database';
 import { useI18n, pickLang, translateCategoryOrTag } from '../../lib/i18n';
 import { useBooking } from '../../context/BookingContext';
 import { safeGet, safeSet } from '../../lib/safeStorage';
+import { useBackClose } from '../../lib/backStack';
 
 export const FAVORITES_STORAGE_KEY = 'nailartistry_favorite_inspo_ids';
 
@@ -184,6 +185,7 @@ export const InspirationViewer: React.FC<InspirationViewerProps> = ({
     }
   };
 
+  useBackClose(!!item, onClose);
   if (!item) return null;
 
   const isAttached = attachedInspos.some((att) => att.id === item.id);

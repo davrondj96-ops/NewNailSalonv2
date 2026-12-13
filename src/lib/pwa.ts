@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { isTelegramMiniApp } from './telegram';
+import { isNativeApp } from './native';
 
 /** Service worker — только в собранной версии сайта (в разработке он мешал бы обновлению кода). */
 export function registerServiceWorker() {
@@ -32,7 +33,7 @@ if (typeof window !== 'undefined') {
 // Внутри Telegram (Mini App) установка не нужна — считаем как уже установленное
 const isStandalone = () =>
   typeof window !== 'undefined' &&
-  (window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true || isTelegramMiniApp());
+  (window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true || isTelegramMiniApp() || isNativeApp());
 
 const isIos = () => typeof navigator !== 'undefined' && /iphone|ipad|ipod/i.test(navigator.userAgent);
 

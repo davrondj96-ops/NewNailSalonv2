@@ -9,9 +9,15 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "build:hosting": "BASE_PATH=/ VITE_SITE_URL=https://nailartistry.uz vite build && cd dist && rm -f ../nailartistry-site.zip && zip -qr9 ../nailartistry-site.zip ."
+    "build:hosting": "BASE_PATH=/ VITE_SITE_URL=https://nailartistry.uz vite build && cd dist && rm -f ../nailartistry-site.zip && zip -qr9 ../nailartistry-site.zip .",
+    "cap": "npx -y node@24 node_modules/@capacitor/cli/bin/capacitor",
+    "android:sync": "npm run cap -- sync android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug && echo && echo APK: android/app/build/outputs/apk/debug/app-debug.apk"
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2",
     "@supabase/supabase-js": "^2.117.2",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
@@ -23,6 +29,8 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",

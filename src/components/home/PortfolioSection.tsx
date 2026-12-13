@@ -8,6 +8,7 @@ import { Container, Reveal, SectionCard, SectionHeading } from '../ui/Editorial'
 import { DragSlider } from '../ui/DragSlider';
 import { SwipeIdeas } from '../inspo/SwipeIdeas';
 import { sectionCounter } from '../../lib/homeSections';
+import { useBackClose } from '../../lib/backStack';
 
 interface PortfolioSectionProps {
   inspos: InspirationItem[];
@@ -25,6 +26,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ inspos, isLo
   const [filter, setFilter] = useState('all');
   const [opened, setOpened] = useState<InspirationItem | null>(null);
   const [swipeOpen, setSwipeOpen] = useState(false);
+  useBackClose(!!opened, () => setOpened(null));
 
   const categories = useMemo(
     () => Array.from(new Set(inspos.map((i) => i.category).filter(Boolean))).slice(0, 5),

@@ -31,6 +31,7 @@ import {
 import { PhoneAuthForm } from '../common/PhoneAuthForm';
 import { parseSupabaseError } from '../../lib/errorUtils';
 import { formatTelegramLink } from '../../lib/contactUtils';
+import { useBackClose } from '../../lib/backStack';
 
 interface MyAppointmentsProps {
   services: Service[];
@@ -76,6 +77,10 @@ export const MyAppointments: React.FC<MyAppointmentsProps> = ({ services, master
   const [activeTabKind, setActiveTabKind] = useState<'BEFORE' | 'AFTER'>('BEFORE');
 
   const [actionError, setActionError] = useState<string | null>(null);
+  useBackClose(!!reschedulingAppt, () => setReschedulingAppt(null));
+  useBackClose(!!cancellingAppt, () => setCancellingAppt(null));
+  useBackClose(!!reviewAppt, () => setReviewAppt(null));
+  useBackClose(!!photosModalApptId, () => setPhotosModalApptId(null));
 
   const loadAppointments = async () => {
     if (!isAuthenticated) return;
