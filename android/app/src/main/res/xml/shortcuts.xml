@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Долгое нажатие на значок приложения → «Студия дизайна» -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="studio"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/studio_short"
+        android:shortcutLongLabel="@string/studio_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="uz.nailartistry.app"
+            android:targetClass="uz.nailartistry.app.studio.StudioActivity" />
+    </shortcut>
+</shortcuts>

@@ -21,6 +21,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(AppThemePlugin.class);
+        registerPlugin(NailStudioPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 

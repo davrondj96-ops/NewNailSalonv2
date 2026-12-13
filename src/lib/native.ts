@@ -5,6 +5,14 @@ import { closeTopOverlay } from './backStack';
 
 const AppTheme = registerPlugin<{ setBackground(o: { color: string }): Promise<void> }>('AppTheme');
 
+const NailStudio = registerPlugin<{ open(o: { dark: boolean }): Promise<void> }>('NailStudio');
+
+/** Открыть «Студию дизайна» (NailTrace) — родной экран приложения. */
+export function openNailStudio(): Promise<void> {
+  const dark = document.documentElement.classList.contains('dark');
+  return NailStudio.open({ dark });
+}
+
 /** Сайт открыт внутри приложения (Android / iOS), а не в браузере. */
 export const isNativeApp = () => Capacitor.isNativePlatform();
 

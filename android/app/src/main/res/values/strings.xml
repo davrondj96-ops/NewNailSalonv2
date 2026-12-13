@@ -4,4 +4,6 @@
     <string name="title_activity_main">NailArtistry</string>
     <string name="package_name">uz.nailartistry.app</string>
     <string name="custom_url_scheme">uz.nailartistry.app</string>
+    <string name="studio_title">Студия дизайна</string>
+    <string name="studio_short">Студия</string>
 </resources>

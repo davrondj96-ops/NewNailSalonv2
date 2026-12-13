@@ -58,6 +58,9 @@ npm run build:hosting   # соберёт dist/ и архив nailartistry-site.z
 - `assets/` — исходники иконки и заставки (`npx @capacitor/assets generate --android`).
 - `src/lib/native.ts` — поведение сайта внутри приложения: кнопка «Назад», цвет строки состояния, заставка.
 - `src/lib/backStack.ts` — `useBackClose(open, onClose)`: окно закрывается системной кнопкой «Назад».
+- `android/app/src/main/java/uz/nailartistry/app/studio/` — «Студия дизайна» (перенесённое приложение NailTrace, Kotlin + Compose):
+  шаблоны, рисование, примерка на фото, коллажи (хранятся только на телефоне). Открывается пунктом бокового меню
+  (`openNailStudio()` → плагин `NailStudio`) или долгим нажатием на значок приложения.
 
 Сборка тестового APK (нужны JDK 21 и Android SDK, `ANDROID_HOME`): `npm run android:apk`.
 На GitHub: Actions → «Android APK» → Run workflow, APK — в артефактах запуска.

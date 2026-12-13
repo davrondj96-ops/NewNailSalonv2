@@ -18,7 +18,16 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
+
+        <!-- Студия дизайна (NailTrace) — открывается из меню приложения -->
+        <activity
+            android:name=".studio.StudioActivity"
+            android:label="@string/studio_title"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|density"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

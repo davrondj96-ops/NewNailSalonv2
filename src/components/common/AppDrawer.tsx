@@ -17,6 +17,7 @@ import {
   Moon,
   Sun,
   CalendarPlus,
+  Palette,
 } from 'lucide-react';
 import { useI18n, Language } from '../../lib/i18n';
 import { APP_GROUPS, AppTab, appTabLabel } from '../../lib/appLayout';
@@ -26,6 +27,7 @@ import { useHolidayTheme } from '../../context/HolidayThemeContext';
 import { useUnreadChat } from '../../lib/useUnreadChat';
 import { useBackClose } from '../../lib/backStack';
 import { Wordmark } from './Wordmark';
+import { isNativeApp, openNailStudio } from '../../lib/native';
 
 const ICONS: Record<AppTab, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
   home: Home,
@@ -45,6 +47,8 @@ const ICONS: Record<AppTab, React.ComponentType<{ className?: string; strokeWidt
 
 const SALON: AppTab[] = ['home', 'services', 'portfolio', 'inspo', 'masters', 'reviews', 'gifts', 'about', 'contacts', 'articles'];
 const MINE: AppTab[] = ['appointments', 'chat', 'profile'];
+
+const STUDIO_LABEL: Record<Language, string> = { ru: 'Студия дизайна', uz: 'Dizayn studiyasi', en: 'Design studio' };
 
 const LANGS: Language[] = ['ru', 'uz', 'en'];
 
@@ -120,7 +124,25 @@ export const AppDrawer: React.FC<AppDrawerProps> = ({ open, onClose, currentTab,
 
         <nav className="flex-1 min-h-0 overflow-y-auto px-2.5 pb-3">
           <p className="eyebrow px-3.5 pt-2 pb-2">{g.salon}</p>
-          <ul className="space-y-0.5">{SALON.map(item)}</ul>
+          <ul className="space-y-0.5">
+            {SALON.slice(0, 4).map(item)}
+            {isNativeApp() && (
+              <li>
+                <button
+                  onClick={() => {
+                    onClose();
+                    openNailStudio().catch(() => undefined);
+                  }}
+                  className="w-full flex items-center gap-3.5 h-11 px-3.5 rounded-2xl text-left text-[15px] text-[var(--text-2)] hover:bg-[var(--almond)]/60 transition-colors cursor-pointer"
+                >
+                  <Palette className="w-[18px] h-[18px] shrink-0 text-[var(--accent)]" strokeWidth={1.7} />
+                  <span className="flex-1 truncate">{STUDIO_LABEL[language]}</span>
+                  <span className="h-5 px-1.5 rounded-full bg-[var(--blush)] text-[var(--accent-deep)] text-[10px] leading-5 font-semibold">NEW</span>
+                </button>
+              </li>
+            )}
+            {SALON.slice(4).map(item)}
+          </ul>
           <p className="eyebrow px-3.5 pt-5 pb-2">{g.mine}</p>
           <ul className="space-y-0.5">{MINE.map(item)}</ul>
         </nav>
