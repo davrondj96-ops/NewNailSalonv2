@@ -3,6 +3,7 @@ package uz.nailartistry.app;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
@@ -52,6 +53,13 @@ public class MainActivity extends BridgeActivity {
                     return false;
                 }
                 return super.shouldOverrideUrlLoading(view, request);
+            }
+
+            // Если система выгрузила движок страницы (нехватка памяти), перезапускаем экран, а не падаем
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                MainActivity.this.recreate();
+                return true;
             }
         });
     }
