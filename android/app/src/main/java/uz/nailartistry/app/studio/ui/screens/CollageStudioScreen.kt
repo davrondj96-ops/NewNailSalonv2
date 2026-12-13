@@ -188,8 +188,8 @@ fun CollageStudioScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text("NAILTRACE", fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = NailPlumDark)
-                        Text(collageTitle.ifBlank { "Примерка дизайна" }, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                        Text("NAILARTISTRY", fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = NailPlumDark)
+                        Text(collageTitle.ifBlank { "Примерка дизайна" }, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = NailPlumDark)
                     }
                     Surface(
                         shape = RoundedCornerShape(8.dp),
@@ -324,12 +324,12 @@ fun CollageStudioScreen(
                             text = "Цвет: ${designConfig.baseColor.name}",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = NailPlumDark
                         )
                         Text(
                             text = "Узор: ${designConfig.stencil?.name ?: "Авторский"}",
                             fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = Color(0xFF736C67)
                         )
                         if (masterName.isNotBlank()) {
                             Text("Мастер: $masterName", fontSize = 11.sp, color = NailPlumMedium, fontWeight = FontWeight.SemiBold)
@@ -408,7 +408,7 @@ fun CollageStudioScreen(
                 .fillMaxWidth()
                 .height(54.dp)
                 .testTag("save_to_gallery_button"),
-            colors = ButtonDefaults.buttonColors(containerColor = NailPlumDark),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary),
             shape = RoundedCornerShape(18.dp),
             enabled = !isSaving
         ) {
@@ -436,7 +436,7 @@ fun CollageStudioScreen(
             },
             text = {
                 Text(
-                    "Изображение успешно добавлено в фотогалерею вашего смартфона (папка Pictures/NailTrace). Вы можете поделиться им прямо сейчас!",
+                    "Изображение успешно добавлено в фотогалерею вашего смартфона (папка Pictures/NailArtistry). Вы можете поделиться им прямо сейчас!",
                     fontSize = 13.sp
                 )
             },
@@ -444,10 +444,10 @@ fun CollageStudioScreen(
                 Button(
                     onClick = {
                         lastExportedUri?.let { uri ->
-                            uz.nailartistry.app.studio.util.ImageExportHelper.shareImage(context, uri, "Маникюрный дизайн из NailTrace: $collageTitle")
+                            uz.nailartistry.app.studio.util.ImageExportHelper.shareImage(context, uri, "Маникюрный дизайн из NailArtistry: $collageTitle")
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = NailPlumDark)
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
                 ) {
                     Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))

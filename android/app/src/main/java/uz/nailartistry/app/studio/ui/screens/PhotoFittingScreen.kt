@@ -126,7 +126,7 @@ fun PhotoFittingScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "Примерка поверх фото",
                     style = MaterialTheme.typography.titleLarge,
@@ -143,7 +143,7 @@ fun PhotoFittingScreen(
             Button(
                 onClick = onNavigateToCollage,
                 modifier = Modifier.testTag("fitting_goto_collage_btn"),
-                colors = ButtonDefaults.buttonColors(containerColor = NailPlumMedium)
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
             ) {
                 Icon(Icons.Default.Collections, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
@@ -166,7 +166,7 @@ fun PhotoFittingScreen(
                     )
                 },
                 modifier = Modifier.weight(1f).testTag("select_photo_btn"),
-                colors = ButtonDefaults.filledTonalButtonColors(containerColor = NailRoseGold.copy(alpha = 0.25f), contentColor = NailPlumDark)
+                colors = ButtonDefaults.filledTonalButtonColors(containerColor = NailRoseGold.copy(alpha = 0.25f), contentColor = MaterialTheme.colorScheme.onSurface)
             ) {
                 Icon(Icons.Default.AddPhotoAlternate, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))

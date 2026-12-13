@@ -27,12 +27,12 @@ import java.util.Locale
 object ImageExportHelper {
 
     fun saveBitmapToGallery(context: Context, bitmap: Bitmap, title: String): Uri? {
-        val fileName = "NailTrace_${System.currentTimeMillis()}.png"
+        val fileName = "NailArtistry_${System.currentTimeMillis()}.png"
         val contentValues = ContentValues().apply {
             put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
             put(MediaStore.Images.Media.MIME_TYPE, "image/png")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/NailTrace")
+                put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/NailArtistry")
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
         }
@@ -82,7 +82,7 @@ object ImageExportHelper {
             putExtra(Intent.EXTRA_TEXT, message)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(shareIntent, "Поделиться коллажем NailTrace"))
+        context.startActivity(Intent.createChooser(shareIntent, "Поделиться коллажем NailArtistry"))
     }
 
     fun shareBitmap(context: Context, bitmap: Bitmap, message: String) {
@@ -126,7 +126,7 @@ object ImageExportHelper {
             textSize = 52f
             isFakeBoldText = true
         }
-        canvas.drawText("NAILTRACE", 60f, 90f, brandPaint)
+        canvas.drawText("NAILARTISTRY", 60f, 90f, brandPaint)
 
         val subBrandPaint = Paint().apply {
             isAntiAlias = true
@@ -248,7 +248,7 @@ object ImageExportHelper {
             textSize = 24f
             textAlign = Paint.Align.CENTER
         }
-        canvas.drawText("Создано в приложении NailTrace • Точная фиксация масштаба", (width / 2).toFloat(), 1315f, footerPaint)
+        canvas.drawText("Создано в приложении NailArtistry • Точная фиксация масштаба", (width / 2).toFloat(), 1315f, footerPaint)
 
         return bitmap
     }

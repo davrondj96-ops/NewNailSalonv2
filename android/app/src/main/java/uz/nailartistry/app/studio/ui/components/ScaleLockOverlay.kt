@@ -101,7 +101,7 @@ fun ScaleLockOverlay(
                         text = "${scalePercent}% • ${rotationDeg}°",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = NailPlumDark,
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                     )
                 }

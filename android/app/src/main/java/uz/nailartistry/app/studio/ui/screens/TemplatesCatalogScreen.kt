@@ -170,7 +170,7 @@ fun TemplatesCatalogScreen(
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.filledTonalButtonColors(
                     containerColor = NailRoseGold.copy(alpha = 0.3f),
-                    contentColor = NailPlumDark
+                    contentColor = MaterialTheme.colorScheme.onSurface
                 ),
                 modifier = Modifier.testTag("upload_custom_stencil_btn")
             ) {

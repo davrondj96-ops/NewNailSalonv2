@@ -205,7 +205,7 @@ fun SavedGalleryScreen(
                         if (file.exists()) {
                             val bitmap = BitmapFactory.decodeFile(file.absolutePath)
                             if (bitmap != null) {
-                                uz.nailartistry.app.studio.util.ImageExportHelper.shareBitmap(context, bitmap, "Маникюр NailTrace: ${collage.title}")
+                                uz.nailartistry.app.studio.util.ImageExportHelper.shareBitmap(context, bitmap, "Маникюр NailArtistry: ${collage.title}")
                             }
                         }
                     }

@@ -116,15 +116,15 @@ fun StudioScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "NailTrace Studio",
+                            text = "Студия дизайна",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Размер: 50% экрана • Трассировка 1:1",
+                            text = "50% экрана • 1:1",
                             style = MaterialTheme.typography.bodySmall,
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -138,7 +138,7 @@ fun StudioScreen(
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.filledTonalButtonColors(
                                 containerColor = NailRoseGold.copy(alpha = 0.3f),
-                                contentColor = NailPlumDark
+                                contentColor = MaterialTheme.colorScheme.onSurface
                             ),
                             modifier = Modifier.testTag("toggle_fullscreen_btn")
                         ) {
@@ -150,7 +150,7 @@ fun StudioScreen(
                         Button(
                             onClick = onNavigateToTryOn,
                             shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = NailPlumMedium),
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary),
                             modifier = Modifier.testTag("goto_tryon_btn")
                         ) {
                             Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(15.dp))
