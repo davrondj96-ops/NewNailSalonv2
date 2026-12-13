@@ -6,7 +6,9 @@ import { getHomeCopy } from '../../lib/homeCopy';
 import { sectionCounter } from '../../lib/homeSections';
 import { tashkentNow } from '../../lib/tashkentTime';
 import { formatTelegramLink } from '../../lib/contactUtils';
-import { googleRouteUrl, openStatus, parseMapCoords, yandexEmbedUrl, yandexRouteUrl } from '../../lib/location';
+import { googleRouteUrl, openStatus, parseMapCoords, yandexEmbedUrl, yandexPointUrl, yandexRouteUrl } from '../../lib/location';
+import { APP_LAYOUT } from '../../lib/appLayout';
+import { TileMap } from './TileMap';
 import { Container, Reveal, SectionCard, SectionHeading } from '../ui/Editorial';
 
 interface LocationSectionProps {
@@ -132,8 +134,18 @@ export const LocationSection: React.FC<LocationSectionProps> = ({ settings }) =>
               {coords ? (
                 <>
                   {/* Карта грузится, когда раздел появляется на экране (не тормозит первую загрузку) */}
-                  <MapFrame src={yandexEmbedUrl(coords)} onVisible={() => setMapOn(true)} visible={mapOn} title={c.findAccent} />
-                  {settings?.salon_map_url && (
+                  {APP_LAYOUT ? (
+                    // Приложение: картинка карты без встроенного окна Яндекса (оно не грузится при VPN/блокировке
+                    // и мешает прокрутке); нажатие открывает Яндекс Карты
+                    <TileMap
+                      coords={coords}
+                      href={settings?.salon_map_url || yandexPointUrl(coords)}
+                      title={c.findOpenMap}
+                    />
+                  ) : (
+                    <MapFrame src={yandexEmbedUrl(coords)} onVisible={() => setMapOn(true)} visible={mapOn} title={c.findAccent} />
+                  )}
+                  {settings?.salon_map_url && !APP_LAYOUT && (
                     <a
                       href={settings.salon_map_url}
                       target="_blank"

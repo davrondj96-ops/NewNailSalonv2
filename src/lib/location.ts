@@ -42,6 +42,10 @@ export const yandexEmbedUrl = ({ lat, lon }: LatLng, zoom = 16) =>
   `https://yandex.uz/map-widget/v1/?ll=${lon}%2C${lat}&z=${zoom}&pt=${lon}%2C${lat}%2Cpm2rdm`;
 
 /** Маршрут до салона в Яндекс Картах (точку старта выберет приложение) */
+/** Точка салона в Яндекс Картах (в приложении откроется приложение Яндекс Карт, если оно установлено) */
+export const yandexPointUrl = ({ lat, lon }: LatLng, zoom = 17) =>
+  `https://yandex.uz/maps/?ll=${lon}%2C${lat}&z=${zoom}&pt=${lon}%2C${lat}%2Cpm2rdm`;
+
 export const yandexRouteUrl = ({ lat, lon }: LatLng) => `https://yandex.ru/maps/?rtext=~${lat}%2C${lon}&rtt=auto`;
 
 /** Маршрут в Google Maps */

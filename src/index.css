@@ -467,3 +467,6 @@
 .app-drawer .app-drawer-panel { transform: translateX(-102%); transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .app-drawer.is-open .app-drawer-scrim { opacity: 1; }
 .app-drawer.is-open .app-drawer-panel { transform: none; }
+
+/* Карта-картинка в тёмной теме: приглушаем, чтобы не слепила */
+.dark .osm-tiles { filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.88) saturate(0.6); }
