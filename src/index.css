@@ -450,14 +450,14 @@
   content: '';
   position: fixed;
   inset: 0 0 auto 0;
-  height: env(safe-area-inset-top, 0px);
+  height: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   background: var(--page);
   z-index: 100;
   pointer-events: none;
 }
 .native-app header.sticky {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 0.625rem);
+  padding-top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 0.625rem);
 }
 .native-app .fixed.inset-0:not(.pointer-events-none) {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+  padding-top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 0.75rem);
 }
