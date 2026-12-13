@@ -62,11 +62,14 @@ import { Footer } from './components/common/Footer';
 import { ReviewsSection } from './components/home/ReviewsSection';
 import { ArticlesHomeSection } from './components/home/ArticlesHomeSection';
 import { NewsSection } from './components/home/NewsSection';
+import { AppScreens } from './components/app/AppScreens';
 import { ServiceDetailModal } from './components/service/ServiceDetailModal';
 import { readDeepLink, syncTabToUrl, updateSeo, updateStructuredData } from './lib/seo';
 import { bindTelegramBackButton } from './lib/telegram';
 import { useMagneticButtons } from './lib/magnetic';
 import { bindNativeBackButton } from './lib/native';
+import { APP_LAYOUT, SECTION_TAB } from './lib/appLayout';
+import type { HomeSectionId } from './lib/homeSections';
 
 // Разделы, которые не нужны на главной, грузятся по требованию (меньше начальная загрузка)
 const BookingFlowModal = lazy(() => import('./components/booking/BookingFlowModal').then((m) => ({ default: m.BookingFlowModal })));
@@ -113,7 +116,14 @@ function MainLayout() {
   // Переход к разделу главной (#prices, #faq…): с другой вкладки — сначала на главную
   const pendingSection = useRef<string | null>(null);
   const scrollToSection = (id: string) => {
-    if (currentTab !== 'home') {
+    // Приложение: блок живёт в своём разделе бокового меню
+    const targetTab = APP_LAYOUT ? SECTION_TAB[id as HomeSectionId] ?? 'home' : 'home';
+    if (currentTab !== targetTab) {
+      pendingSection.current = id;
+      setCurrentTab(targetTab);
+      return;
+    }
+    if (currentTab !== 'home' && !APP_LAYOUT) {
       pendingSection.current = id;
       setCurrentTab('home');
       return;
@@ -278,7 +288,7 @@ function MainLayout() {
     updateSeo(currentTab, language, settings);
     const section = pendingSection.current;
     pendingSection.current = null;
-    if (section && currentTab === 'home') {
+    if (section && (currentTab === 'home' || APP_LAYOUT)) {
       requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({ block: 'start' }));
     } else {
       window.scrollTo({ top: 0 });
@@ -335,7 +345,36 @@ function MainLayout() {
       {/* Main Content Area */}
       <main className="flex-1">
         <Suspense fallback={<SectionFallback />}>
-        {currentTab === 'home' && (
+        {APP_LAYOUT && (
+          <AppScreens
+            currentTab={currentTab}
+            setCurrentTab={setCurrentTab}
+            scrollToSection={scrollToSection}
+            services={services}
+            masters={masters}
+            inspos={inspos}
+            reviews={reviews}
+            articles={articles}
+            news={news}
+            banners={banners}
+            settings={settings}
+            isLoading={isLoading}
+            onGift={() => {
+              setOpenGift(true);
+              setCurrentTab('profile');
+            }}
+            onIdeas={(tag) => {
+              setInspoTag(tag);
+              setCurrentTab('inspo');
+            }}
+            onArticle={(id) => {
+              setSelectedArticleId(id);
+              setCurrentTab('articles');
+            }}
+          />
+        )}
+
+        {currentTab === 'home' && !APP_LAYOUT && (
           <div className="space-y-2.5">
             <div className="mx-2.5 md:mx-6 empty:hidden">
               <HolidayBanner
@@ -417,19 +456,19 @@ function MainLayout() {
           <ProfileView openGift={openGift} onGiftOpened={() => setOpenGift(false)} />
         )}
 
-        {currentTab === 'reviews' && (
+        {currentTab === 'reviews' && !APP_LAYOUT && (
           <div className="py-6">
             <ReviewsSection reviews={reviews} isLoading={isLoading} />
           </div>
         )}
 
-        {currentTab === 'contacts' && (
+        {currentTab === 'contacts' && !APP_LAYOUT && (
           <ContactsView settings={settings} />
         )}
         </Suspense>
       </main>
 
-      <Footer settings={settings} onNavigate={setCurrentTab} />
+      {!APP_LAYOUT && <Footer settings={settings} onNavigate={setCurrentTab} />}
 
       {holidayTheme && DECOR_PARTICLES[holidayTheme.decor] && (
         <HolidayParticles kind={DECOR_PARTICLES[holidayTheme.decor]!} dark={theme === 'dark'} />

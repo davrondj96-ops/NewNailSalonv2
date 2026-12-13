@@ -461,3 +461,9 @@
 .native-app .fixed.inset-0:not(.pointer-events-none) {
   padding-top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 0.75rem);
 }
+
+/* Боковое меню приложения */
+.app-drawer .app-drawer-scrim { opacity: 0; transition: opacity 0.25s ease; }
+.app-drawer .app-drawer-panel { transform: translateX(-102%); transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.app-drawer.is-open .app-drawer-scrim { opacity: 1; }
+.app-drawer.is-open .app-drawer-panel { transform: none; }

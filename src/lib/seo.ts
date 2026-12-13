@@ -2,7 +2,7 @@ import { PublicSettings } from '../types/database';
 import { telegramStartParam } from './telegram';
 
 /** Разделы сайта, на которые можно дать прямую ссылку: ?tab=chat, ?tab=inspo … */
-export const LINKABLE_TABS = ['home', 'articles', 'inspo', 'appointments', 'chat', 'profile', 'reviews', 'contacts'] as const;
+export const LINKABLE_TABS = ['home', 'articles', 'inspo', 'appointments', 'chat', 'profile', 'reviews', 'contacts', 'services', 'portfolio', 'masters', 'gifts', 'about'] as const;
 export type LinkableTab = (typeof LINKABLE_TABS)[number];
 
 export function isLinkableTab(v: string | null): v is LinkableTab {
@@ -61,6 +61,11 @@ const TAB_TITLES: Record<string, { ru: string; uz: string; en: string }> = {
   profile: { ru: 'Профиль', uz: 'Profil', en: 'Profile' },
   reviews: { ru: 'Отзывы клиентов', uz: 'Mijozlar sharhlari', en: 'Client reviews' },
   contacts: { ru: 'Контакты и адрес', uz: 'Kontaktlar va manzil', en: 'Contacts & address' },
+  services: { ru: 'Услуги и цены', uz: 'Xizmatlar va narxlar', en: 'Services & prices' },
+  portfolio: { ru: 'Портфолио', uz: 'Portfolio', en: 'Portfolio' },
+  masters: { ru: 'Мастера', uz: 'Ustalar', en: 'Masters' },
+  gifts: { ru: 'Сертификаты и клуб', uz: 'Sertifikatlar va klub', en: 'Gift cards & club' },
+  about: { ru: 'О салоне', uz: 'Salon haqida', en: 'About the salon' },
 };
 
 function setMeta(selector: string, attr: 'name' | 'property', key: string, value: string) {

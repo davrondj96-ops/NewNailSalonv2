@@ -12,6 +12,8 @@ import { getClientAvatarSignedUrl } from '../../lib/supabase';
 import { useUnreadChat } from '../../lib/useUnreadChat';
 import { Wordmark } from './Wordmark';
 import { SiteMenu } from './SiteMenu';
+import { AppDrawer } from './AppDrawer';
+import { APP_LAYOUT } from '../../lib/appLayout';
 import { Garland } from '../holiday/Garland';
 
 interface HeaderProps {
@@ -178,6 +180,9 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onSec
         {holidayTheme?.decor === 'snow' && <Garland />}
       </header>
 
+      {APP_LAYOUT ? (
+        <AppDrawer open={menuOpen} onClose={() => setMenuOpen(false)} currentTab={currentTab} onTab={go} />
+      ) : (
       <SiteMenu
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
@@ -189,6 +194,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onSec
           onSection(id);
         }}
       />
+      )}
     </>
   );
 };
